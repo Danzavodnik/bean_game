@@ -1,0 +1,28 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/tools/watering_can_pickup.gd" id="1_vei3l"]
+[ext_resource type="PackedScene" path="res://scenes/models/tools/watering_can.tscn" id="2_8go0b"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_6ctkd"]
+size = Vector3(0.27, 0.22, 0.34)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_vbxqp"]
+size = Vector3(0.4, 0.4, 0.65)
+
+[node name="DroppedWateringCan" type="RigidBody3D" unique_id=985016576]
+collision_layer = 2
+continuous_cd = true
+
+[node name="Shape" type="CollisionShape3D" parent="." unique_id=995250636]
+shape = SubResource("BoxShape3D_6ctkd")
+
+[node name="Pickup" type="Area3D" parent="." unique_id=558841236]
+script = ExtResource("1_vei3l")
+prompt = "Interact"
+
+[node name="Shape" type="CollisionShape3D" parent="Pickup" unique_id=418635904]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, -0.08)
+shape = SubResource("BoxShape3D_vbxqp")
+
+[node name="Model" type="Node3D" parent="Pickup" unique_id=1045481145 instance=ExtResource("2_8go0b")]
+process_mode = 4
