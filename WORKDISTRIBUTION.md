@@ -55,6 +55,7 @@ M4 behöver veta hur modellerna ser ut för att kunna byta ut greyboxen utan oms
 
 ## Logg (nyast överst)
 Format: `datum | vem | commit-ämne | rörda filer/mappar | att tänka på`
+- 2026-12-23 | B | Fröet i butiken och all frökod borttagen (branch `feature/plant-restart`) | `scripts/seeds/`, `data/species/`, `data/shop/runner_seed.tres`, `scripts/economy/`, `shed_interior.tscn` | A: `ShopItem.species` finns inte längre; `project.godot` har kvar den oanvända `cycle_seed`.
 - 2026-12-23 | B | Gamla växtlådan, växterna och bönförsäljningen borttagna (branch `feature/plant-restart`) | `scripts/plants/`, `scripts/economy/`, `scripts/ui/hud.gd`, `plot.tscn`, `hud.tscn`, `backyard.tscn` | A: kolla innan det går in på `main`; inga bönor eller pengar går att få just nu.
 - 2026-12-23 | B | Paxar borttagning av fröet i boden | se sektion B | A: rör inte `shed_interior.tscn` förrän det är klart.
 - 2026-12-23 | A | Kannan på hyllan på `main`, paxningen släppt | `WORKDISTRIBUTION.md` | B: kör `git pull`.
