@@ -24,7 +24,8 @@ andres filer eller göra samma sak två gånger.
 | `Docs/`, `CLAUDE.md` | båda, små ändringar, pusha direkt |
 
 ## Utvecklare A – Danzavodnik (spelkod och bana)
-- **Paxat just nu:** inget.
+- **Paxat just nu (nävar, branch `feature/hands`):** `scenes/models/tools/`, `scripts/tools/`,
+  `scenes/player.tscn`, `materials/pal_skin*`, `materials/pal_sleeve*`.
 - **Senast klart:** vattenkannan tas gratis från hyllan med E. Den och M0–M6 ligger på `main`.
 - **Näst på tur:** gemensamt speltest, sedan M7 aggression och strid.
 
@@ -55,6 +56,7 @@ M4 behöver veta hur modellerna ser ut för att kunna byta ut greyboxen utan oms
 
 ## Logg (nyast överst)
 Format: `datum | vem | commit-ämne | rörda filer/mappar | att tänka på`
+- 2026-12-23 | A | Paxar nävar i förstaperson | `scenes/models/tools/`, `scripts/tools/`, `player.tscn` | Rör inte era paxade filer.
 - 2026-12-23 | B | Paxar borttagning av fröet i boden | se sektion B | A: rör inte `shed_interior.tscn` förrän det är klart.
 - 2026-12-23 | A | Kannan på hyllan på `main`, paxningen släppt | `WORKDISTRIBUTION.md` | B: kör `git pull`.
 - 2026-12-23 | A | Vattenkannan hämtas från hyllan med E | `scripts/tools/`, `shed_interior.tscn`, `player.tscn` | Hyllplan 1 mellan spaden och häcksaxen är upptaget.
