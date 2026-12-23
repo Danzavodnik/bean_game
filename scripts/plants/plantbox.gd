@@ -1,0 +1,135 @@
+class_name Plantbox
+extends Interactable
+## En ruta, ett frö: E planterar, håll vänster musknapp för att vattna, och den färdiga bönan blir en fiende.
+
+enum State { EMPTY, GROWING, MONSTER }
+
+const MONSTER_SCENE: PackedScene = preload("res://scenes/enemies/green_bean.tscn")
+const DROP_SCENE: PackedScene = preload("res://scenes/enemies/green_bean_drop.tscn")
+## Tider i kannans "pour"-animation (sekunder): vattnet börjar, lutningen hålls, vattnet slutar.
+const WATER_START_TIME: float = 0.38
+const POUR_HOLD_TIME: float = 1.0
+const WATER_END_TIME: float = 1.55
+
+## Sekunder till full växt utan bonus.
+@export var grow_time: float = 60.0
+## Vattennivå i procent.
+@export var water_per_second: float = 8.0
+@export var water_drain_per_second: float = 1.0
+@export var sweet_spot_min: float = 60.0
+@export var sweet_spot_max: float = 80.0
+@export var sweet_spot_bonus: float = 1.2
+## Hur långt från lådans mitt bönan hamnar när fienden dör.
+@export var drop_distance: float = 1.5
+
+var state: State = State.EMPTY
+var water: float = 0.0
+## 0-1.
+var progress: float = 0.0
+
+@onready var _shape: CollisionShape3D = $Shape
+@onready var _plant: Node3D = $Plant
+@onready var _water_bar: WaterBar = $WaterBar
+
+
+func _ready() -> void:
+	_plant.visible = false
+	_water_bar.visible = false
+
+
+func get_prompt(_player: Node3D) -> String:
+	return "Plant Green Bean"
+
+
+func can_interact(_player: Node3D) -> bool:
+	return state == State.EMPTY
+
+
+func interact(player: Node3D) -> void:
+	if state != State.EMPTY:
+		return
+	state = State.GROWING
+	water = 0.0
+	progress = 0.0
+	_plant.visible = true
+	_water_bar.visible = true
+	_update_visuals()
+	super(player)
+
+
+func _process(delta: float) -> void:
+	var pouring_here: bool = _hold_pour()
+	if state != State.GROWING:
+		return
+	if pouring_here:
+		water = minf(water + water_per_second * delta, 100.0)
+	water = maxf(water - water_drain_per_second * delta, 0.0)
+	var speed: float = sweet_spot_bonus if is_in_sweet_spot() else 1.0
+	progress = minf(progress + delta * speed / grow_time, 1.0)
+	_update_visuals()
+	if progress >= 1.0:
+		_spawn_monster()
+
+
+func is_in_sweet_spot() -> bool:
+	return water >= sweet_spot_min and water <= sweet_spot_max
+
+
+## Håller kannan lutad så länge knappen är nere. True när vattnet rinner och spelaren tittar på lådan.
+func _hold_pour() -> bool:
+	var camera := get_viewport().get_camera_3d()
+	if camera == null:
+		return false
+	var can := camera.get_node_or_null("WateringCan") as WateringCan
+	var interactor := camera.get_node_or_null("Interactor") as RayCast3D
+	if can == null or interactor == null:
+		return false
+	var animation := can.get_node("AnimationPlayer") as AnimationPlayer
+	var held: bool = can.visible and Input.is_action_pressed("use_tool") \
+			and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED
+	if held and not can.is_pouring():
+		can.pour()
+	# Pausa mitt i hällningen medan knappen hålls; annars spelas animationen klart.
+	var paused: bool = held and can.is_pouring() and animation.current_animation_position >= POUR_HOLD_TIME
+	animation.speed_scale = 0.0 if paused else 1.0
+	if not held or not can.is_pouring():
+		return false
+	var position_in_pour: float = animation.current_animation_position
+	return position_in_pour >= WATER_START_TIME and position_in_pour <= WATER_END_TIME \
+			and interactor.get_collider() == self
+
+
+func _update_visuals() -> void:
+	_plant.scale = Vector3.ONE * lerpf(0.15, 1.0, progress)
+	_water_bar.show_level(water)
+
+
+func _spawn_monster() -> void:
+	state = State.MONSTER
+	_plant.visible = false
+	_water_bar.visible = false
+	# Lådans träffyta får inte skymma fienden.
+	_shape.disabled = true
+	var monster := MONSTER_SCENE.instantiate() as GreenBean
+	monster.position = Vector3(0.0, 0.1, 0.0)
+	monster.died.connect(_on_monster_died)
+	add_child(monster)
+
+
+func _on_monster_died() -> void:
+	state = State.EMPTY
+	_shape.set_deferred("disabled", false)
+	var drop := DROP_SCENE.instantiate() as Node3D
+	get_parent().add_child(drop)
+	drop.global_position = global_position + _drop_offset()
+
+
+## Vid sidan av lådan, tvärs mot spelaren och inåt på gården, så att man ser bönan innan man går på den.
+func _drop_offset() -> Vector3:
+	var camera := get_viewport().get_camera_3d()
+	var towards: Vector3 = camera.global_position - global_position if camera else Vector3.BACK
+	towards.y = 0.0
+	var side: Vector3 = towards.normalized().cross(Vector3.UP)
+	if side.dot(-global_position) < 0.0:
+		side = -side
+	return side * drop_distance + Vector3(0.0, 0.15, 0.0)

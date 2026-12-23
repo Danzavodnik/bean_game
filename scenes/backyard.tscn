@@ -8,6 +8,7 @@
 [ext_resource type="Material" path="res://materials/pal_house.tres" id="6_4b2hr"]
 [ext_resource type="Material" path="res://materials/pal_soil.tres" id="7_68s3t"]
 [ext_resource type="Script" uid="uid://dj2cm3v61ek6c" path="res://scripts/economy/buyer_npc.gd" id="8_2eir4"]
+[ext_resource type="PackedScene" path="res://scenes/plantbox.tscn" id="20_plantbox"]
 [ext_resource type="PackedScene" uid="uid://tawk8sj3pt47" path="res://scenes/shed.tscn" id="8_l6ybe"]
 [ext_resource type="Material" path="res://materials/pal_aggressive.tres" id="10_68s3t"]
 [ext_resource type="Material" path="res://materials/pal_bean_plant.tres" id="11_howbs"]
@@ -402,3 +403,6 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -5.5
 
 [node name="Player" parent="." unique_id=729579393 instance=ExtResource("12_si3mq")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -5.5, 0, -12.5)
+
+[node name="Plantbox" parent="." instance=ExtResource("20_plantbox")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.4, 0, -17.8)
