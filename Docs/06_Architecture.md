@@ -22,7 +22,7 @@ Docs/            (.gdignore, importeras inte)
 
 ## Systemöversikt
 ```
-PlayerInteractor ─► Interactable ◄─ Plot / Buyer / ShopTerminal / Workbench / ShedDoor
+PlayerInteractor ─► Interactable ◄─ Plot / Buyer / ShopWall / UpgradeCatalog / Workbench / ShedDoor
       │
   ToolHolder ─► PlantHealth ─► tillståndsmaskin ─► droppad böna
                                    ▲

@@ -12,7 +12,7 @@ Regel: gör **en** milstolpe, verifiera, bocka av, stanna. Varje milstolpe lämn
   - Sol, himmel (gradient i palettfärgerna) och dimma. Inga bakade ljus.
 - [x] **M2 – First person-spelare** (klar 2026-12-23)
   - Gå, titta, hoppa, springa. Interaktion med prompt "[E] …" och sikte.
-- [ ] **M3 – Skjulet (inredd byggnad)**
+- [x] **M3 – Skjulet (inredd byggnad)** (klar 2026-12-23)
   - Ihåligt skjul, öppningsbar dörr, fönster, all inredning enligt `03_World_Map.md`.
 
 ## Fas B – Första spelbara loopen
@@ -39,3 +39,4 @@ Regel: gör **en** milstolpe, verifiera, bocka av, stanna. Varje milstolpe lämn
 - 2026-12-23 (M0): Huvudscen `res://scenes/backyard.tscn`. Palettmaterial `res://materials/pal_<namn>.tres`. InputMap använder fysiska tangenter (funkar oavsett tangentbordslayout).
 - 2026-12-23 (M1): Greyboxen byggs med CSG-noder (`use_collision` på det man inte ska gå igenom). Skjulet (`scenes/shed.tscn`) och växtlådan (`scenes/plot.tscn`) är egna scener. Skjulet är massivt tills M3. `HeightMarkersTemp` tas bort när riktiga växter finns.
 - 2026-12-23 (M2): Spelaren är `scenes/player.tscn` (CharacterBody3D, kamera 1,65 m, RayCast3D 3 m) med `scenes/hud.tscn`. Interagerbara saker ärver `Interactable` (Area3D). Skjuldörren (`ShedDoor`) öppnas utåt; skjulet är massivt tills M3.
+- 2026-12-23 (M3): Skjulet har ingen säng, dator eller kök. Butiken är en vägg med föremål, skjuluppgraderingar köps i en katalog. Pinne, lapp och fröförråd från prototypen utgår också. Öppet: var man sparar/vaknar efter att ha svimmat (tidigare sängen) och var Böndex finns.

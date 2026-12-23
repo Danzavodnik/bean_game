@@ -42,12 +42,12 @@ I greyboxen: tunna stolpar vid 3, 10, 25 och 60 m för skalkänsla (tas bort sen
 Skjulet är **inte** större inuti och inte en egen nivå. Det ska kunna användas som bas i strider mot höga
 växter, så det är ett ihåligt hus i samma scen som gården.
 - Golv, väggar, tak, öppningsbar dörr och riktiga glasfönster (2 mot öster, 1 mot söder).
-- Inredning: säng (NV), dator (södra väggen), arbetsbänk (västra väggen), butiksvägg med hyllor och disk
-  (norra väggen), fröförråd (SO), pinne och lapp, taklampa. Se `Reference/M3_shed_inside.png`.
+- Inredning: arbetsbänk för kemisk mutering (västra väggen), butiksvägg med föremål (norra väggen),
+  katalog för skjuluppgraderingar på ett ställ (sydväst), taklampa. **Ingen säng, dator eller kök.**
 
 | Nivå | Utsida | Funktion |
 |---|---|---|
-| 1 Skjul | Trä | Säng, dator, arbetsbänk, butiksvägg, förråd, 3 fönster |
+| 1 Skjul | Trä | Arbetsbänk, butiksvägg, uppgraderingskatalog, 3 fönster |
 | 2 Förstärkt skjul | Plåt | Fler fönster, HP, bättre bänk |
 | 3 Bunker | Betong + sandsäckar | Takplattform, 1 kanontorn |
 | 4 Bönbas | Betong + torn | 2–4 kanontorn, utkikstorn |

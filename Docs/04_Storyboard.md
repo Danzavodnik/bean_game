@@ -6,7 +6,7 @@ Milstolpen i parentes visar när det blir spelbart (se `07_Roadmap.md`).
 ---
 
 ### Panel 1 – Uppvaknandet (M2–M3)
-*Bild:* Inifrån skjulet. Morgonljus genom smutsigt fönster. En säng, en gammal dator, en pinne lutad mot väggen.
+*Bild:* Inifrån skjulet. Morgonljus genom smutsigt fönster. En arbetsbänk med flaskor, en vägg full av föremål och en tummad katalog.
 *Text på lapp:* "Farfars frön. Odla dem. Sälj dem. – Gubben"
 *Spelaren:* Plockar upp pinnen, öppnar dörren och går ut.
 
@@ -24,7 +24,7 @@ En tom växtlåda nära staketet.
 *Spelaren:* Säljer. Pengar-HUD tickar upp.
 
 ### Panel 5 – Butiken (M6)
-*Bild:* Datorskärm i skjulet, retrostil: "BÖNKATALOGEN". Spade 50 BK. Klätterböna 20 BK.
+*Bild:* Väggen med föremål i skjulet, prislappar under varje sak. Spade 50 BK. Klätterböna 20 BK.
 *Spelaren:* Köper spade och ett dyrare frö.
 
 ### Panel 6 – Den slår tillbaka (M7)
