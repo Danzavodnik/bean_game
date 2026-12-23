@@ -7,7 +7,7 @@ Regel: gör **en** milstolpe, verifiera, bocka av, stanna. Varje milstolpe lämn
   - Mappar enligt `06_Architecture.md`, ta bort testscenen `cube_test.tscn` efter OK.
   - Ignorera `.godot/` i git. Skapa `scenes/backyard.tscn` och sätt den som huvudscen.
   - Palettmaterial. InputMap: move_forward/back/left/right, jump, sprint, interact.
-- [ ] **M1 – Greybox-karta**
+- [x] **M1 – Greybox-karta** (klar 2026-12-23)
   - Mark, staket, grind, skjulets yttermått, en växtlåda, gubbe (platshållare), höjdstolpar, kulisser.
   - Sol, himmel (gradient i palettfärgerna) och dimma. Inga bakade ljus.
 - [ ] **M2 – First person-spelare**
@@ -37,3 +37,4 @@ Regel: gör **en** milstolpe, verifiera, bocka av, stanna. Varje milstolpe lämn
   gården 30 × 20 m utan herrgård, skjulet 7 × 9 m som riktig byggnad (inte större inuti), en växtlåda
   från start, arbetsbänken i skjulet från nivå 1, skjuldörren startar stängd.
 - 2026-12-23 (M0): Huvudscen `res://scenes/backyard.tscn`. Palettmaterial `res://materials/pal_<namn>.tres`. InputMap använder fysiska tangenter (funkar oavsett tangentbordslayout).
+- 2026-12-23 (M1): Greyboxen byggs med CSG-noder (`use_collision` på det man inte ska gå igenom). Skjulet (`scenes/shed.tscn`) och växtlådan (`scenes/plot.tscn`) är egna scener. Skjulet är massivt tills M3. `HeightMarkersTemp` tas bort när riktiga växter finns.

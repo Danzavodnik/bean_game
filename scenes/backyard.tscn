@@ -1,12 +1,398 @@
 [gd_scene format=3 uid="uid://y36xpq6stsnn"]
 
+[ext_resource type="Material" path="res://materials/pal_grass.tres" id="1_m25et"]
+[ext_resource type="Material" path="res://materials/pal_fence.tres" id="2_wwo0i"]
+[ext_resource type="Material" path="res://materials/pal_shed.tres" id="3_c76ol"]
+[ext_resource type="Material" path="res://materials/pal_money.tres" id="4_215ad"]
+[ext_resource type="Material" path="res://materials/pal_ui_text.tres" id="5_l6ybe"]
+[ext_resource type="Material" path="res://materials/pal_house.tres" id="6_4b2hr"]
+[ext_resource type="Material" path="res://materials/pal_soil.tres" id="7_68s3t"]
+[ext_resource type="PackedScene" uid="uid://tawk8sj3pt47" path="res://scenes/shed.tscn" id="8_l6ybe"]
+[ext_resource type="PackedScene" uid="uid://c0laedetrm6jp" path="res://scenes/plot.tscn" id="9_4b2hr"]
+[ext_resource type="Material" path="res://materials/pal_aggressive.tres" id="10_68s3t"]
+[ext_resource type="Material" path="res://materials/pal_bean_plant.tres" id="11_howbs"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_howbs"]
+sky_top_color = Color(0.62352943, 0.827451, 0.9490196, 1)
+sky_horizon_color = Color(0.8117647, 0.9098039, 0.9607843, 1)
+ground_bottom_color = Color(0.8117647, 0.9098039, 0.9607843, 1)
+ground_horizon_color = Color(0.8117647, 0.9098039, 0.9607843, 1)
+
+[sub_resource type="Sky" id="Sky_si3mq"]
+sky_material = SubResource("ProceduralSkyMaterial_howbs")
+
+[sub_resource type="Environment" id="Environment_2eir4"]
+background_mode = 2
+sky = SubResource("Sky_si3mq")
+ambient_light_source = 3
+ambient_light_energy = 0.8
+fog_enabled = true
+fog_mode = 1
+fog_light_color = Color(0.8117647, 0.9098039, 0.9607843, 1)
+fog_density = 1.0
+fog_sky_affect = 0.0
+fog_depth_begin = 40.0
+fog_depth_end = 220.0
+
 [node name="Backyard" type="Node3D" unique_id=2017215214]
 
 [node name="Camera" type="Camera3D" parent="." unique_id=30363395]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.65, 4)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -5.5, 1.65, -12.5)
 current = true
 far = 300.0
 
 [node name="Sun" type="DirectionalLight3D" parent="." unique_id=753955606]
 transform = Transform3D(0.49999997, 0.64358234, -0.5794841, 0, 0.66913056, 0.74314487, 0.86602545, -0.3715724, 0.33456525, 0, 0, 0)
 shadow_enabled = true
+
+[node name="Ground" type="Node3D" parent="." unique_id=1869281538]
+
+[node name="Yard" type="CSGBox3D" parent="Ground" unique_id=1627173257]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, -10)
+use_collision = true
+size = Vector3(30, 0.2, 20)
+material = ExtResource("1_m25et")
+
+[node name="Outside" type="CSGBox3D" parent="Ground" unique_id=1453418983]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.15, -10)
+use_collision = true
+size = Vector3(240, 0.2, 240)
+material = ExtResource("1_m25et")
+
+[node name="Fence" type="Node3D" parent="." unique_id=1392863226]
+
+[node name="PanelNorth" type="CSGBox3D" parent="Fence" unique_id=1616661219]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, -20)
+use_collision = true
+size = Vector3(30, 1.8, 0.1)
+material = ExtResource("2_wwo0i")
+
+[node name="PanelSouth" type="CSGBox3D" parent="Fence" unique_id=1536903488]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+use_collision = true
+size = Vector3(30, 1.8, 0.1)
+material = ExtResource("2_wwo0i")
+
+[node name="PanelWest" type="CSGBox3D" parent="Fence" unique_id=132243878]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 0.9, -10)
+use_collision = true
+size = Vector3(0.1, 1.8, 20)
+material = ExtResource("2_wwo0i")
+
+[node name="PanelEastSouth" type="CSGBox3D" parent="Fence" unique_id=1079437487]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 0.9, -2.25)
+use_collision = true
+size = Vector3(0.1, 1.8, 4.5)
+material = ExtResource("2_wwo0i")
+
+[node name="PanelEastNorth" type="CSGBox3D" parent="Fence" unique_id=787139817]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 0.9, -13.75)
+use_collision = true
+size = Vector3(0.1, 1.8, 12.5)
+material = ExtResource("2_wwo0i")
+
+[node name="PostN0" type="CSGBox3D" parent="Fence" unique_id=1571016945]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 1, -20)
+size = Vector3(0.2, 2, 0.2)
+material = ExtResource("2_wwo0i")
+
+[node name="PostN1" type="CSGBox3D" parent="Fence" unique_id=490810767]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 1, -20)
+size = Vector3(0.2, 2, 0.2)
+material = ExtResource("2_wwo0i")
+
+[node name="PostN2" type="CSGBox3D" parent="Fence" unique_id=1436171566]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 1, -20)
+size = Vector3(0.2, 2, 0.2)
+material = ExtResource("2_wwo0i")
+
+[node name="PostN3" type="CSGBox3D" parent="Fence" unique_id=828100621]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -20)
+size = Vector3(0.2, 2, 0.2)
+material = ExtResource("2_wwo0i")
+
+[node name="PostN4" type="CSGBox3D" parent="Fence" unique_id=1661396677]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 1, -20)
+size = Vector3(0.2, 2, 0.2)
+material = ExtResource("2_wwo0i")
+
+[node name="PostN5" type="CSGBox3D" parent="Fence" unique_id=2108866436]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 1, -20)
+size = Vector3(0.2, 2, 0.2)
+material = ExtResource("2_wwo0i")
+
+[node name="PostN6" type="CSGBox3D" parent="Fence" unique_id=831449591]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 1, -20)
+size = Vector3(0.2, 2, 0.2)
+material = ExtResource("2_wwo0i")
+
+[node name="PostS0" type="CSGBox3D" parent="Fence" unique_id=623348019]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 1, 0)
+size = Vector3(0.2, 2, 0.2)
+material = ExtResource("2_wwo0i")
+
+[node name="PostS1" type="CSGBox3D" parent="Fence" unique_id=662971445]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 1, 0)
+size = Vector3(0.2, 2, 0.2)
+material = ExtResource("2_wwo0i")
+
+[node name="PostS2" type="CSGBox3D" parent="Fence" unique_id=452431737]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 1, 0)
+size = Vector3(0.2, 2, 0.2)
+material = ExtResource("2_wwo0i")
+
+[node name="PostS3" type="CSGBox3D" parent="Fence" unique_id=422335994]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+size = Vector3(0.2, 2, 0.2)
+material = ExtResource("2_wwo0i")
+
+[node name="PostS4" type="CSGBox3D" parent="Fence" unique_id=1834722339]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 1, 0)
+size = Vector3(0.2, 2, 0.2)
+material = ExtResource("2_wwo0i")
+
+[node name="PostS5" type="CSGBox3D" parent="Fence" unique_id=101875479]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 1, 0)
+size = Vector3(0.2, 2, 0.2)
+material = ExtResource("2_wwo0i")
+
+[node name="PostS6" type="CSGBox3D" parent="Fence" unique_id=380704924]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 1, 0)
+size = Vector3(0.2, 2, 0.2)
+material = ExtResource("2_wwo0i")
+
+[node name="PostW0" type="CSGBox3D" parent="Fence" unique_id=424222933]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 1, -15)
+size = Vector3(0.2, 2, 0.2)
+material = ExtResource("2_wwo0i")
+
+[node name="PostW1" type="CSGBox3D" parent="Fence" unique_id=657985254]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 1, -10)
+size = Vector3(0.2, 2, 0.2)
+material = ExtResource("2_wwo0i")
+
+[node name="PostW2" type="CSGBox3D" parent="Fence" unique_id=1518758628]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 1, -5)
+size = Vector3(0.2, 2, 0.2)
+material = ExtResource("2_wwo0i")
+
+[node name="PostE0" type="CSGBox3D" parent="Fence" unique_id=1324633008]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 1, -15)
+size = Vector3(0.2, 2, 0.2)
+material = ExtResource("2_wwo0i")
+
+[node name="PostE1" type="CSGBox3D" parent="Fence" unique_id=1287953786]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 1, -10)
+size = Vector3(0.2, 2, 0.2)
+material = ExtResource("2_wwo0i")
+
+[node name="GatePostNorth" type="CSGBox3D" parent="Fence" unique_id=561810017]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 1.2, -7.5)
+use_collision = true
+size = Vector3(0.3, 2.4, 0.3)
+material = ExtResource("3_c76ol")
+
+[node name="GatePostSouth" type="CSGBox3D" parent="Fence" unique_id=434699717]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 1.2, -4.5)
+use_collision = true
+size = Vector3(0.3, 2.4, 0.3)
+material = ExtResource("3_c76ol")
+
+[node name="GateLeaf" type="CSGBox3D" parent="Fence" unique_id=643746099]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 0.6, -6)
+use_collision = true
+size = Vector3(0.08, 1, 2.7)
+material = ExtResource("3_c76ol")
+
+[node name="Buyer" type="Node3D" parent="." unique_id=1844592129]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.6, 0, -6)
+
+[node name="Marker" type="CSGCylinder3D" parent="Buyer" unique_id=107249016]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.01, 0)
+radius = 0.8
+height = 0.02
+sides = 24
+material = ExtResource("4_215ad")
+
+[node name="Body" type="CSGCylinder3D" parent="Buyer" unique_id=41868494]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.65, 0)
+use_collision = true
+radius = 0.28
+height = 1.3
+sides = 16
+material = ExtResource("5_l6ybe")
+
+[node name="Head" type="CSGSphere3D" parent="Buyer" unique_id=1290345715]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.45, 0)
+radius = 0.24
+radial_segments = 16
+rings = 8
+material = ExtResource("6_4b2hr")
+
+[node name="HatBrim" type="CSGCylinder3D" parent="Buyer" unique_id=1209213261]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.63, 0)
+radius = 0.4
+height = 0.05
+sides = 16
+material = ExtResource("7_68s3t")
+
+[node name="HatTop" type="CSGCylinder3D" parent="Buyer" unique_id=1128112542]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.77, 0)
+radius = 0.23
+height = 0.25
+sides = 16
+material = ExtResource("7_68s3t")
+
+[node name="Shed" parent="." unique_id=421083481 instance=ExtResource("8_l6ybe")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.5, 0, -15)
+
+[node name="Plot01" parent="." unique_id=839437036 instance=ExtResource("9_4b2hr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.4, 0, -17.8)
+
+[node name="HeightMarkersTemp" type="Node3D" parent="." unique_id=1173925709]
+
+[node name="Pole3m" type="CSGCylinder3D" parent="HeightMarkersTemp" unique_id=1711573916]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 1.5, -21.5)
+radius = 0.075
+height = 3.0
+material = ExtResource("5_l6ybe")
+
+[node name="Top3m" type="CSGBox3D" parent="HeightMarkersTemp" unique_id=479420038]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 2.85, -21.5)
+size = Vector3(0.6, 0.3, 0.6)
+material = ExtResource("10_68s3t")
+
+[node name="Pole10m" type="CSGCylinder3D" parent="HeightMarkersTemp" unique_id=1237937643]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 5, -21.5)
+radius = 0.1
+height = 10.0
+material = ExtResource("5_l6ybe")
+
+[node name="Top10m" type="CSGBox3D" parent="HeightMarkersTemp" unique_id=1117276567]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 9.85, -21.5)
+size = Vector3(0.8, 0.3, 0.8)
+material = ExtResource("10_68s3t")
+
+[node name="Pole25m" type="CSGCylinder3D" parent="HeightMarkersTemp" unique_id=436656340]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 12.5, -21.5)
+radius = 0.125
+height = 25.0
+material = ExtResource("5_l6ybe")
+
+[node name="Top25m" type="CSGBox3D" parent="HeightMarkersTemp" unique_id=2051913131]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 24.85, -21.5)
+size = Vector3(1, 0.3, 1)
+material = ExtResource("10_68s3t")
+
+[node name="Pole60m" type="CSGCylinder3D" parent="HeightMarkersTemp" unique_id=1407705105]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 30, -21.5)
+radius = 0.15
+height = 60.0
+material = ExtResource("5_l6ybe")
+
+[node name="Top60m" type="CSGBox3D" parent="HeightMarkersTemp" unique_id=42314483]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 59.85, -21.5)
+size = Vector3(1.2, 0.3, 1.2)
+material = ExtResource("10_68s3t")
+
+[node name="Backdrop" type="Node3D" parent="." unique_id=519139990]
+
+[node name="HouseEastBody" type="CSGBox3D" parent="Backdrop" unique_id=249252018]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27, 2.5, -8)
+size = Vector3(7, 5, 12)
+material = ExtResource("6_4b2hr")
+
+[node name="HouseEastRoof" type="CSGPolygon3D" parent="Backdrop" unique_id=116458711]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27, 5, -1.8)
+polygon = PackedVector2Array(-3.8, 0, 3.8, 0, 0, 2.6)
+depth = 12.4
+material = ExtResource("7_68s3t")
+
+[node name="HouseWestBody" type="CSGBox3D" parent="Backdrop" unique_id=927289348]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -27, 2.5, -12)
+size = Vector3(7, 5, 12)
+material = ExtResource("6_4b2hr")
+
+[node name="HouseWestRoof" type="CSGPolygon3D" parent="Backdrop" unique_id=941544231]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -27, 5, -5.8)
+polygon = PackedVector2Array(-3.8, 0, 3.8, 0, 0, 2.6)
+depth = 12.4
+material = ExtResource("7_68s3t")
+
+[node name="Trunk1" type="CSGCylinder3D" parent="Backdrop" unique_id=2045870215]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.5, 1.5, -21)
+radius = 0.25
+height = 3.0
+material = ExtResource("7_68s3t")
+
+[node name="Crown1" type="CSGSphere3D" parent="Backdrop" unique_id=1173025496]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.5, 4.2, -21)
+radius = 1.9
+rings = 8
+material = ExtResource("11_howbs")
+
+[node name="Trunk2" type="CSGCylinder3D" parent="Backdrop" unique_id=587674734]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.5, 1.7, -17)
+radius = 0.25
+height = 3.4
+material = ExtResource("7_68s3t")
+
+[node name="Crown2" type="CSGSphere3D" parent="Backdrop" unique_id=713482192]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.5, 4.8, -17)
+radius = 2.2
+rings = 8
+material = ExtResource("11_howbs")
+
+[node name="Trunk3" type="CSGCylinder3D" parent="Backdrop" unique_id=1091932881]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19, 1.35, 2)
+radius = 0.22
+height = 2.7
+material = ExtResource("7_68s3t")
+
+[node name="Crown3" type="CSGSphere3D" parent="Backdrop" unique_id=1382325680]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19, 3.8, 2)
+radius = 1.7
+rings = 8
+material = ExtResource("11_howbs")
+
+[node name="Trunk4" type="CSGCylinder3D" parent="Backdrop" unique_id=1425058642]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19, 1.6, -3)
+radius = 0.25
+height = 3.2
+material = ExtResource("7_68s3t")
+
+[node name="Crown4" type="CSGSphere3D" parent="Backdrop" unique_id=2025739772]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19, 4.6, -3)
+radius = 2.1
+rings = 8
+material = ExtResource("11_howbs")
+
+[node name="Trunk5" type="CSGCylinder3D" parent="Backdrop" unique_id=1545467269]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23, 2, -23)
+radius = 0.3
+height = 4.0
+material = ExtResource("7_68s3t")
+
+[node name="Crown5" type="CSGSphere3D" parent="Backdrop" unique_id=1976934014]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23, 5.8, -23)
+radius = 2.7
+rings = 8
+material = ExtResource("11_howbs")
+
+[node name="Trunk6" type="CSGCylinder3D" parent="Backdrop" unique_id=1063703786]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 1.9, -27)
+radius = 0.3
+height = 3.8
+material = ExtResource("7_68s3t")
+
+[node name="Crown6" type="CSGSphere3D" parent="Backdrop" unique_id=563256504]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 5.5, -27)
+radius = 2.5
+rings = 8
+material = ExtResource("11_howbs")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=152373464]
+environment = SubResource("Environment_2eir4")
+
+[node name="PlayerSpawn" type="Marker3D" parent="." unique_id=603146035]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -5.5, 0, -12.5)
