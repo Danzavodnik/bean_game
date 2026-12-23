@@ -24,7 +24,8 @@ andres filer eller göra samma sak två gånger.
 | `Docs/`, `CLAUDE.md` | båda, små ändringar, pusha direkt |
 
 ## Utvecklare A – Danzavodnik (spelkod och bana)
-- **Paxat just nu:** inget.
+- **Paxat just nu (vattenkannan på hyllan, branch `feature/watering-can-pickup`):** `scripts/tools/`,
+  `scenes/shed_interior.tscn`, `scenes/player.tscn`.
 - **Senast klart:** M0–M6 och blå vattenkanna, på `main`.
 - **Näst på tur:** gemensamt speltest, sedan M7 aggression och strid.
 
@@ -51,6 +52,7 @@ M4 behöver veta hur modellerna ser ut för att kunna byta ut greyboxen utan oms
 
 ## Logg (nyast överst)
 Format: `datum | vem | commit-ämne | rörda filer/mappar | att tänka på`
+- 2026-12-23 | A | Paxar vattenkannan på hyllan | `scripts/tools/`, `shed_interior.tscn`, `player.tscn` | B: rör inte dessa filer än.
 - 2026-12-23 | A | Vattenkannan på `main`, paxningen släppt | `WORKDISTRIBUTION.md` | B: kör `git pull`.
 - 2026-12-23 | A | Blå vattenkanna med hällanimation | `scenes/models/tools/`, `scripts/tools/`, `player.tscn`, `project.godot` | Tangenter: vänsterklick och 1 är upptagna.
 - 2026-12-23 | A | Paxar vattenkannan | `scenes/models/tools/`, `scripts/tools/`, `player.tscn`, `project.godot` | B: gör ingen egen vattenkanna.
