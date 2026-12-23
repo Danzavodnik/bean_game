@@ -28,7 +28,7 @@ func interact(player: Node3D) -> void:
 	wallet.add(value)
 	var hud := player.get_node_or_null("HUD")
 	if hud:
-		var remark: String = "Hm. A small one." if count == 1 else "Hm. %d of them." % count
+		var remark: String = ("Hm. A small one." if value <= 5 else "Hm. Not bad.") if count == 1 else "Hm. %d of them." % count
 		hud.show_message("Old Man: \"%s %d BC.\"" % [remark, value])
 	sold.emit(count, value)
 	super(player)

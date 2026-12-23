@@ -18,7 +18,7 @@ Regel: gör **en** milstolpe, verifiera, bocka av, stanna. Varje milstolpe lämn
 ## Fas B – Första spelbara loopen
 - [x] **M4 – Plantera och växa** (klar 2026-12-23): växtlåda, stadier och höjd, Vanlig böna, skörd med E.
 - [x] **M5 – Inventarie, gubben och pengar** (klar 2026-12-23)
-- [ ] **M6 – Butik och verktyg** (tier 0–2). → **Speltesta tillsammans.**
+- [x] **M6 – Butik och verktyg** (tier 0–2, klar 2026-12-23). → **Speltesta tillsammans.**
 
 ## Fas C – Djup
 - [ ] **M7 – Aggression och strid:** växt-HP, spelar-HP, en attack, drop.
@@ -43,3 +43,4 @@ Regel: gör **en** milstolpe, verifiera, bocka av, stanna. Varje milstolpe lämn
 - 2026-12-23 (M4): Frön är `BeanSpecies`-resurser i `data/species/`. `Plot` + `PlantGrowth` i `plot.tscn`; växten byggs som greybox i segment tills arten har `model_scene`. Fröet Vanlig böna är gratis och obegränsat. Skörden hamnar i `Inventory` på spelaren och visas som "Bönor: N". Ingen vattning än.
 - 2026-12-23 (M5): Gubben (`Buyer/Talk`, `BuyerNpc`) köper alla bönor på en gång till artens `base_sell_price`. Pengar i `Wallet` på spelaren. `Interactable.get_prompt` tar nu spelaren som argument. Kvalitet/sällsynthet kommer i M8.
 - 2026-12-23: All spelartext är på engelska. Valutan BK (Bönkronor) heter nu BC (Bean Coins). Svenska namn i `05_BeanCatalog.md` översätts när de läggs in i spelet.
+- 2026-12-23 (M6): Butiksvaror är `ShopItem`-resurser i `data/shop/`, placerade som `ShopSlot` på väggen. Runner Bean-frö 20 BC (6 m, 120 s, säljs för 25 BC), Spade 50 BC, Hedge Shears 200 BC. Q byter frö; Common Bean är gratis och obegränsat. Verktygen har ingen effekt förrän M7.

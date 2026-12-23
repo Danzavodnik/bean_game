@@ -11,6 +11,7 @@ extends CanvasLayer
 @onready var _bean_label: Label = $BeanLabel
 @onready var _money_label: Label = $MoneyLabel
 @onready var _message_label: Label = $MessageLabel
+@onready var _seed_label: Label = $SeedLabel
 
 var _message_time_left: float = 0.0
 
@@ -24,6 +25,9 @@ func _ready() -> void:
 	if inventory:
 		inventory.changed.connect(_on_beans_changed)
 		_on_beans_changed(inventory.total())
+		inventory.seed_changed.connect(_on_seed_changed)
+		# Inventory blir redo efter HUD:en, så vänta en bildruta med startvärdet.
+		_show_start_seed.call_deferred(inventory)
 	var interactor := get_node_or_null(interactor_path) as PlayerInteractor
 	if interactor == null:
 		push_warning("HUD found no PlayerInteractor.")
@@ -57,3 +61,14 @@ func _process(delta: float) -> void:
 
 func _on_money_changed(money: int) -> void:
 	_money_label.text = "%d BC" % money
+
+
+func _show_start_seed(inventory: Inventory) -> void:
+	_on_seed_changed(inventory.selected_seed, inventory.seed_count(inventory.selected_seed))
+
+
+func _on_seed_changed(species: BeanSpecies, count: int) -> void:
+	if species == null:
+		return
+	var amount: String = " x%d" % count if count > 0 else ""
+	_seed_label.text = "Seed: %s%s [Q]" % [species.display_name, amount]

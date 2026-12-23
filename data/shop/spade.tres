@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ShopItem" format=3]
+
+[ext_resource type="Script" path="res://scripts/economy/shop_item.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"spade"
+display_name = "Spade"
+tool_price = 50
+damage = 3
+reach = 2.5

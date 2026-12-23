@@ -9,6 +9,19 @@
 [ext_resource type="Material" path="res://materials/pal_ui_dark.tres" id="7_ms84g"]
 [ext_resource type="Material" path="res://materials/pal_money.tres" id="8_yvby2"]
 [ext_resource type="Material" path="res://materials/pal_sky.tres" id="9_hkqp8"]
+[ext_resource type="Script" uid="uid://dpa1yyij4w11o" path="res://scripts/economy/shop_slot.gd" id="10_2tii6"]
+[ext_resource type="Resource" path="res://data/shop/runner_seed.tres" id="11_fkiw4"]
+[ext_resource type="Resource" path="res://data/shop/spade.tres" id="12_7em8y"]
+[ext_resource type="Resource" path="res://data/shop/hedge_shears.tres" id="13_mmw1u"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_fkiw4"]
+size = Vector3(0.5, 0.44, 0.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_2tii6"]
+size = Vector3(1, 0.34, 0.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_7em8y"]
+size = Vector3(1, 0.34, 0.5)
 
 [node name="ShedInterior" type="Node3D" unique_id=1332953334]
 
@@ -171,6 +184,30 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3, 2.5, 0)
 radius = 0.14
 height = 0.34
 material = ExtResource("5_mmw1u")
+
+[node name="SlotRunnerSeed" type="Area3D" parent="ShopWall" unique_id=500383961]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6, 1.82, 0)
+script = ExtResource("10_2tii6")
+item = ExtResource("11_fkiw4")
+
+[node name="Shape" type="CollisionShape3D" parent="ShopWall/SlotRunnerSeed" unique_id=1245389928]
+shape = SubResource("BoxShape3D_fkiw4")
+
+[node name="SlotSpade" type="Area3D" parent="ShopWall" unique_id=2131147198]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2, 1.1, 0)
+script = ExtResource("10_2tii6")
+item = ExtResource("12_7em8y")
+
+[node name="Shape" type="CollisionShape3D" parent="ShopWall/SlotSpade" unique_id=2101805325]
+shape = SubResource("BoxShape3D_2tii6")
+
+[node name="SlotShears" type="Area3D" parent="ShopWall" unique_id=257863726]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 1.1, 0)
+script = ExtResource("10_2tii6")
+item = ExtResource("13_mmw1u")
+
+[node name="Shape" type="CollisionShape3D" parent="ShopWall/SlotShears" unique_id=889412654]
+shape = SubResource("BoxShape3D_7em8y")
 
 [node name="UpgradeCatalog" type="Node3D" parent="." unique_id=475367036]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2, 0, 3.6)

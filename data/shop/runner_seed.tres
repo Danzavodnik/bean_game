@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="ShopItem" format=3]
+
+[ext_resource type="Script" path="res://scripts/economy/shop_item.gd" id="1"]
+[ext_resource type="Resource" path="res://data/species/runner.tres" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"runner_seed"
+display_name = "Runner Bean seed"
+species = ExtResource("2")
