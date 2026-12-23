@@ -25,7 +25,7 @@ andres filer eller göra samma sak två gånger.
 
 ## Utvecklare A – Danzavodnik (spelkod och bana)
 - **Paxat just nu:** inget.
-- **Senast klart:** vattenkannan tas gratis från hyllan med E. Den och M0–M6 ligger på `main`.
+- **Senast klart:** Q slänger vattenkannan och E tar upp den igen. Allt ligger på `main`.
 - **Näst på tur:** gemensamt speltest, sedan M7 aggression och strid.
 
 ## Utvecklare B – kollegan (växtmodeller och animationer)
@@ -34,6 +34,8 @@ andres filer eller göra samma sak två gånger.
   `scripts/economy/buyer_npc.gd`, `scripts/ui/hud.gd`, `scenes/hud.tscn`, `scenes/backyard.tscn` (bara lådan).
   Även fröna: `scripts/seeds/`, `data/species/`, `data/shop/runner_seed.tres`, `scripts/economy/shop_item.gd`,
   `scripts/economy/shop_slot.gd` och `scenes/shed_interior.tscn` (bara fröplatsen).
+  Nytt: Green Bean, växtlåda, vattenmätare och fiende: `scripts/plants/`, `scripts/enemies/`,
+  `scenes/plantbox.tscn`, `scenes/enemies/`, `scenes/backyard.tscn` (bara lådan).
 - **Senast klart:** –
 - **Näst på tur:** ny växtlåda och fiender.
 
@@ -57,6 +59,13 @@ M4 behöver veta hur modellerna ser ut för att kunna byta ut greyboxen utan oms
 Format: `datum | vem | commit-ämne | rörda filer/mappar | att tänka på`
 - 2026-12-23 | B | Fröet i butiken och all frökod borttagen (branch `feature/plant-restart`) | `scripts/seeds/`, `data/species/`, `data/shop/runner_seed.tres`, `scripts/economy/`, `shed_interior.tscn` | A: `ShopItem.species` finns inte längre; `project.godot` har kvar den oanvända `cycle_seed`.
 - 2026-12-23 | B | Gamla växtlådan, växterna och bönförsäljningen borttagna (branch `feature/plant-restart`) | `scripts/plants/`, `scripts/economy/`, `scripts/ui/hud.gd`, `plot.tscn`, `hud.tscn`, `backyard.tscn` | A: kolla innan det går in på `main`; inga bönor eller pengar går att få just nu.
+- 2026-12-23 | B | Paxar Green Bean, växtlåda och fiende | `scripts/plants/`, `scripts/enemies/`, `scenes/plantbox.tscn`, `scenes/enemies/`, `backyard.tscn` | A: örfilen används som Punch utan att era filer ändras.
+- 2026-12-23 | A | Slänga kannan med Q, på `main` | `scenes/models/tools/`, `scripts/tools/`, `project.godot` | Q: slänger det man håller, annars byter frö. Kör `git pull`.
+- 2026-12-23 | A | Paxar slänga föremål med Q | `scenes/models/tools/`, `scripts/tools/`, `project.godot` | Q får två roller: slänga det man håller, annars byta frö.
+- 2026-12-23 | A | Händer och örfil på `main`, paxningen släppt | `WORKDISTRIBUTION.md` | B: kör `git pull`.
+- 2026-12-23 | A | Grepp om kannan och örfil | `scenes/models/tools/hands.tscn`, `scripts/tools/hands.gd`, `player.tscn` | Örfilen (`Head/Camera/Hands.slap()`) gör ingen skada än; koppla fiendeskada dit senare.
+- 2026-12-23 | A | Nävar i förstaperson | `scenes/models/tools/`, `scripts/tools/`, `player.tscn`, `materials/` | Nävarna döljs när kannan (`Head/Camera/WateringCan`) syns.
+- 2026-12-23 | A | Paxar nävar i förstaperson | `scenes/models/tools/`, `scripts/tools/`, `player.tscn` | Rör inte era paxade filer.
 - 2026-12-23 | B | Paxar borttagning av fröet i boden | se sektion B | A: rör inte `shed_interior.tscn` förrän det är klart.
 - 2026-12-23 | A | Kannan på hyllan på `main`, paxningen släppt | `WORKDISTRIBUTION.md` | B: kör `git pull`.
 - 2026-12-23 | A | Vattenkannan hämtas från hyllan med E | `scripts/tools/`, `shed_interior.tscn`, `player.tscn` | Hyllplan 1 mellan spaden och häcksaxen är upptaget.

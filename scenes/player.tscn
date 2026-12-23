@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://1ejbu5fvv6mk" path="res://scenes/hud.tscn" id="3_qhqgy"]
 [ext_resource type="PackedScene" path="res://scenes/models/tools/watering_can.tscn" id="3_tuyoq"]
 [ext_resource type="Script" uid="uid://whxspbyrs4ve" path="res://scripts/economy/inventory.gd" id="4_dqkch"]
+[ext_resource type="PackedScene" uid="uid://b0ot3w5m8twq5" path="res://scenes/models/tools/hands.tscn" id="4_fjrip"]
 [ext_resource type="Script" uid="uid://bhf6paahra6b4" path="res://scripts/economy/wallet.gd" id="5_qlg0r"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_dqkch"]
@@ -31,8 +32,10 @@ collide_with_areas = true
 script = ExtResource("2_qhqgy")
 
 [node name="WateringCan" parent="Head/Camera" unique_id=1045481145 instance=ExtResource("3_tuyoq")]
-transform = Transform3D(0.88294756, 0.065337814, 0.4649027, 0, 0.99026805, -0.1391731, -0.46947157, 0.12288255, 0.8743548, 0.27, -0.27, -0.6)
+transform = Transform3D(0.88294756, 0.065337814, 0.4649027, 0, 0.99026805, -0.1391731, -0.46947157, 0.12288255, 0.8743548, 0.22, -0.21, -0.66)
 visible = false
+
+[node name="Hands" parent="Head/Camera" unique_id=1482257667 instance=ExtResource("4_fjrip")]
 
 [node name="HUD" parent="." unique_id=435771899 instance=ExtResource("3_qhqgy")]
 interactor_path = NodePath("../Head/Camera/Interactor")

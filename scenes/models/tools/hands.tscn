@@ -1,0 +1,800 @@
+[gd_scene format=3 uid="uid://b0ot3w5m8twq5"]
+
+[ext_resource type="Script" path="res://scripts/tools/hands.gd" id="1_wytfn"]
+[ext_resource type="Material" path="res://materials/pal_skin.tres" id="2_uwgka"]
+[ext_resource type="Material" path="res://materials/pal_sleeve.tres" id="3_uc1i1"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_imbt3"]
+size = Vector3(0.09, 0.07, 0.07)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_hvkyj"]
+radius = 0.0135
+height = 0.08
+radial_segments = 16
+rings = 4
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_kpdqg"]
+radius = 0.0125
+height = 0.055
+radial_segments = 16
+rings = 4
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_ymwdj"]
+radius = 0.0135
+height = 0.08
+radial_segments = 16
+rings = 4
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_5wni8"]
+radius = 0.0125
+height = 0.055
+radial_segments = 16
+rings = 4
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_lgd5b"]
+radius = 0.0135
+height = 0.08
+radial_segments = 16
+rings = 4
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_pfeq3"]
+radius = 0.0125
+height = 0.055
+radial_segments = 16
+rings = 4
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_l0g0v"]
+radius = 0.0135
+height = 0.08
+radial_segments = 16
+rings = 4
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_n3rqt"]
+radius = 0.0125
+height = 0.055
+radial_segments = 16
+rings = 4
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_5p7jo"]
+radius = 0.018
+height = 0.085
+radial_segments = 16
+rings = 4
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_78dpk"]
+top_radius = 0.036
+bottom_radius = 0.043
+height = 0.13
+radial_segments = 20
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_r84rf"]
+top_radius = 0.052
+bottom_radius = 0.064
+height = 0.3
+radial_segments = 20
+rings = 1
+
+[sub_resource type="BoxMesh" id="BoxMesh_1y74u"]
+size = Vector3(0.09, 0.07, 0.07)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_hoher"]
+radius = 0.0135
+height = 0.08
+radial_segments = 16
+rings = 4
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_yyu62"]
+radius = 0.0125
+height = 0.055
+radial_segments = 16
+rings = 4
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_uotow"]
+radius = 0.0135
+height = 0.08
+radial_segments = 16
+rings = 4
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_qssk0"]
+radius = 0.0125
+height = 0.055
+radial_segments = 16
+rings = 4
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_ivyj0"]
+radius = 0.0135
+height = 0.08
+radial_segments = 16
+rings = 4
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_a6rs8"]
+radius = 0.0125
+height = 0.055
+radial_segments = 16
+rings = 4
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_3yl3o"]
+radius = 0.0135
+height = 0.08
+radial_segments = 16
+rings = 4
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_uavvv"]
+radius = 0.0125
+height = 0.055
+radial_segments = 16
+rings = 4
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_mx1o6"]
+radius = 0.018
+height = 0.085
+radial_segments = 16
+rings = 4
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_jetfd"]
+top_radius = 0.036
+bottom_radius = 0.043
+height = 0.13
+radial_segments = 20
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_v3ilt"]
+top_radius = 0.052
+bottom_radius = 0.064
+height = 0.3
+radial_segments = 20
+rings = 1
+
+[sub_resource type="BoxMesh" id="BoxMesh_ur476"]
+size = Vector3(0.095, 0.032, 0.095)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_3ag7t"]
+radius = 0.0125
+height = 0.095
+radial_segments = 16
+rings = 4
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_tsdsu"]
+radius = 0.0125
+height = 0.11
+radial_segments = 16
+rings = 4
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_jj66v"]
+radius = 0.0125
+height = 0.105
+radial_segments = 16
+rings = 4
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_r01rp"]
+radius = 0.0125
+height = 0.085
+radial_segments = 16
+rings = 4
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_23bqi"]
+radius = 0.016
+height = 0.085
+radial_segments = 16
+rings = 4
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_2f48b"]
+top_radius = 0.036
+bottom_radius = 0.043
+height = 0.13
+radial_segments = 20
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_lhor7"]
+top_radius = 0.052
+bottom_radius = 0.064
+height = 0.3
+radial_segments = 20
+rings = 1
+
+[sub_resource type="BoxMesh" id="BoxMesh_0a8ax"]
+size = Vector3(0.09, 0.07, 0.07)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_hpys6"]
+radius = 0.0135
+height = 0.08
+radial_segments = 16
+rings = 4
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_8tqb3"]
+radius = 0.0125
+height = 0.055
+radial_segments = 16
+rings = 4
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_pgrfq"]
+radius = 0.0135
+height = 0.08
+radial_segments = 16
+rings = 4
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_58wwl"]
+radius = 0.0125
+height = 0.055
+radial_segments = 16
+rings = 4
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_y83ew"]
+radius = 0.0135
+height = 0.08
+radial_segments = 16
+rings = 4
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_kawc1"]
+radius = 0.0125
+height = 0.055
+radial_segments = 16
+rings = 4
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_pyji7"]
+radius = 0.0135
+height = 0.08
+radial_segments = 16
+rings = 4
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_gx03v"]
+radius = 0.0125
+height = 0.055
+radial_segments = 16
+rings = 4
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_5yn3r"]
+radius = 0.018
+height = 0.085
+radial_segments = 16
+rings = 4
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_p41dc"]
+top_radius = 0.036
+bottom_radius = 0.043
+height = 0.13
+radial_segments = 20
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_vxpbk"]
+top_radius = 0.052
+bottom_radius = 0.064
+height = 0.3
+radial_segments = 20
+rings = 1
+
+[sub_resource type="BoxMesh" id="BoxMesh_eemcj"]
+size = Vector3(0.09, 0.07, 0.07)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_atpqg"]
+radius = 0.0135
+height = 0.08
+radial_segments = 16
+rings = 4
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_sgx2w"]
+radius = 0.0125
+height = 0.055
+radial_segments = 16
+rings = 4
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_hlb3q"]
+radius = 0.0135
+height = 0.08
+radial_segments = 16
+rings = 4
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_3aibc"]
+radius = 0.0125
+height = 0.055
+radial_segments = 16
+rings = 4
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_d1sf6"]
+radius = 0.0135
+height = 0.08
+radial_segments = 16
+rings = 4
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_fh4jw"]
+radius = 0.0125
+height = 0.055
+radial_segments = 16
+rings = 4
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_s364i"]
+radius = 0.0135
+height = 0.08
+radial_segments = 16
+rings = 4
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_ulinv"]
+radius = 0.0125
+height = 0.055
+radial_segments = 16
+rings = 4
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_nccaq"]
+radius = 0.018
+height = 0.085
+radial_segments = 16
+rings = 4
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_5d1jw"]
+top_radius = 0.036
+bottom_radius = 0.043
+height = 0.13
+radial_segments = 20
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_axb3y"]
+top_radius = 0.052
+bottom_radius = 0.064
+height = 0.3
+radial_segments = 20
+rings = 1
+
+[sub_resource type="Animation" id="Animation_aboww"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Bare/SlapHand:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0.3, -0.25, -0.55)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Bare/SlapHand:quaternion")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Quaternion(0.1566897, 0.15428245, -0.1259734, 0.96735513)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Bare/SlapHand:visible")
+tracks/2/interp = 0
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Bare/RightFist:visible")
+tracks/3/interp = 0
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_jtm1r"]
+length = 0.55
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Bare/SlapHand:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.13, 0.23, 0.32, 0.55),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0.3, -0.25, -0.55), Vector3(0.36, -0.11, -0.57), Vector3(0.05, -0.08, -0.64), Vector3(-0.22, -0.17, -0.58), Vector3(0.3, -0.25, -0.55)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Bare/SlapHand:quaternion")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.13, 0.23, 0.32, 0.55),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Quaternion(0.1566897, 0.15428245, -0.1259734, 0.96735513), Quaternion(0.5691795, 0.038349077, -0.39888078, 0.7179542), Quaternion(0.40158603, 0.33970192, -0.30184615, 0.79512274), Quaternion(0.4003998, 0.43679795, 0.20323175, 0.779477), Quaternion(0.1566897, 0.15428245, -0.1259734, 0.96735513)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Bare/SlapHand:visible")
+tracks/2/interp = 0
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Bare/RightFist:visible")
+tracks/3/interp = 0
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_gl05k"]
+_data = {
+&"RESET": SubResource("Animation_aboww"),
+&"slap": SubResource("Animation_jtm1r")
+}
+
+[node name="Hands" type="Node3D" unique_id=1891567838]
+script = ExtResource("1_wytfn")
+
+[node name="Bare" type="Node3D" parent="." unique_id=1764152277]
+
+[node name="RightFist" type="Node3D" parent="Bare" unique_id=277388677]
+transform = Transform3D(0.92065525, 0.29207098, 0.2590144, -0.19537309, 0.9191581, -0.34202012, -0.33796936, 0.2642782, 0.9032905, 0.3, -0.25, -0.55)
+
+[node name="Palm" type="MeshInstance3D" parent="Bare/RightFist" unique_id=41204627]
+material_override = ExtResource("2_uwgka")
+cast_shadow = 0
+mesh = SubResource("BoxMesh_imbt3")
+
+[node name="Finger1" type="MeshInstance3D" parent="Bare/RightFist" unique_id=1210149664]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.034, -0.002, -0.04)
+material_override = ExtResource("2_uwgka")
+cast_shadow = 0
+mesh = SubResource("CapsuleMesh_hvkyj")
+
+[node name="Knuckle1" type="MeshInstance3D" parent="Bare/RightFist" unique_id=1864801617]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -0.034, 0.03, -0.018)
+material_override = ExtResource("2_uwgka")
+cast_shadow = 0
+mesh = SubResource("CapsuleMesh_kpdqg")
+
+[node name="Finger2" type="MeshInstance3D" parent="Bare/RightFist" unique_id=1244499045]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0113, -0.002, -0.04)
+material_override = ExtResource("2_uwgka")
+cast_shadow = 0
+mesh = SubResource("CapsuleMesh_ymwdj")
+
+[node name="Knuckle2" type="MeshInstance3D" parent="Bare/RightFist" unique_id=731747690]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -0.0113, 0.03, -0.018)
+material_override = ExtResource("2_uwgka")
+cast_shadow = 0
+mesh = SubResource("CapsuleMesh_5wni8")
+
+[node name="Finger3" type="MeshInstance3D" parent="Bare/RightFist" unique_id=788889470]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0114, -0.002, -0.04)
+material_override = ExtResource("2_uwgka")
+cast_shadow = 0
+mesh = SubResource("CapsuleMesh_lgd5b")
+
+[node name="Knuckle3" type="MeshInstance3D" parent="Bare/RightFist" unique_id=806491184]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0.0114, 0.03, -0.018)
+material_override = ExtResource("2_uwgka")
+cast_shadow = 0
+mesh = SubResource("CapsuleMesh_pfeq3")
+
+[node name="Finger4" type="MeshInstance3D" parent="Bare/RightFist" unique_id=733531159]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0341, -0.002, -0.04)
+material_override = ExtResource("2_uwgka")
+cast_shadow = 0
+mesh = SubResource("CapsuleMesh_l0g0v")
+
+[node name="Knuckle4" type="MeshInstance3D" parent="Bare/RightFist" unique_id=2004649043]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0.0341, 0.03, -0.018)
+material_override = ExtResource("2_uwgka")
+cast_shadow = 0
+mesh = SubResource("CapsuleMesh_n3rqt")
+
+[node name="Thumb" type="MeshInstance3D" parent="Bare/RightFist" unique_id=1102641901]
+transform = Transform3D(0.95105654, 0.309017, -1.3507562e-08, 0, -4.371139e-08, -1, -0.309017, 0.95105654, -4.1572e-08, -0.05, 0.006, -0.012)
+material_override = ExtResource("2_uwgka")
+cast_shadow = 0
+mesh = SubResource("CapsuleMesh_5p7jo")
+
+[node name="Wrist" type="MeshInstance3D" parent="Bare/RightFist" unique_id=428606563]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, -0.002, 0.095)
+material_override = ExtResource("2_uwgka")
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_78dpk")
+
+[node name="Sleeve" type="MeshInstance3D" parent="Bare/RightFist" unique_id=340747748]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, -0.002, 0.3)
+material_override = ExtResource("3_uc1i1")
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_r84rf")
+
+[node name="LeftFist" type="Node3D" parent="Bare" unique_id=1638604731]
+transform = Transform3D(0.92065525, -0.29207098, -0.2590144, 0.19537309, 0.9191581, -0.34202012, 0.33796936, 0.2642782, 0.9032905, -0.3, -0.25, -0.55)
+
+[node name="Palm" type="MeshInstance3D" parent="Bare/LeftFist" unique_id=747229271]
+material_override = ExtResource("2_uwgka")
+cast_shadow = 0
+mesh = SubResource("BoxMesh_1y74u")
+
+[node name="Finger1" type="MeshInstance3D" parent="Bare/LeftFist" unique_id=709332062]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.034, -0.002, -0.04)
+material_override = ExtResource("2_uwgka")
+cast_shadow = 0
+mesh = SubResource("CapsuleMesh_hoher")
+
+[node name="Knuckle1" type="MeshInstance3D" parent="Bare/LeftFist" unique_id=2007548813]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -0.034, 0.03, -0.018)
+material_override = ExtResource("2_uwgka")
+cast_shadow = 0
+mesh = SubResource("CapsuleMesh_yyu62")
+
+[node name="Finger2" type="MeshInstance3D" parent="Bare/LeftFist" unique_id=1167762890]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0113, -0.002, -0.04)
+material_override = ExtResource("2_uwgka")
+cast_shadow = 0
+mesh = SubResource("CapsuleMesh_uotow")
+
+[node name="Knuckle2" type="MeshInstance3D" parent="Bare/LeftFist" unique_id=122158386]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -0.0113, 0.03, -0.018)
+material_override = ExtResource("2_uwgka")
+cast_shadow = 0
+mesh = SubResource("CapsuleMesh_qssk0")
+
+[node name="Finger3" type="MeshInstance3D" parent="Bare/LeftFist" unique_id=624007619]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0114, -0.002, -0.04)
+material_override = ExtResource("2_uwgka")
+cast_shadow = 0
+mesh = SubResource("CapsuleMesh_ivyj0")
+
+[node name="Knuckle3" type="MeshInstance3D" parent="Bare/LeftFist" unique_id=668820560]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0.0114, 0.03, -0.018)
+material_override = ExtResource("2_uwgka")
+cast_shadow = 0
+mesh = SubResource("CapsuleMesh_a6rs8")
+
+[node name="Finger4" type="MeshInstance3D" parent="Bare/LeftFist" unique_id=255644266]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0341, -0.002, -0.04)
+material_override = ExtResource("2_uwgka")
+cast_shadow = 0
+mesh = SubResource("CapsuleMesh_3yl3o")
+
+[node name="Knuckle4" type="MeshInstance3D" parent="Bare/LeftFist" unique_id=108759351]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0.0341, 0.03, -0.018)
+material_override = ExtResource("2_uwgka")
+cast_shadow = 0
+mesh = SubResource("CapsuleMesh_uavvv")
+
+[node name="Thumb" type="MeshInstance3D" parent="Bare/LeftFist" unique_id=1724205799]
+transform = Transform3D(0.95105654, -0.309017, 1.3507562e-08, 0, -4.371139e-08, -1, 0.309017, 0.95105654, -4.1572e-08, 0.05, 0.006, -0.012)
+material_override = ExtResource("2_uwgka")
+cast_shadow = 0
+mesh = SubResource("CapsuleMesh_mx1o6")
+
+[node name="Wrist" type="MeshInstance3D" parent="Bare/LeftFist" unique_id=408130011]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, -0.002, 0.095)
+material_override = ExtResource("2_uwgka")
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_jetfd")
+
+[node name="Sleeve" type="MeshInstance3D" parent="Bare/LeftFist" unique_id=253499578]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, -0.002, 0.3)
+material_override = ExtResource("3_uc1i1")
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_v3ilt")
+
+[node name="SlapHand" type="Node3D" parent="Bare" unique_id=832660496]
+transform = Transform3D(0.92065525, 0.29207098, 0.2590144, -0.19537309, 0.9191581, -0.34202012, -0.33796936, 0.2642782, 0.9032905, 0.3, -0.25, -0.55)
+visible = false
+
+[node name="Palm" type="MeshInstance3D" parent="Bare/SlapHand" unique_id=881063246]
+material_override = ExtResource("2_uwgka")
+cast_shadow = 0
+mesh = SubResource("BoxMesh_ur476")
+
+[node name="Finger1" type="MeshInstance3D" parent="Bare/SlapHand" unique_id=1504461587]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -0.036, 0, -0.0875)
+material_override = ExtResource("2_uwgka")
+cast_shadow = 0
+mesh = SubResource("CapsuleMesh_3ag7t")
+
+[node name="Finger2" type="MeshInstance3D" parent="Bare/SlapHand" unique_id=829380196]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -0.012, 0, -0.095)
+material_override = ExtResource("2_uwgka")
+cast_shadow = 0
+mesh = SubResource("CapsuleMesh_tsdsu")
+
+[node name="Finger3" type="MeshInstance3D" parent="Bare/SlapHand" unique_id=1773216954]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0.012, 0, -0.0925)
+material_override = ExtResource("2_uwgka")
+cast_shadow = 0
+mesh = SubResource("CapsuleMesh_jj66v")
+
+[node name="Finger4" type="MeshInstance3D" parent="Bare/SlapHand" unique_id=596678924]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0.036, 0, -0.0825)
+material_override = ExtResource("2_uwgka")
+cast_shadow = 0
+mesh = SubResource("CapsuleMesh_r01rp")
+
+[node name="Thumb" type="MeshInstance3D" parent="Bare/SlapHand" unique_id=407969588]
+transform = Transform3D(0.7880108, 0.6156615, -2.6911419e-08, 0, -4.371139e-08, -1, -0.6156615, 0.7880108, -3.4445044e-08, -0.065, 0, -0.025)
+material_override = ExtResource("2_uwgka")
+cast_shadow = 0
+mesh = SubResource("CapsuleMesh_23bqi")
+
+[node name="Wrist" type="MeshInstance3D" parent="Bare/SlapHand" unique_id=347928599]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, -0.002, 0.095)
+material_override = ExtResource("2_uwgka")
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_2f48b")
+
+[node name="Sleeve" type="MeshInstance3D" parent="Bare/SlapHand" unique_id=166414903]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, -0.002, 0.3)
+material_override = ExtResource("3_uc1i1")
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_lhor7")
+
+[node name="Hold" type="Node3D" parent="." unique_id=426394138]
+visible = false
+
+[node name="RightFist" type="Node3D" parent="Hold" unique_id=1877763027]
+
+[node name="Palm" type="MeshInstance3D" parent="Hold/RightFist" unique_id=857700388]
+material_override = ExtResource("2_uwgka")
+cast_shadow = 0
+mesh = SubResource("BoxMesh_0a8ax")
+
+[node name="Finger1" type="MeshInstance3D" parent="Hold/RightFist" unique_id=788340880]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.034, -0.002, -0.04)
+material_override = ExtResource("2_uwgka")
+cast_shadow = 0
+mesh = SubResource("CapsuleMesh_hpys6")
+
+[node name="Knuckle1" type="MeshInstance3D" parent="Hold/RightFist" unique_id=1923040040]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -0.034, 0.03, -0.018)
+material_override = ExtResource("2_uwgka")
+cast_shadow = 0
+mesh = SubResource("CapsuleMesh_8tqb3")
+
+[node name="Finger2" type="MeshInstance3D" parent="Hold/RightFist" unique_id=1648398515]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0113, -0.002, -0.04)
+material_override = ExtResource("2_uwgka")
+cast_shadow = 0
+mesh = SubResource("CapsuleMesh_pgrfq")
+
+[node name="Knuckle2" type="MeshInstance3D" parent="Hold/RightFist" unique_id=1496632278]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -0.0113, 0.03, -0.018)
+material_override = ExtResource("2_uwgka")
+cast_shadow = 0
+mesh = SubResource("CapsuleMesh_58wwl")
+
+[node name="Finger3" type="MeshInstance3D" parent="Hold/RightFist" unique_id=1575636731]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0114, -0.002, -0.04)
+material_override = ExtResource("2_uwgka")
+cast_shadow = 0
+mesh = SubResource("CapsuleMesh_y83ew")
+
+[node name="Knuckle3" type="MeshInstance3D" parent="Hold/RightFist" unique_id=909078362]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0.0114, 0.03, -0.018)
+material_override = ExtResource("2_uwgka")
+cast_shadow = 0
+mesh = SubResource("CapsuleMesh_kawc1")
+
+[node name="Finger4" type="MeshInstance3D" parent="Hold/RightFist" unique_id=730010792]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0341, -0.002, -0.04)
+material_override = ExtResource("2_uwgka")
+cast_shadow = 0
+mesh = SubResource("CapsuleMesh_pyji7")
+
+[node name="Knuckle4" type="MeshInstance3D" parent="Hold/RightFist" unique_id=926060467]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0.0341, 0.03, -0.018)
+material_override = ExtResource("2_uwgka")
+cast_shadow = 0
+mesh = SubResource("CapsuleMesh_gx03v")
+
+[node name="Thumb" type="MeshInstance3D" parent="Hold/RightFist" unique_id=662578990]
+transform = Transform3D(0.95105654, 0.309017, -1.3507562e-08, 0, -4.371139e-08, -1, -0.309017, 0.95105654, -4.1572e-08, -0.05, 0.006, -0.012)
+material_override = ExtResource("2_uwgka")
+cast_shadow = 0
+mesh = SubResource("CapsuleMesh_5yn3r")
+
+[node name="Wrist" type="MeshInstance3D" parent="Hold/RightFist" unique_id=122550069]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, -0.002, 0.095)
+material_override = ExtResource("2_uwgka")
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_p41dc")
+
+[node name="Sleeve" type="MeshInstance3D" parent="Hold/RightFist" unique_id=1260754399]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, -0.002, 0.3)
+material_override = ExtResource("3_uc1i1")
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_vxpbk")
+
+[node name="LeftFist" type="Node3D" parent="Hold" unique_id=1766794981]
+
+[node name="Palm" type="MeshInstance3D" parent="Hold/LeftFist" unique_id=1919819117]
+material_override = ExtResource("2_uwgka")
+cast_shadow = 0
+mesh = SubResource("BoxMesh_eemcj")
+
+[node name="Finger1" type="MeshInstance3D" parent="Hold/LeftFist" unique_id=2060956406]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.034, -0.002, -0.04)
+material_override = ExtResource("2_uwgka")
+cast_shadow = 0
+mesh = SubResource("CapsuleMesh_atpqg")
+
+[node name="Knuckle1" type="MeshInstance3D" parent="Hold/LeftFist" unique_id=1647156554]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -0.034, 0.03, -0.018)
+material_override = ExtResource("2_uwgka")
+cast_shadow = 0
+mesh = SubResource("CapsuleMesh_sgx2w")
+
+[node name="Finger2" type="MeshInstance3D" parent="Hold/LeftFist" unique_id=1001577822]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0113, -0.002, -0.04)
+material_override = ExtResource("2_uwgka")
+cast_shadow = 0
+mesh = SubResource("CapsuleMesh_hlb3q")
+
+[node name="Knuckle2" type="MeshInstance3D" parent="Hold/LeftFist" unique_id=1264767419]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -0.0113, 0.03, -0.018)
+material_override = ExtResource("2_uwgka")
+cast_shadow = 0
+mesh = SubResource("CapsuleMesh_3aibc")
+
+[node name="Finger3" type="MeshInstance3D" parent="Hold/LeftFist" unique_id=830857226]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0114, -0.002, -0.04)
+material_override = ExtResource("2_uwgka")
+cast_shadow = 0
+mesh = SubResource("CapsuleMesh_d1sf6")
+
+[node name="Knuckle3" type="MeshInstance3D" parent="Hold/LeftFist" unique_id=784070411]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0.0114, 0.03, -0.018)
+material_override = ExtResource("2_uwgka")
+cast_shadow = 0
+mesh = SubResource("CapsuleMesh_fh4jw")
+
+[node name="Finger4" type="MeshInstance3D" parent="Hold/LeftFist" unique_id=181822651]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0341, -0.002, -0.04)
+material_override = ExtResource("2_uwgka")
+cast_shadow = 0
+mesh = SubResource("CapsuleMesh_s364i")
+
+[node name="Knuckle4" type="MeshInstance3D" parent="Hold/LeftFist" unique_id=1681542303]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0.0341, 0.03, -0.018)
+material_override = ExtResource("2_uwgka")
+cast_shadow = 0
+mesh = SubResource("CapsuleMesh_ulinv")
+
+[node name="Thumb" type="MeshInstance3D" parent="Hold/LeftFist" unique_id=773755607]
+transform = Transform3D(0.95105654, -0.309017, 1.3507562e-08, 0, -4.371139e-08, -1, 0.309017, 0.95105654, -4.1572e-08, 0.05, 0.006, -0.012)
+material_override = ExtResource("2_uwgka")
+cast_shadow = 0
+mesh = SubResource("CapsuleMesh_nccaq")
+
+[node name="Wrist" type="MeshInstance3D" parent="Hold/LeftFist" unique_id=195410219]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, -0.002, 0.095)
+material_override = ExtResource("2_uwgka")
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_5d1jw")
+
+[node name="Sleeve" type="MeshInstance3D" parent="Hold/LeftFist" unique_id=995516199]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, -0.002, 0.3)
+material_override = ExtResource("3_uc1i1")
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_axb3y")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1451788281]
+libraries/ = SubResource("AnimationLibrary_gl05k")
