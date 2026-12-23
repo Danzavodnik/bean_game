@@ -24,9 +24,10 @@ andres filer eller göra samma sak två gånger.
 | `Docs/`, `CLAUDE.md` | båda, små ändringar, pusha direkt |
 
 ## Utvecklare A – Danzavodnik (spelkod och bana)
-- **Paxat just nu:** inget.
+- **Paxat just nu (M5, branch `feature/m5-buyer-and-money`):** `scripts/`, `scenes/backyard.tscn`,
+  `scenes/player.tscn`, `scenes/hud.tscn`, `Docs/07_Roadmap.md`.
 - **Senast klart:** M0–M4, på `main`.
-- **Näst på tur:** M5 inventarie, gubben och pengar.
+- **Näst på tur:** M6 butik och verktyg.
 
 ## Utvecklare B – kollegan (växtmodeller och animationer)
 - **Paxat just nu:** växtmodeller och animationer (fyll i filer och mappar).
@@ -49,6 +50,7 @@ M4 behöver veta hur modellerna ser ut för att kunna byta ut greyboxen utan oms
 
 ## Logg (nyast överst)
 Format: `datum | vem | commit-ämne | rörda filer/mappar | att tänka på`
+- 2026-12-23 | A | Paxar M5 | se sektion A | B: rör inte dessa filer förrän M5 är på `main`.
 - 2026-12-23 | A | M4 på `main`, paxningen släppt | `WORKDISTRIBUTION.md` | B: kör `git pull`.
 - 2026-12-23 | A | M4 plantera och växa | `scripts/`, `data/species/common.tres`, `plot.tscn`, `player.tscn`, `hud.tscn` | B: modeller kopplas in via `model_scene`, se Överlämning.
 - 2026-12-23 | A | Paxar M4 | se sektion A | B: rör inte dessa filer förrän M4 är på `main`.
