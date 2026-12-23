@@ -8,6 +8,8 @@
 [ext_resource type="PackedScene" uid="uid://b0ot3w5m8twq5" path="res://scenes/models/tools/hands.tscn" id="4_fjrip"]
 [ext_resource type="Script" uid="uid://bhf6paahra6b4" path="res://scripts/economy/wallet.gd" id="5_qlg0r"]
 [ext_resource type="PackedScene" path="res://scenes/models/tools/shears.tscn" id="5_smehm"]
+[ext_resource type="Script" path="res://scripts/tools/equipment.gd" id="6_equip"]
+[ext_resource type="Script" path="res://scripts/ui/hotbar.gd" id="7_hotbar"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_dqkch"]
 radius = 0.3
@@ -51,3 +53,9 @@ script = ExtResource("4_dqkch")
 
 [node name="Wallet" type="Node" parent="." unique_id=835436402]
 script = ExtResource("5_qlg0r")
+
+[node name="Equipment" type="Node" parent="."]
+script = ExtResource("6_equip")
+
+[node name="Hotbar" type="CanvasLayer" parent="."]
+script = ExtResource("7_hotbar")
