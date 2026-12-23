@@ -54,6 +54,7 @@ M4 behöver veta hur modellerna ser ut för att kunna byta ut greyboxen utan oms
 
 ## Logg (nyast överst)
 Format: `datum | vem | commit-ämne | rörda filer/mappar | att tänka på`
+- 2026-12-23 | B | Fiendestrid: hopp ur plantan, ben, hoppattack, växtattack, spelarens 10 HP (branch `feature/bean-combat`) | `scripts/enemies/`, `scripts/plants/`, `scripts/player/player_health.gd`, `scripts/ui/hud.gd`, `hud.tscn`, `plantbox.tscn`, `scenes/enemies/` | A: skada på spelaren via `PlayerHealth.find(node).take_damage(1)`. Läser `Hands.is_slapping()`, `is_holding()`, `is_right_hand_busy()`.
 - 2026-12-23 | B | Paxar fiendestrid och spelarens HP | se sektion B | A: HP-mätaren hamnar uppe till vänster ovanför pengarna; `player.tscn` rörs inte.
 - 2026-12-23 | A | Paxar snabbfält med 9 platser | `scripts/tools/`, `scripts/ui/hotbar.gd`, `inventory.gd`, `player.tscn`, `project.godot` | Mushjul och 1–9 byter föremål.
 - 2026-12-23 | B | Green Bean på `main`, paxningen släppt | `scripts/plants/`, `scripts/enemies/`, `scenes/plantbox.tscn`, `scenes/enemies/`, `backyard.tscn`, `scripts/economy/`, `hud.tscn`, `shed_interior.tscn` | A: kör `git pull`. Gamla växter, frön och bönförsäljning är borta, så inga pengar går att tjäna än. B tar växter och fiender; prata ihop er före M7.
