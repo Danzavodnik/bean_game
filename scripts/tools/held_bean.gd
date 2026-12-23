@@ -1,7 +1,7 @@
 class_name HeldBean
 extends Node3D
-## Bönan i höger hand. Vänsterklick inspekterar: bönan lyfts fram, solen blänker i den i en sekund
-## och statskortet visas. Klicka igen för att sänka den. Q lägger den på marken.
+## Bönan i höger hand. I inspekterar: bönan lyfts fram, solen blänker i den i en sekund
+## och statskortet visas. Tryck I igen för att sänka den. Q lägger den på marken.
 
 const INFO: BeanInfo = preload("res://data/beans/green_bean.tres")
 const SKIN: Material = preload("res://materials/pal_skin.tres")
@@ -39,7 +39,7 @@ func _input(event: InputEvent) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if visible and event.is_action_pressed("use_tool") and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
+	if visible and event.is_action_pressed("inspect"):
 		if inspecting:
 			lower()
 		else:
