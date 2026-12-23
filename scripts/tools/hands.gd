@@ -1,7 +1,7 @@
 extends Node3D
 ## Spelarens händer. Tomhänt: två nävar, och vänsterklick ger en örfil (ingen skada än).
 ## Med vattenkannan framme greppar båda händerna kannan och följer med när den rör sig.
-## Med häcksaxen framme syns bara vänster näve; högerhanden ingår i saxens scen.
+## Med häcksaxen eller en böna framme syns bara vänster näve; högerhanden ingår i föremålet.
 
 @export var held_item: Node3D
 ## Verktyg som bara upptar högerhanden.
@@ -15,6 +15,8 @@ extends Node3D
 @export var left_elbow: Vector3 = Vector3(-0.2, -0.65, -0.3)
 
 var _item_pivot: Node3D
+
+@onready var _held_bean: Node3D = get_node_or_null("../HeldBean") as Node3D
 
 @onready var _bare: Node3D = $Bare
 @onready var _hold: Node3D = $Hold
@@ -35,6 +37,8 @@ func _ready() -> void:
 		one_hand_item = get_node_or_null("../Shears") as Node3D
 	if one_hand_item:
 		one_hand_item.visibility_changed.connect(_refresh)
+	if _held_bean:
+		_held_bean.visibility_changed.connect(_refresh)
 	_refresh()
 
 
@@ -58,7 +62,7 @@ func is_slapping() -> bool:
 
 
 func is_right_hand_busy() -> bool:
-	return one_hand_item != null and one_hand_item.visible
+	return (one_hand_item != null and one_hand_item.visible) or (_held_bean != null and _held_bean.visible)
 
 
 func slap() -> void:

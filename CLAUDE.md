@@ -51,3 +51,9 @@ den andre äger eller har paxat. Vet du inte om din utvecklare är A eller B, fr
 - Kommunicera med signaler. Högst en autoload: `GameServices`.
 - Ett skript gör en sak. `@export` för det som ska kunna justeras.
 - Indata via InputMap (`Input.get_vector`, `is_action_pressed`), aldrig hårdkodade tangenter.
+
+## Bönans stats (ej bestämda)
+- Statsen på bönan **bestäms av utvecklare B (kollegan)**. Lämna dem tomma tills dess och hitta inte på
+  egna namn eller värden.
+- De fylls i `data/beans/green_bean.tres` (`BeanInfo`: `stat_names` och `stat_values`). Tom sträng visas
+  som streck på inspektionskortet (`scripts/ui/bean_card.gd`).

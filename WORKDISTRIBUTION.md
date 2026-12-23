@@ -24,9 +24,8 @@ andres filer eller göra samma sak två gånger.
 | `Docs/`, `CLAUDE.md` | båda, små ändringar, pusha direkt |
 
 ## Utvecklare A – Danzavodnik (spelkod och bana)
-- **Paxat just nu (snabbfält med 9 platser, branch `feature/hotbar`):** `scripts/tools/`, `scripts/ui/hotbar.gd`,
-  `scripts/economy/inventory.gd`, `scenes/player.tscn`, `project.godot`.
-- **Senast klart:** häcksaxen i handen med klippanimation. Allt ligger på `main`.
+- **Paxat just nu:** inget.
+- **Senast klart:** bönan plockas upp med E och inspekteras med statskort. Allt ligger på `main`.
 - **Näst på tur:** gemensamt speltest, sedan M7 aggression och strid.
 
 ## Utvecklare B – kollegan (växtmodeller och animationer)
@@ -51,10 +50,18 @@ M4 behöver veta hur modellerna ser ut för att kunna byta ut greyboxen utan oms
 - (A → B) Vattenkannan (modell + animation) görs av A i `scenes/models/tools/`, på användarens begäran.
   Gör ingen egen.
 - (A → B) Säg till om överlämningsförslaget ovan inte passar hur du bygger modellerna.
+- (A → B) Fyll i bönans stats i `data/beans/green_bean.tres`; namn och värden bestämmer du (på engelska).
+- (A → B) A stänger av `BeanDrop`s upplockning vid beröring (`bean_collector.gd`) så att den tas med E. Byter du
+  klassnamnet `BeanDrop` eller sökvägen till `green_bean_drop.tscn`, säg till.
 
 ## Logg (nyast överst)
 Format: `datum | vem | commit-ämne | rörda filer/mappar | att tänka på`
 - 2026-12-23 | B | Fiendestrid: hopp ur plantan, ben, hoppattack, växtattack, spelarens 10 HP (branch `feature/bean-combat`) | `scripts/enemies/`, `scripts/plants/`, `scripts/player/player_health.gd`, `scripts/ui/hud.gd`, `hud.tscn`, `plantbox.tscn`, `scenes/enemies/` | A: skada på spelaren via `PlayerHealth.find(node).take_damage(1)`. Läser `Hands.is_slapping()`, `is_holding()`, `is_right_hand_busy()`.
+- 2026-12-23 | A | Bönan på `main`, paxningen släppt | `WORKDISTRIBUTION.md` | B: kör `git pull`.
+- 2026-12-23 | A | Plocka upp och inspektera böna | `scripts/`, `data/beans/`, `player.tscn`, `CLAUDE.md` | B: se Önskemål (stats och `BeanDrop`).
+- 2026-12-23 | A | Paxar plocka upp och inspektera böna | `scripts/tools/`, `scripts/ui/`, `data/beans/`, `player.tscn`, `CLAUDE.md` | B: `BeanDrop` plockas upp med E i stället för att gås på.
+- 2026-12-23 | A | Snabbfältet på `main`, paxningen släppt | `WORKDISTRIBUTION.md` | B: kör `git pull`.
+- 2026-12-23 | A | Snabbfält med 9 platser | `inventory.gd`, `scripts/tools/`, `scripts/ui/hotbar.gd`, `player.tscn`, `project.godot` | Nya föremål: `Inventory.add_tool(id)`, namn i `hotbar.gd`, visning i `equipment.gd`. `inventory.tools` heter nu `slots`.
 - 2026-12-23 | B | Paxar fiendestrid och spelarens HP | se sektion B | A: HP-mätaren hamnar uppe till vänster ovanför pengarna; `player.tscn` rörs inte.
 - 2026-12-23 | A | Paxar snabbfält med 9 platser | `scripts/tools/`, `scripts/ui/hotbar.gd`, `inventory.gd`, `player.tscn`, `project.godot` | Mushjul och 1–9 byter föremål.
 - 2026-12-23 | B | Green Bean på `main`, paxningen släppt | `scripts/plants/`, `scripts/enemies/`, `scenes/plantbox.tscn`, `scenes/enemies/`, `backyard.tscn`, `scripts/economy/`, `hud.tscn`, `shed_interior.tscn` | A: kör `git pull`. Gamla växter, frön och bönförsäljning är borta, så inga pengar går att tjäna än. B tar växter och fiender; prata ihop er före M7.

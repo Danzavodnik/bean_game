@@ -1,0 +1,70 @@
+extends CanvasLayer
+## Snabbfältet längst ner: 9 platser, den valda har ljus ram.
+
+const NAMES: Dictionary = {
+	&"watering_can": "Watering\nCan",
+	&"hedge_shears": "Hedge\nShears",
+	&"spade": "Spade",
+}
+const SLOT_SIZE: Vector2 = Vector2(68, 68)
+
+var _panels: Array[Panel] = []
+var _labels: Array[Label] = []
+var _normal: StyleBoxFlat = _style(Color(1, 1, 1, 0.25), 2)
+var _chosen: StyleBoxFlat = _style(Color(1.0, 0.85, 0.3, 1.0), 4)
+
+@onready var _inventory: Inventory = get_node("../Inventory") as Inventory
+
+
+func _ready() -> void:
+	var row := HBoxContainer.new()
+	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	row.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM)
+	row.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	row.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	row.offset_bottom = -12.0
+	add_child(row)
+	for index: int in Inventory.SLOT_COUNT:
+		row.add_child(_make_slot(index))
+	_inventory.slots_changed.connect(_refresh)
+	_inventory.selected_changed.connect(_refresh)
+	_refresh()
+
+
+func _make_slot(index: int) -> Panel:
+	var panel := Panel.new()
+	panel.custom_minimum_size = SLOT_SIZE
+	panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+
+	var number := Label.new()
+	number.text = str(index + 1)
+	number.position = Vector2(6, 2)
+	number.add_theme_font_size_override("font_size", 12)
+	panel.add_child(number)
+
+	var item := Label.new()
+	item.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	item.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	item.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	item.add_theme_font_size_override("font_size", 13)
+	panel.add_child(item)
+
+	_panels.append(panel)
+	_labels.append(item)
+	return panel
+
+
+func _refresh() -> void:
+	for index: int in _panels.size():
+		var id: StringName = _inventory.slots[index]
+		_labels[index].text = "Green\nBean" if BeanCollector.is_bean(id) else NAMES.get(id, String(id))
+		_panels[index].add_theme_stylebox_override("panel", _chosen if index == _inventory.selected else _normal)
+
+
+static func _style(border: Color, width: int) -> StyleBoxFlat:
+	var style := StyleBoxFlat.new()
+	style.bg_color = Color(0, 0, 0, 0.45)
+	style.border_color = border
+	style.set_border_width_all(width)
+	style.set_corner_radius_all(6)
+	return style
