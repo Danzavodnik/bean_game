@@ -24,7 +24,7 @@ andres filer eller göra samma sak två gånger.
 | `Docs/`, `CLAUDE.md` | båda, små ändringar, pusha direkt |
 
 ## Utvecklare A – Danzavodnik (spelkod och bana)
-- **Paxat just nu:** inget.
+- **Paxat just nu (engelsk speltext, branch `feature/english-ui`):** `scripts/`, `data/`, `scenes/hud.tscn`.
 - **Senast klart:** M0–M5, på `main`.
 - **Näst på tur:** M6 butik och verktyg.
 
@@ -49,6 +49,7 @@ M4 behöver veta hur modellerna ser ut för att kunna byta ut greyboxen utan oms
 
 ## Logg (nyast överst)
 Format: `datum | vem | commit-ämne | rörda filer/mappar | att tänka på`
+- 2026-12-23 | A | Paxar översättning till engelska | se sektion A | B: all text i spelet ska vara på engelska.
 - 2026-12-23 | A | M5 på `main`, paxningen släppt | `WORKDISTRIBUTION.md` | B: kör `git pull`.
 - 2026-12-23 | A | M5 gubben och pengar | `scripts/`, `backyard.tscn`, `player.tscn`, `hud.tscn` | `get_prompt(player)` har fått ett argument.
 - 2026-12-23 | A | Paxar M5 | se sektion A | B: rör inte dessa filer förrän M5 är på `main`.
