@@ -10,9 +10,8 @@
 - Bygg saker som egna scener (`player.tscn`, `shed.tscn`, `plot.tscn`) och instansiera dem.
 - Testa i egen `sandbox_<namn>.tscn`.
 
-## Ansvar (förslag)
-- **Dev A:** spelare, interaktion, verktyg, strid, UI.
-- **Dev B:** växter, frön, kemi, ekonomi, data.
+## Ansvar
+Se `WORKDISTRIBUTION.md` i projektroten: där står vem som äger vad och vad som pågår.
 
 ## Kom igång (båda)
 1. Godot 4.8 och Node.js installerade (MCP-servern körs med `npx`).

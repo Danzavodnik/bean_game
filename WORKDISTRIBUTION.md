@@ -1,0 +1,51 @@
+# Arbetsfördelning
+
+Gemensam tavla för båda utvecklarna och deras Claude-sessioner. Syftet är att ingen ska skriva över den
+andres filer eller göra samma sak två gånger.
+
+## Regler (gäller varje session och varje commit)
+1. **Innan du börjar:** `git pull` (eller `git fetch --all`) och läs den här filen. Kolla även den andres
+   branch: `git log --all --oneline -10` och `git show origin/<branch>:WORKDISTRIBUTION.md`.
+2. **Paxa först:** skriv i din egen sektion vad du ska göra och vilka filer du rör, commit och push,
+   *innan* du börjar bygga.
+3. **Rör inte** filer eller mappar som den andre har paxat eller äger. Behövs en ändring där: skriv den
+   under "Önskemål till den andre".
+4. **Vid varje commit:** uppdatera din egen sektion och lägg en rad överst i loggen, i *samma* commit.
+5. **Push:** den andre ser ingenting förrän du har pushat. Fråga din utvecklare om push efter varje commit.
+6. Ändra bara **din egen** sektion. Släpp paxningen när arbetet är inne på `main`.
+
+## Ägarskap (tills annat skrivs här)
+| Område | Ägare |
+|---|---|
+| `assets/models/`, `assets/animations/`, modellernas egna `.tscn` under `scenes/models/` | B |
+| `scripts/`, `data/` | A |
+| `scenes/backyard.tscn`, `player.tscn`, `hud.tscn`, `shed*.tscn`, `plot.tscn` | A |
+| `project.godot` | en i taget, paxa före ändring |
+| `Docs/`, `CLAUDE.md` | båda, små ändringar, pusha direkt |
+
+## Utvecklare A – Danzavodnik (spelkod och bana)
+- **Paxat just nu:** inget.
+- **Senast klart:** M0–M3 (projektgrund, greybox, spelare, inrett skjul), på `main`.
+- **Näst på tur:** M4 plantera och växa (väntar på OK). Rör `scripts/plants/`, `scripts/seeds/`, `data/`,
+  `scenes/plot.tscn`.
+
+## Utvecklare B – kollegan (växtmodeller och animationer)
+- **Paxat just nu:** växtmodeller och animationer (fyll i filer och mappar).
+- **Senast klart:** –
+- **Näst på tur:** –
+
+## Överlämning: växtmodeller ↔ kod (förslag, B får ändra)
+M4 behöver veta hur modellerna ser ut för att kunna byta ut greyboxen utan omskrivning.
+- En mapp per art: `assets/models/plants/<art_id>/` (art-id från `Docs/05_BeanCatalog.md`, t.ex. `common`).
+- Format `.glb`, 1 enhet = 1 m, origo vid markytan, +Y upp.
+- En scen per art: `scenes/models/plants/<art_id>.tscn` med `Node3D` som rot.
+- Animationer i en `AnimationPlayer` med namnen `grow`, `idle`, senare `attack`, `hit`, `die`.
+- `grow` går från frö (0 %) till full höjd (100 %), så att koden kan styra den efter tillväxttiden.
+- Höga arter (upp till 60 m) byggs i segment, inte som en enda stor mesh.
+
+## Önskemål till den andre
+- (A → B) Säg till om överlämningsförslaget ovan inte passar hur du bygger modellerna.
+
+## Logg (nyast överst)
+Format: `datum | vem | commit-ämne | rörda filer/mappar | att tänka på`
+- 2026-12-23 | A | Arbetsfördelning införd | `WORKDISTRIBUTION.md`, `CLAUDE.md`, `Docs/08_TeamWorkflow.md`, `.gitattributes` | B: kör `git pull` innan nästa session.

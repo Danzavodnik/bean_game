@@ -19,6 +19,11 @@ Design ligger i `Docs/`:
 - MCP: `godot-mcp-server` 0.6.1 (se `.mcp.json`) + pluginen `addons/godot_mcp`. Godot-editorn måste vara
   öppen med projektet. Använd MCP för scener och noder, och kontrollera fel efter varje steg.
 
+## Samarbete: `WORKDISTRIBUTION.md` (obligatoriskt)
+Två utvecklare med varsin Claude. **Läs `WORKDISTRIBUTION.md` innan du gör något** (efter `git pull`/`fetch`),
+paxa filerna innan du bygger, och uppdatera din sektion och loggen i **varje commit**. Rör aldrig filer som
+den andre äger eller har paxat. Vet du inte om din utvecklare är A eller B, fråga.
+
 ## Arbetsregler (viktigast)
 1. **En milstolpe i taget.** Gör bara nästa ej avklarade milstolpe i `Docs/07_Roadmap.md`.
 2. **Planera först.** Kort plan (max ~10 punkter), vänta på OK innan du bygger.
