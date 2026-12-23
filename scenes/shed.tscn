@@ -24,11 +24,6 @@ use_collision = true
 size = Vector3(7.6, 0.25, 9.6)
 material = ExtResource("2_j5w88")
 
-[node name="DoorHandle" type="CSGBox3D" parent="." unique_id=1399388270]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.6, 1.05, 2.1)
-size = Vector3(0.08, 0.15, 0.1)
-material = ExtResource("4_jhr7m")
-
 [node name="WindowEast1" type="CSGBox3D" parent="." unique_id=2098826214]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.52, 1.8, -0.2)
 size = Vector3(0.08, 1.1, 1.7)
@@ -55,7 +50,7 @@ size = Vector3(0.1, 2.3, 1.2)
 material = ExtResource("6_gbkui")
 
 [node name="Handle" type="CSGBox3D" parent="DoorHinge" unique_id=295086655]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.07, 1.05, 0.2)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.07, 1.05, 1.02)
 size = Vector3(0.08, 0.15, 0.1)
 material = ExtResource("4_jhr7m")
 
