@@ -42,6 +42,8 @@ den andre äger eller har paxat. Vet du inte om din utvecklare är A eller B, fr
 - Höga växter: enkla meshar i segment, kamerans `far` ≈ 300 m, lätt dimma.
 
 ## Kodkonventioner
+- **All text som spelaren ser är på engelska** (prompter, HUD, repliker, namn på bönor, traits, kemikalier
+  och verktyg). Valutan heter Bean Coins (BC). Docs och kommentarer får vara på svenska.
 - Engelska namn i kod, svenska går bra i kommentarer och docs.
 - Typad GDScript (`var speed: float = 4.0`). `class_name` för återanvända typer.
 - Filer och mappar `snake_case`, noder och klasser `PascalCase`.

@@ -8,9 +8,9 @@ signal sold(count: int, value: int)
 func get_prompt(player: Node3D) -> String:
 	var inventory := _inventory(player)
 	if inventory == null or inventory.total() == 0:
-		return "Gubben: inga bönor att sälja"
-	var noun: String = "böna" if inventory.total() == 1 else "bönor"
-	return "Sälj %d %s (%d BK)" % [inventory.total(), noun, inventory.value()]
+		return "Old Man: no beans to sell"
+	var noun: String = "bean" if inventory.total() == 1 else "beans"
+	return "Sell %d %s (%d BC)" % [inventory.total(), noun, inventory.value()]
 
 
 func can_press(player: Node3D) -> bool:
@@ -28,8 +28,8 @@ func interact(player: Node3D) -> void:
 	wallet.add(value)
 	var hud := player.get_node_or_null("HUD")
 	if hud:
-		var remark: String = "Hm. Liten." if count == 1 else "Hm. %d stycken." % count
-		hud.show_message("Gubben: \"%s %d BK.\"" % [remark, value])
+		var remark: String = "Hm. A small one." if count == 1 else "Hm. %d of them." % count
+		hud.show_message("Old Man: \"%s %d BC.\"" % [remark, value])
 	sold.emit(count, value)
 	super(player)
 

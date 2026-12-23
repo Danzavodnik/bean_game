@@ -5,7 +5,7 @@ extends Area3D
 signal interacted(player: Node3D)
 
 ## Text som visas i HUD. Tangenten läggs till av HUD:en.
-@export var prompt: String = "Interagera"
+@export var prompt: String = "Interact"
 
 
 func get_prompt(_player: Node3D) -> String:

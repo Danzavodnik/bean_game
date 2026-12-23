@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1")
 id = &"common"
-display_name = "Vanlig böna"
+display_name = "Common Bean"
 seed_price = 0
 base_sell_price = 5
 grow_time = 60.0

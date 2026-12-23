@@ -13,10 +13,10 @@ signal harvested(species: BeanSpecies)
 func get_prompt(_player: Node3D) -> String:
 	match plant.stage:
 		PlantGrowth.Stage.EMPTY:
-			return "Plantera %s" % seed_species.display_name
+			return "Plant %s" % seed_species.display_name
 		PlantGrowth.Stage.MATURE:
-			return "Skörda %s" % plant.species.display_name
-	return "%s växer (%d %%)" % [plant.species.display_name, floori(plant.progress() * 100.0)]
+			return "Harvest %s" % plant.species.display_name
+	return "%s growing (%d%%)" % [plant.species.display_name, floori(plant.progress() * 100.0)]
 
 
 func can_interact(_player: Node3D) -> bool:

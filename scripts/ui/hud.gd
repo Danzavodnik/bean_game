@@ -1,5 +1,5 @@
 extends CanvasLayer
-## Sikte och interaktionsprompten "[E] Öppna dörren".
+## Sikte och interaktionsprompten "[E] Open door".
 
 @export var interactor_path: NodePath
 @export var inventory_path: NodePath
@@ -26,7 +26,7 @@ func _ready() -> void:
 		_on_beans_changed(inventory.total())
 	var interactor := get_node_or_null(interactor_path) as PlayerInteractor
 	if interactor == null:
-		push_warning("HUD hittar ingen PlayerInteractor.")
+		push_warning("HUD found no PlayerInteractor.")
 		return
 	interactor.prompt_changed.connect(_on_prompt_changed)
 	_on_prompt_changed(interactor.current_prompt, interactor.current_pressable)
@@ -38,7 +38,7 @@ func _on_prompt_changed(prompt: String, pressable: bool) -> void:
 
 
 func _on_beans_changed(total: int) -> void:
-	_bean_label.text = "Bönor: %d" % total
+	_bean_label.text = "Beans: %d" % total
 
 
 ## Visar en kort replik mitt på skärmen.
@@ -56,4 +56,4 @@ func _process(delta: float) -> void:
 
 
 func _on_money_changed(money: int) -> void:
-	_money_label.text = "%d BK" % money
+	_money_label.text = "%d BC" % money

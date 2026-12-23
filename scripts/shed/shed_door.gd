@@ -16,7 +16,7 @@ func _ready() -> void:
 
 
 func get_prompt(_player: Node3D) -> String:
-	return "Stäng dörren" if is_open else "Öppna dörren"
+	return "Close door" if is_open else "Open door"
 
 
 func interact(player: Node3D) -> void:

@@ -44,7 +44,7 @@ theme_override_colors/font_color = Color(0.9490196, 0.75686276, 0.30588236, 1)
 theme_override_colors/font_outline_color = Color(0.11764706, 0.11764706, 0.14117648, 1)
 theme_override_constants/outline_size = 6
 theme_override_font_sizes/font_size = 26
-text = "Bönor: 0"
+text = "Beans: 0"
 
 [node name="MoneyLabel" type="Label" parent="." unique_id=505513944]
 offset_left = 24.0
@@ -55,7 +55,7 @@ theme_override_colors/font_color = Color(0.9490196, 0.75686276, 0.30588236, 1)
 theme_override_colors/font_outline_color = Color(0.11764706, 0.11764706, 0.14117648, 1)
 theme_override_constants/outline_size = 6
 theme_override_font_sizes/font_size = 26
-text = "0 BK"
+text = "0 BC"
 
 [node name="MessageLabel" type="Label" parent="." unique_id=1228556191]
 visible = false
