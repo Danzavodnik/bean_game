@@ -24,9 +24,8 @@ andres filer eller göra samma sak två gånger.
 | `Docs/`, `CLAUDE.md` | båda, små ändringar, pusha direkt |
 
 ## Utvecklare A – Danzavodnik (spelkod och bana)
-- **Paxat just nu (snabbfält med 9 platser, branch `feature/hotbar`):** `scripts/tools/`, `scripts/ui/hotbar.gd`,
-  `scripts/economy/inventory.gd`, `scenes/player.tscn`, `project.godot`.
-- **Senast klart:** snabbfält med 9 platser, mushjul och 1–9 (på `feature/hotbar`, ej på `main` än).
+- **Paxat just nu:** inget.
+- **Senast klart:** snabbfält med 9 platser, mushjul och 1–9. Allt ligger på `main`.
 - **Näst på tur:** gemensamt speltest, sedan M7 aggression och strid.
 
 ## Utvecklare B – kollegan (växtmodeller och animationer)
@@ -52,6 +51,7 @@ M4 behöver veta hur modellerna ser ut för att kunna byta ut greyboxen utan oms
 
 ## Logg (nyast överst)
 Format: `datum | vem | commit-ämne | rörda filer/mappar | att tänka på`
+- 2026-12-23 | A | Snabbfältet på `main`, paxningen släppt | `WORKDISTRIBUTION.md` | B: kör `git pull`.
 - 2026-12-23 | A | Snabbfält med 9 platser | `inventory.gd`, `scripts/tools/`, `scripts/ui/hotbar.gd`, `player.tscn`, `project.godot` | Nya föremål: `Inventory.add_tool(id)`, namn i `hotbar.gd`, visning i `equipment.gd`. `inventory.tools` heter nu `slots`.
 - 2026-12-23 | A | Paxar snabbfält med 9 platser | `scripts/tools/`, `scripts/ui/hotbar.gd`, `inventory.gd`, `player.tscn`, `project.godot` | Mushjul och 1–9 byter föremål.
 - 2026-12-23 | B | Green Bean på `main`, paxningen släppt | `scripts/plants/`, `scripts/enemies/`, `scenes/plantbox.tscn`, `scenes/enemies/`, `backyard.tscn`, `scripts/economy/`, `hud.tscn`, `shed_interior.tscn` | A: kör `git pull`. Gamla växter, frön och bönförsäljning är borta, så inga pengar går att tjäna än. B tar växter och fiender; prata ihop er före M7.
