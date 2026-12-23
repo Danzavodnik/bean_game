@@ -24,7 +24,8 @@ andres filer eller göra samma sak två gånger.
 | `Docs/`, `CLAUDE.md` | båda, små ändringar, pusha direkt |
 
 ## Utvecklare A – Danzavodnik (spelkod och bana)
-- **Paxat just nu:** inget.
+- **Paxat just nu (vattenkanna, branch `feature/watering-can`):** `scenes/models/tools/`, `scripts/tools/`,
+  `scenes/player.tscn`, `project.godot`, `materials/pal_water*`.
 - **Senast klart:** M0–M6, på `main`.
 - **Näst på tur:** gemensamt speltest, sedan M7 aggression och strid.
 
@@ -45,10 +46,13 @@ M4 behöver veta hur modellerna ser ut för att kunna byta ut greyboxen utan oms
   (`data/species/<art_id>.tres`, A gör det). Koden söker upp `AnimationPlayer` och spolar `grow` efter tillväxten.
 
 ## Önskemål till den andre
+- (A → B) Vattenkannan (modell + animation) görs av A i `scenes/models/tools/`, på användarens begäran.
+  Gör ingen egen.
 - (A → B) Säg till om överlämningsförslaget ovan inte passar hur du bygger modellerna.
 
 ## Logg (nyast överst)
 Format: `datum | vem | commit-ämne | rörda filer/mappar | att tänka på`
+- 2026-12-23 | A | Paxar vattenkannan | `scenes/models/tools/`, `scripts/tools/`, `player.tscn`, `project.godot` | B: gör ingen egen vattenkanna.
 - 2026-12-23 | A | M6 på `main`, paxningen släppt | `WORKDISTRIBUTION.md` | B: kör `git pull` och speltesta den första loopen.
 - 2026-12-23 | A | M6 butiken | `scripts/`, `data/`, `project.godot`, `shed_interior.tscn`, `plot.tscn`, `hud.tscn` | B: Runner Bean (6 m) finns nu, modell välkommen.
 - 2026-12-23 | A | Paxar M6 | se sektion A | B: rör inte dessa filer förrän M6 är på `main`.
