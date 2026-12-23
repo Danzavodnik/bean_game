@@ -24,9 +24,10 @@ andres filer eller göra samma sak två gånger.
 | `Docs/`, `CLAUDE.md` | båda, små ändringar, pusha direkt |
 
 ## Utvecklare A – Danzavodnik (spelkod och bana)
-- **Paxat just nu:** inget.
+- **Paxat just nu (M6, branch `feature/m6-shop`):** `scripts/`, `data/`, `project.godot`,
+  `scenes/shed_interior.tscn`, `scenes/plot.tscn`, `scenes/player.tscn`, `scenes/hud.tscn`, `Docs/07_Roadmap.md`.
 - **Senast klart:** M0–M5, på `main`.
-- **Näst på tur:** M6 butik och verktyg.
+- **Näst på tur:** gemensamt speltest, sedan M7 aggression och strid.
 
 ## Utvecklare B – kollegan (växtmodeller och animationer)
 - **Paxat just nu:** växtmodeller och animationer (fyll i filer och mappar).
@@ -49,6 +50,7 @@ M4 behöver veta hur modellerna ser ut för att kunna byta ut greyboxen utan oms
 
 ## Logg (nyast överst)
 Format: `datum | vem | commit-ämne | rörda filer/mappar | att tänka på`
+- 2026-12-23 | A | Paxar M6 | se sektion A | B: rör inte dessa filer förrän M6 är på `main`.
 - 2026-12-23 | A | Engelsk speltext på `main`, paxningen släppt | `WORKDISTRIBUTION.md` | B: kör `git pull`.
 - 2026-12-23 | A | All speltext på engelska | `scripts/`, `data/`, `hud.tscn`, `CLAUDE.md` | B: namn och text på modeller/animationer som syns i spelet ska vara på engelska.
 - 2026-12-23 | A | Paxar översättning till engelska | se sektion A | B: all text i spelet ska vara på engelska.
