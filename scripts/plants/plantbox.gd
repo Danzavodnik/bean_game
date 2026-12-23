@@ -19,16 +19,19 @@ const WATER_END_TIME: float = 1.55
 @export var sweet_spot_min: float = 60.0
 @export var sweet_spot_max: float = 80.0
 @export var sweet_spot_bonus: float = 1.2
-## Hur långt från lådans mitt bönan hamnar när fienden dör.
-@export var drop_distance: float = 1.5
+## Hur långt från lådans mitt fienden landar.
+@export var landing_distance: float = 1.9
 
 var state: State = State.EMPTY
 var water: float = 0.0
 ## 0-1.
 var progress: float = 0.0
 
+var _monster: GreenBean
+
 @onready var _shape: CollisionShape3D = $Shape
 @onready var _plant: Node3D = $Plant
+@onready var _attack: PlantAttack = $Plant/Attacker
 @onready var _water_bar: WaterBar = $WaterBar
 
 
@@ -104,32 +107,56 @@ func _update_visuals() -> void:
 	_water_bar.show_level(water)
 
 
+## Bönan hoppar ur plantan och landar bredvid lådan. Plantan står kvar och slåss den också.
 func _spawn_monster() -> void:
 	state = State.MONSTER
-	_plant.visible = false
 	_water_bar.visible = false
 	# Lådans träffyta får inte skymma fienden.
 	_shape.disabled = true
-	var monster := MONSTER_SCENE.instantiate() as GreenBean
-	monster.position = Vector3(0.0, 0.1, 0.0)
-	monster.died.connect(_on_monster_died)
-	add_child(monster)
+	_monster = MONSTER_SCENE.instantiate() as GreenBean
+	_monster.died.connect(_on_monster_died)
+	_monster.activated.connect(_attack.start)
+	_monster.activated.connect(_remind_empty_hands)
+	add_child(_monster)
+	_monster.jump_to(global_position + Vector3.UP * 0.6, global_position + _landing_offset())
+	var health := PlayerHealth.find(self)
+	if health and not health.respawned.is_connected(_on_player_respawned):
+		health.respawned.connect(_on_player_respawned)
+
+
+## Med kannan eller saxen framme går det inte att slå, så säg till när striden börjar.
+func _remind_empty_hands() -> void:
+	var camera := get_viewport().get_camera_3d()
+	var hands := camera.get_node_or_null("Hands") if camera else null
+	if hands and (hands.is_holding() or hands.is_right_hand_busy()):
+		camera.owner.get_node("HUD").show_message("Put away what you're holding to punch!")
 
 
 func _on_monster_died() -> void:
 	state = State.EMPTY
+	_attack.stop()
+	_plant.visible = false
 	_shape.set_deferred("disabled", false)
 	var drop := DROP_SCENE.instantiate() as Node3D
 	get_parent().add_child(drop)
-	drop.global_position = global_position + _drop_offset()
+	drop.global_position = _monster.global_position + Vector3.UP * 0.15
 
 
-## Vid sidan av lådan, tvärs mot spelaren och inåt på gården, så att man ser bönan innan man går på den.
-func _drop_offset() -> Vector3:
+## Spelaren förlorade: striden börjar om.
+func _on_player_respawned() -> void:
+	if state != State.MONSTER:
+		return
+	_monster.reset_fight()
+	if _attack.state != PlantAttack.State.INACTIVE:
+		_attack.start()
+
+
+## Vid sidan av lådan, tvärs mot spelaren och inåt på gården.
+func _landing_offset() -> Vector3:
 	var camera := get_viewport().get_camera_3d()
 	var towards: Vector3 = camera.global_position - global_position if camera else Vector3.BACK
 	towards.y = 0.0
 	var side: Vector3 = towards.normalized().cross(Vector3.UP)
 	if side.dot(-global_position) < 0.0:
 		side = -side
-	return side * drop_distance + Vector3(0.0, 0.15, 0.0)
+	return side * landing_distance

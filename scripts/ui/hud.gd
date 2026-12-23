@@ -9,11 +9,17 @@ extends CanvasLayer
 @onready var _prompt_label: Label = $PromptLabel
 @onready var _money_label: Label = $MoneyLabel
 @onready var _message_label: Label = $MessageLabel
+@onready var _health: PlayerHealth = $Health
+@onready var _health_fill: ColorRect = $HealthBar/Fill
+@onready var _health_label: Label = $HealthBar/Label
+@onready var _health_width: float = _health_fill.size.x
 
 var _message_time_left: float = 0.0
 
 
 func _ready() -> void:
+	_health.changed.connect(_on_health_changed)
+	_on_health_changed(_health.health, _health.max_health)
 	var wallet := get_node_or_null(wallet_path) as Wallet
 	if wallet:
 		wallet.changed.connect(_on_money_changed)
@@ -47,3 +53,8 @@ func _process(delta: float) -> void:
 
 func _on_money_changed(money: int) -> void:
 	_money_label.text = "%d BC" % money
+
+
+func _on_health_changed(health: int, max_health: int) -> void:
+	_health_label.text = "HP %d / %d" % [health, max_health]
+	_health_fill.size.x = _health_width * health / max_health

@@ -29,10 +29,8 @@ andres filer eller göra samma sak två gånger.
 - **Näst på tur:** gemensamt speltest, sedan M7 aggression och strid.
 
 ## Utvecklare B – kollegan (växtmodeller och animationer)
-- **Paxat just nu (fiendestrid, växtattack och spelarens 10 HP, branch `feature/bean-combat`):** `scripts/plants/`,
-  `scripts/enemies/`, `scripts/player/player_health.gd`, `scripts/ui/hud.gd`, `scenes/hud.tscn`,
-  `scenes/plantbox.tscn`, `scenes/enemies/`. Rör inte `player.tscn` eller snabbfältets filer.
-- **Senast klart:** nystart av växtsystemet: Green Bean, växtlåda, vattning, fiende och bönfall. På `main`.
+- **Paxat just nu:** inget.
+- **Senast klart:** fiendestrid med hoppattack, växtattack och spelarens 10 HP. På `main`.
 - **Näst på tur:** fiender och strid.
 
 ## Överlämning: växtmodeller ↔ kod (förslag, B får ändra)
@@ -56,6 +54,8 @@ M4 behöver veta hur modellerna ser ut för att kunna byta ut greyboxen utan oms
 
 ## Logg (nyast överst)
 Format: `datum | vem | commit-ämne | rörda filer/mappar | att tänka på`
+- 2026-12-23 | B | Fiendestriden på `main`, paxningen släppt | `WORKDISTRIBUTION.md` | A: kör `git pull`. M7:s strid är alltså påbörjad av B; prata ihop er innan ni bygger vidare på den.
+- 2026-12-23 | B | Fiendestrid: hopp ur plantan, ben, hoppattack, växtattack, spelarens 10 HP (branch `feature/bean-combat`) | `scripts/enemies/`, `scripts/plants/`, `scripts/player/player_health.gd`, `scripts/ui/hud.gd`, `hud.tscn`, `plantbox.tscn`, `scenes/enemies/` | A: skada på spelaren via `PlayerHealth.find(node).take_damage(1)`. Läser `Hands.is_slapping()`, `is_holding()`, `is_right_hand_busy()`.
 - 2026-12-23 | A | Bönan på `main`, paxningen släppt | `WORKDISTRIBUTION.md` | B: kör `git pull`.
 - 2026-12-23 | A | Plocka upp och inspektera böna | `scripts/`, `data/beans/`, `player.tscn`, `CLAUDE.md` | B: se Önskemål (stats och `BeanDrop`).
 - 2026-12-23 | A | Paxar plocka upp och inspektera böna | `scripts/tools/`, `scripts/ui/`, `data/beans/`, `player.tscn`, `CLAUDE.md` | B: `BeanDrop` plockas upp med E i stället för att gås på.
