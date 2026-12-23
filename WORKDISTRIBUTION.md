@@ -24,9 +24,8 @@ andres filer eller göra samma sak två gånger.
 | `Docs/`, `CLAUDE.md` | båda, små ändringar, pusha direkt |
 
 ## Utvecklare A – Danzavodnik (spelkod och bana)
-- **Paxat just nu (M5, branch `feature/m5-buyer-and-money`):** `scripts/`, `scenes/backyard.tscn`,
-  `scenes/player.tscn`, `scenes/hud.tscn`, `Docs/07_Roadmap.md`.
-- **Senast klart:** M5 gubben och pengar (på `feature/m5-buyer-and-money`, ej på `main` än). M0–M4 på `main`.
+- **Paxat just nu:** inget.
+- **Senast klart:** M0–M5, på `main`.
 - **Näst på tur:** M6 butik och verktyg.
 
 ## Utvecklare B – kollegan (växtmodeller och animationer)
@@ -50,6 +49,7 @@ M4 behöver veta hur modellerna ser ut för att kunna byta ut greyboxen utan oms
 
 ## Logg (nyast överst)
 Format: `datum | vem | commit-ämne | rörda filer/mappar | att tänka på`
+- 2026-12-23 | A | M5 på `main`, paxningen släppt | `WORKDISTRIBUTION.md` | B: kör `git pull`.
 - 2026-12-23 | A | M5 gubben och pengar | `scripts/`, `backyard.tscn`, `player.tscn`, `hud.tscn` | `get_prompt(player)` har fått ett argument.
 - 2026-12-23 | A | Paxar M5 | se sektion A | B: rör inte dessa filer förrän M5 är på `main`.
 - 2026-12-23 | A | M4 på `main`, paxningen släppt | `WORKDISTRIBUTION.md` | B: kör `git pull`.
