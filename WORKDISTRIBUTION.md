@@ -24,10 +24,10 @@ andres filer eller göra samma sak två gånger.
 | `Docs/`, `CLAUDE.md` | båda, små ändringar, pusha direkt |
 
 ## Utvecklare A – Danzavodnik (spelkod och bana)
-- **Paxat just nu:** inget.
+- **Paxat just nu (M4, branch `feature/m4-plant-growth`):** `scripts/`, `data/`, `scenes/plot.tscn`,
+  `scenes/player.tscn`, `scenes/hud.tscn`, `Docs/07_Roadmap.md`.
 - **Senast klart:** M0–M3 (projektgrund, greybox, spelare, inrett skjul), på `main`.
-- **Näst på tur:** M4 plantera och växa (väntar på OK). Rör `scripts/plants/`, `scripts/seeds/`, `data/`,
-  `scenes/plot.tscn`.
+- **Näst på tur:** M5 inventarie, gubben och pengar.
 
 ## Utvecklare B – kollegan (växtmodeller och animationer)
 - **Paxat just nu:** växtmodeller och animationer (fyll i filer och mappar).
@@ -48,4 +48,5 @@ M4 behöver veta hur modellerna ser ut för att kunna byta ut greyboxen utan oms
 
 ## Logg (nyast överst)
 Format: `datum | vem | commit-ämne | rörda filer/mappar | att tänka på`
+- 2026-12-23 | A | Paxar M4 | se sektion A | B: rör inte dessa filer förrän M4 är på `main`.
 - 2026-12-23 | A | Arbetsfördelning införd | `WORKDISTRIBUTION.md`, `CLAUDE.md`, `Docs/08_TeamWorkflow.md`, `.gitattributes` | B: kör `git pull` innan nästa session.
