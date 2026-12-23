@@ -30,15 +30,9 @@ andres filer eller göra samma sak två gånger.
 - **Näst på tur:** gemensamt speltest, sedan M7 aggression och strid.
 
 ## Utvecklare B – kollegan (växtmodeller och animationer)
-- **Paxat just nu (nystart av växtsystemet + fiender, branch `feature/plant-restart`):** växtlådan, växterna
-  och bönförsäljningen tas bort: `scripts/plants/`, `scenes/plot.tscn`, `scripts/economy/inventory.gd`,
-  `scripts/economy/buyer_npc.gd`, `scripts/ui/hud.gd`, `scenes/hud.tscn`, `scenes/backyard.tscn` (bara lådan).
-  Även fröna: `scripts/seeds/`, `data/species/`, `data/shop/runner_seed.tres`, `scripts/economy/shop_item.gd`,
-  `scripts/economy/shop_slot.gd` och `scenes/shed_interior.tscn` (bara fröplatsen).
-  Nytt: Green Bean, växtlåda, vattenmätare och fiende: `scripts/plants/`, `scripts/enemies/`,
-  `scenes/plantbox.tscn`, `scenes/enemies/`, `scenes/backyard.tscn` (bara lådan).
-- **Senast klart:** –
-- **Näst på tur:** ny växtlåda och fiender.
+- **Paxat just nu:** inget.
+- **Senast klart:** nystart av växtsystemet: Green Bean, växtlåda, vattning, fiende och bönfall. På `main`.
+- **Näst på tur:** fiender och strid.
 
 ## Överlämning: växtmodeller ↔ kod (förslag, B får ändra)
 M4 behöver veta hur modellerna ser ut för att kunna byta ut greyboxen utan omskrivning.
@@ -58,6 +52,10 @@ M4 behöver veta hur modellerna ser ut för att kunna byta ut greyboxen utan oms
 
 ## Logg (nyast överst)
 Format: `datum | vem | commit-ämne | rörda filer/mappar | att tänka på`
+- 2026-12-23 | B | Green Bean på `main`, paxningen släppt | `scripts/plants/`, `scripts/enemies/`, `scenes/plantbox.tscn`, `scenes/enemies/`, `backyard.tscn`, `scripts/economy/`, `hud.tscn`, `shed_interior.tscn` | A: kör `git pull`. Gamla växter, frön och bönförsäljning är borta, så inga pengar går att tjäna än. B tar växter och fiender; prata ihop er före M7.
+- 2026-12-23 | B | Green Bean: växtlåda, vattenmätare (håll för att vattna), fiende och bönfall (branch `feature/plant-restart`) | `scripts/plants/`, `scripts/enemies/`, `scenes/plantbox.tscn`, `scenes/enemies/`, `backyard.tscn` | A: läser `Hands.is_slapping()` och kannans `AnimationPlayer`; säg till om ni byter namn.
+- 2026-12-23 | B | Fröet i butiken och all frökod borttagen (branch `feature/plant-restart`) | `scripts/seeds/`, `data/species/`, `data/shop/runner_seed.tres`, `scripts/economy/`, `shed_interior.tscn` | A: `ShopItem.species` finns inte längre; `project.godot` har kvar den oanvända `cycle_seed`.
+- 2026-12-23 | B | Gamla växtlådan, växterna och bönförsäljningen borttagna (branch `feature/plant-restart`) | `scripts/plants/`, `scripts/economy/`, `scripts/ui/hud.gd`, `plot.tscn`, `hud.tscn`, `backyard.tscn` | A: kolla innan det går in på `main`; inga bönor eller pengar går att få just nu.
 - 2026-12-23 | A | Paxar häcksaxen i handen | `scenes/models/tools/`, `scripts/tools/`, `player.tscn`, `project.godot` | Tangent 2 blir upptagen. Köplogiken rörs inte.
 - 2026-12-23 | B | Paxar Green Bean, växtlåda och fiende | `scripts/plants/`, `scripts/enemies/`, `scenes/plantbox.tscn`, `scenes/enemies/`, `backyard.tscn` | A: örfilen används som Punch utan att era filer ändras.
 - 2026-12-23 | A | Slänga kannan med Q, på `main` | `scenes/models/tools/`, `scripts/tools/`, `project.godot` | Q: slänger det man håller, annars byter frö. Kör `git pull`.
