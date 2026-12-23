@@ -10,7 +10,7 @@ signal harvested(species: BeanSpecies)
 @onready var plant: PlantGrowth = $Plant
 
 
-func get_prompt() -> String:
+func get_prompt(_player: Node3D) -> String:
 	match plant.stage:
 		PlantGrowth.Stage.EMPTY:
 			return "Plantera %s" % seed_species.display_name

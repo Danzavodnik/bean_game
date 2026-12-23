@@ -45,3 +45,31 @@ theme_override_colors/font_outline_color = Color(0.11764706, 0.11764706, 0.14117
 theme_override_constants/outline_size = 6
 theme_override_font_sizes/font_size = 26
 text = "Bönor: 0"
+
+[node name="MoneyLabel" type="Label" parent="." unique_id=505513944]
+offset_left = 24.0
+offset_top = 58.0
+offset_right = 320.0
+offset_bottom = 100.0
+theme_override_colors/font_color = Color(0.9490196, 0.75686276, 0.30588236, 1)
+theme_override_colors/font_outline_color = Color(0.11764706, 0.11764706, 0.14117648, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 26
+text = "0 BK"
+
+[node name="MessageLabel" type="Label" parent="." unique_id=1228556191]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -450.0
+offset_top = 110.0
+offset_right = 450.0
+offset_bottom = 150.0
+theme_override_colors/font_color = Color(0.95686275, 0.94509804, 0.9098039, 1)
+theme_override_colors/font_outline_color = Color(0.11764706, 0.11764706, 0.14117648, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 24
+horizontal_alignment = 1

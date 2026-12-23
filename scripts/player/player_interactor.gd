@@ -23,7 +23,7 @@ func _physics_process(_delta: float) -> void:
 	_target = get_collider() as Interactable
 	if _target and not _target.can_interact(player):
 		_target = null
-	var prompt: String = _target.get_prompt() if _target else ""
+	var prompt: String = _target.get_prompt(player) if _target else ""
 	var pressable: bool = _target.can_press(player) if _target else false
 	if prompt != current_prompt or pressable != current_pressable:
 		current_prompt = prompt

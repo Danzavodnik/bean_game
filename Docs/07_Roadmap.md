@@ -17,7 +17,7 @@ Regel: gör **en** milstolpe, verifiera, bocka av, stanna. Varje milstolpe lämn
 
 ## Fas B – Första spelbara loopen
 - [x] **M4 – Plantera och växa** (klar 2026-12-23): växtlåda, stadier och höjd, Vanlig böna, skörd med E.
-- [ ] **M5 – Inventarie, gubben och pengar.**
+- [x] **M5 – Inventarie, gubben och pengar** (klar 2026-12-23)
 - [ ] **M6 – Butik och verktyg** (tier 0–2). → **Speltesta tillsammans.**
 
 ## Fas C – Djup
@@ -41,3 +41,4 @@ Regel: gör **en** milstolpe, verifiera, bocka av, stanna. Varje milstolpe lämn
 - 2026-12-23 (M2): Spelaren är `scenes/player.tscn` (CharacterBody3D, kamera 1,65 m, RayCast3D 3 m) med `scenes/hud.tscn`. Interagerbara saker ärver `Interactable` (Area3D). Skjuldörren (`ShedDoor`) öppnas utåt; skjulet är massivt tills M3.
 - 2026-12-23 (M3): Skjulet har ingen säng, dator eller kök. Butiken är en vägg med föremål, skjuluppgraderingar köps i en katalog. Pinne, lapp och fröförråd från prototypen utgår också. Öppet: var man sparar/vaknar efter att ha svimmat (tidigare sängen) och var Böndex finns.
 - 2026-12-23 (M4): Frön är `BeanSpecies`-resurser i `data/species/`. `Plot` + `PlantGrowth` i `plot.tscn`; växten byggs som greybox i segment tills arten har `model_scene`. Fröet Vanlig böna är gratis och obegränsat. Skörden hamnar i `Inventory` på spelaren och visas som "Bönor: N". Ingen vattning än.
+- 2026-12-23 (M5): Gubben (`Buyer/Talk`, `BuyerNpc`) köper alla bönor på en gång till artens `base_sell_price`. Pengar i `Wallet` på spelaren. `Interactable.get_prompt` tar nu spelaren som argument. Kvalitet/sällsynthet kommer i M8.

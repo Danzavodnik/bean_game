@@ -8,7 +8,7 @@ signal interacted(player: Node3D)
 @export var prompt: String = "Interagera"
 
 
-func get_prompt() -> String:
+func get_prompt(_player: Node3D) -> String:
 	return prompt
 
 

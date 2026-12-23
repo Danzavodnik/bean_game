@@ -15,7 +15,7 @@ func _ready() -> void:
 	rotation_degrees.y = _target_angle()
 
 
-func get_prompt() -> String:
+func get_prompt(_player: Node3D) -> String:
 	return "Stäng dörren" if is_open else "Öppna dörren"
 
 
