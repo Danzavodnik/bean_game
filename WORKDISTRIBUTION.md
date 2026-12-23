@@ -29,7 +29,9 @@ andres filer eller göra samma sak två gånger.
 - **Näst på tur:** gemensamt speltest, sedan M7 aggression och strid.
 
 ## Utvecklare B – kollegan (växtmodeller och animationer)
-- **Paxat just nu:** inget.
+- **Paxat just nu (fröpåse i skjulet, branch `feature/seed-pack`):** `scripts/plants/plantbox.gd`,
+  `scripts/tools/held_seeds.gd`, `scripts/tools/seed_pack_pickup.gd`, `scenes/models/tools/seed_pack.tscn`, `held_seeds.tscn`.
+  Små tillägg i A:s filer: `equipment.gd`, `hotbar.gd`, `hands.gd`, `player.tscn`, `shed_interior.tscn` (bara `Seeds1`).
 - **Senast klart:** fiendestrid med hoppattack, växtattack och spelarens 10 HP. På `main`.
 - **Näst på tur:** fiender och strid.
 
@@ -54,6 +56,7 @@ M4 behöver veta hur modellerna ser ut för att kunna byta ut greyboxen utan oms
 
 ## Logg (nyast överst)
 Format: `datum | vem | commit-ämne | rörda filer/mappar | att tänka på`
+- 2026-12-23 | B | Paxar fröpåsen i skjulet | se sektion B | A: rör inte de filerna förrän det är klart. Fröpåsen blir ett föremål i snabbfältet och krävs för att plantera.
 - 2026-12-23 | A | Inspektera bönan med I | `held_bean.gd`, `project.godot` | I är upptagen. Kör `git pull`.
 - 2026-12-23 | A | Paxar inspektera med I | `held_bean.gd`, `project.godot` | Tangenten I blir upptagen.
 - 2026-12-23 | B | Fiendestriden på `main`, paxningen släppt | `WORKDISTRIBUTION.md` | A: kör `git pull`. M7:s strid är alltså påbörjad av B; prata ihop er innan ni bygger vidare på den.
