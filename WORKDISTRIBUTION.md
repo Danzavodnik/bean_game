@@ -26,7 +26,7 @@ andres filer eller göra samma sak två gånger.
 ## Utvecklare A – Danzavodnik (spelkod och bana)
 - **Paxat just nu (nävar, branch `feature/hands`):** `scenes/models/tools/`, `scripts/tools/`,
   `scenes/player.tscn`, `materials/pal_skin*`, `materials/pal_sleeve*`.
-- **Senast klart:** vattenkannan tas gratis från hyllan med E. Den och M0–M6 ligger på `main`.
+- **Senast klart:** nävar i förstaperson (på `feature/hands`, ej på `main` än).
 - **Näst på tur:** gemensamt speltest, sedan M7 aggression och strid.
 
 ## Utvecklare B – kollegan (växtmodeller och animationer)
@@ -56,6 +56,7 @@ M4 behöver veta hur modellerna ser ut för att kunna byta ut greyboxen utan oms
 
 ## Logg (nyast överst)
 Format: `datum | vem | commit-ämne | rörda filer/mappar | att tänka på`
+- 2026-12-23 | A | Nävar i förstaperson | `scenes/models/tools/`, `scripts/tools/`, `player.tscn`, `materials/` | Nävarna döljs när kannan (`Head/Camera/WateringCan`) syns.
 - 2026-12-23 | A | Paxar nävar i förstaperson | `scenes/models/tools/`, `scripts/tools/`, `player.tscn` | Rör inte era paxade filer.
 - 2026-12-23 | B | Paxar borttagning av fröet i boden | se sektion B | A: rör inte `shed_interior.tscn` förrän det är klart.
 - 2026-12-23 | A | Kannan på hyllan på `main`, paxningen släppt | `WORKDISTRIBUTION.md` | B: kör `git pull`.
