@@ -24,9 +24,8 @@ andres filer eller göra samma sak två gånger.
 | `Docs/`, `CLAUDE.md` | båda, små ändringar, pusha direkt |
 
 ## Utvecklare A – Danzavodnik (spelkod och bana)
-- **Paxat just nu (vattenkannan på hyllan, branch `feature/watering-can-pickup`):** `scripts/tools/`,
-  `scenes/shed_interior.tscn`, `scenes/player.tscn`.
-- **Senast klart:** M0–M6 och blå vattenkanna, på `main`.
+- **Paxat just nu:** inget.
+- **Senast klart:** vattenkannan tas gratis från hyllan med E. Den och M0–M6 ligger på `main`.
 - **Näst på tur:** gemensamt speltest, sedan M7 aggression och strid.
 
 ## Utvecklare B – kollegan (växtmodeller och animationer)
@@ -57,6 +56,8 @@ M4 behöver veta hur modellerna ser ut för att kunna byta ut greyboxen utan oms
 ## Logg (nyast överst)
 Format: `datum | vem | commit-ämne | rörda filer/mappar | att tänka på`
 - 2026-12-23 | B | Gamla växtlådan, växterna och bönförsäljningen borttagna (branch `feature/plant-restart`) | `scripts/plants/`, `scripts/economy/`, `scripts/ui/hud.gd`, `plot.tscn`, `hud.tscn`, `backyard.tscn` | A: kolla innan det går in på `main`; inga bönor eller pengar går att få just nu.
+- 2026-12-23 | A | Kannan på hyllan på `main`, paxningen släppt | `WORKDISTRIBUTION.md` | B: kör `git pull`.
+- 2026-12-23 | A | Vattenkannan hämtas från hyllan med E | `scripts/tools/`, `shed_interior.tscn`, `player.tscn` | Hyllplan 1 mellan spaden och häcksaxen är upptaget.
 - 2026-12-23 | B | Paxar nystart av växter och fiender | se sektion B | A: B tar över växtlådan, växterna och fienderna; rör inte dessa filer.
 - 2026-12-23 | A | Paxar vattenkannan på hyllan | `scripts/tools/`, `shed_interior.tscn`, `player.tscn` | B: rör inte dessa filer än.
 - 2026-12-23 | A | Vattenkannan på `main`, paxningen släppt | `WORKDISTRIBUTION.md` | B: kör `git pull`.
