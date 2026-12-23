@@ -1,0 +1,12 @@
+{
+  "args_summary": "create_scene(scene_path=res://scenes/backyard.tscn)",
+  "files": [
+    {
+      "kind": "created",
+      "path": "res://scenes/backyard.tscn"
+    }
+  ],
+  "id": "000002",
+  "timestamp": 1798056081.0,
+  "tool": "create_scene"
+}

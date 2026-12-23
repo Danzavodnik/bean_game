@@ -1,0 +1,39 @@
+# 07 – Roadmap
+
+Regel: gör **en** milstolpe, verifiera, bocka av, stanna. Varje milstolpe lämnar spelet körbart.
+
+## Fas A – Grund
+- [x] **M0 – Projekthygien** (klar 2026-12-23)
+  - Mappar enligt `06_Architecture.md`, ta bort testscenen `cube_test.tscn` efter OK.
+  - Ignorera `.godot/` i git. Skapa `scenes/backyard.tscn` och sätt den som huvudscen.
+  - Palettmaterial. InputMap: move_forward/back/left/right, jump, sprint, interact.
+- [ ] **M1 – Greybox-karta**
+  - Mark, staket, grind, skjulets yttermått, en växtlåda, gubbe (platshållare), höjdstolpar, kulisser.
+  - Sol, himmel (gradient i palettfärgerna) och dimma. Inga bakade ljus.
+- [ ] **M2 – First person-spelare**
+  - Gå, titta, hoppa, springa. Interaktion med prompt "[E] …" och sikte.
+- [ ] **M3 – Skjulet (inredd byggnad)**
+  - Ihåligt skjul, öppningsbar dörr, fönster, all inredning enligt `03_World_Map.md`.
+
+## Fas B – Första spelbara loopen
+- [ ] **M4 – Plantera och växa:** växtlåda, stadier och höjd, Vanlig böna, skörd med E.
+- [ ] **M5 – Inventarie, gubben och pengar.**
+- [ ] **M6 – Butik och verktyg** (tier 0–2). → **Speltesta tillsammans.**
+
+## Fas C – Djup
+- [ ] **M7 – Aggression och strid:** växt-HP, spelar-HP, en attack, drop.
+- [ ] **M8 – Datadriven bönkatalog:** 5 arter, traits, namngenerering.
+- [ ] **M9 – Kemi och mutationer:** arbetsbänk, reaktionsregeln, Böndex.
+- [ ] **M10 – Spara/ladda.**
+- [ ] **M11 – Skjuluppgraderingar och kanontorn.**
+
+## Fas D – Polish (efter M7, kan varvas)
+- [ ] Ljud, skärmskak, partiklar, huvudmeny, paus.
+- [ ] Stege, ställning, jetpack.
+- [ ] Balansering.
+
+## Beslutslogg
+- 2026-12-23: Spelet byggs om i Godot 4.8 med GDScript. Designbesluten från Unity-prototypen gäller:
+  gården 30 × 20 m utan herrgård, skjulet 7 × 9 m som riktig byggnad (inte större inuti), en växtlåda
+  från start, arbetsbänken i skjulet från nivå 1, skjuldörren startar stängd.
+- 2026-12-23 (M0): Huvudscen `res://scenes/backyard.tscn`. Palettmaterial `res://materials/pal_<namn>.tres`. InputMap använder fysiska tangenter (funkar oavsett tangentbordslayout).

@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://y36xpq6stsnn"]
+
+[node name="Backyard" type="Node3D" unique_id=2017215214]
+
+[node name="Camera" type="Camera3D" parent="." unique_id=30363395]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.65, 4)
+current = true
+far = 300.0
+
+[node name="Sun" type="DirectionalLight3D" parent="." unique_id=753955606]
+transform = Transform3D(0.49999997, 0.64358234, -0.5794841, 0, 0.66913056, 0.74314487, 0.86602545, -0.3715724, 0.33456525, 0, 0, 0)
+shadow_enabled = true

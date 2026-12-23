@@ -1,0 +1,12 @@
+{
+  "args_summary": "create_scene(scene_path=res://cube_test.tscn)",
+  "files": [
+    {
+      "kind": "created",
+      "path": "res://cube_test.tscn"
+    }
+  ],
+  "id": "000001",
+  "timestamp": 1798055717.0,
+  "tool": "create_scene"
+}
