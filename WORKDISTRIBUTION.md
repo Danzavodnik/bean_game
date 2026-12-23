@@ -24,9 +24,8 @@ andres filer eller göra samma sak två gånger.
 | `Docs/`, `CLAUDE.md` | båda, små ändringar, pusha direkt |
 
 ## Utvecklare A – Danzavodnik (spelkod och bana)
-- **Paxat just nu (häcksaxen i handen, branch `feature/shears`):** `scenes/models/tools/`, `scripts/tools/`,
-  `scenes/player.tscn`, `project.godot`, `materials/pal_metal*`.
-- **Senast klart:** häcksaxen i handen med klippanimation (på `feature/shears`, ej på `main` än).
+- **Paxat just nu:** inget.
+- **Senast klart:** häcksaxen i handen med klippanimation. Allt ligger på `main`.
 - **Näst på tur:** gemensamt speltest, sedan M7 aggression och strid.
 
 ## Utvecklare B – kollegan (växtmodeller och animationer)
@@ -58,6 +57,7 @@ M4 behöver veta hur modellerna ser ut för att kunna byta ut greyboxen utan oms
 
 ## Logg (nyast överst)
 Format: `datum | vem | commit-ämne | rörda filer/mappar | att tänka på`
+- 2026-12-23 | A | Häcksaxen på `main`, paxningen släppt | `WORKDISTRIBUTION.md` | B: kör `git pull`.
 - 2026-12-23 | A | Häcksaxen i handen | `scenes/models/tools/`, `scripts/tools/`, `player.tscn`, `project.godot`, `materials/` | Tangent 2. Klippet (`Shears.snip()`) gör ingen skada än. Kräver `Inventory.has_tool(&"hedge_shears")`, behåll den när `inventory.gd` görs om.
 - 2026-12-23 | A | Paxar häcksaxen i handen | `scenes/models/tools/`, `scripts/tools/`, `player.tscn`, `project.godot` | Tangent 2 blir upptagen. Köplogiken rörs inte.
 - 2026-12-23 | B | Paxar Green Bean, växtlåda och fiende | `scripts/plants/`, `scripts/enemies/`, `scenes/plantbox.tscn`, `scenes/enemies/`, `backyard.tscn` | A: örfilen används som Punch utan att era filer ändras.
