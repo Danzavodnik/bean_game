@@ -34,6 +34,8 @@ andres filer eller göra samma sak två gånger.
   `scripts/economy/buyer_npc.gd`, `scripts/ui/hud.gd`, `scenes/hud.tscn`, `scenes/backyard.tscn` (bara lådan).
   Även fröna: `scripts/seeds/`, `data/species/`, `data/shop/runner_seed.tres`, `scripts/economy/shop_item.gd`,
   `scripts/economy/shop_slot.gd` och `scenes/shed_interior.tscn` (bara fröplatsen).
+  Nytt: Green Bean, växtlåda, vattenmätare och fiende: `scripts/plants/`, `scripts/enemies/`,
+  `scenes/plantbox.tscn`, `scenes/enemies/`, `scenes/backyard.tscn` (bara lådan).
 - **Senast klart:** –
 - **Näst på tur:** ny växtlåda och fiender.
 
@@ -55,6 +57,7 @@ M4 behöver veta hur modellerna ser ut för att kunna byta ut greyboxen utan oms
 
 ## Logg (nyast överst)
 Format: `datum | vem | commit-ämne | rörda filer/mappar | att tänka på`
+- 2026-12-23 | B | Paxar Green Bean, växtlåda och fiende | `scripts/plants/`, `scripts/enemies/`, `scenes/plantbox.tscn`, `scenes/enemies/`, `backyard.tscn` | A: örfilen används som Punch utan att era filer ändras.
 - 2026-12-23 | A | Slänga kannan med Q, på `main` | `scenes/models/tools/`, `scripts/tools/`, `project.godot` | Q: slänger det man håller, annars byter frö. Kör `git pull`.
 - 2026-12-23 | A | Paxar slänga föremål med Q | `scenes/models/tools/`, `scripts/tools/`, `project.godot` | Q får två roller: slänga det man håller, annars byta frö.
 - 2026-12-23 | A | Händer och örfil på `main`, paxningen släppt | `WORKDISTRIBUTION.md` | B: kör `git pull`.
