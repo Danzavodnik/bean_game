@@ -1,0 +1,233 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/tools/watering_can.gd" id="1_nhcj4"]
+[ext_resource type="Material" path="res://materials/pal_water_can.tres" id="2_ywo3o"]
+[ext_resource type="Material" path="res://materials/pal_ui_dark.tres" id="3_y4qnb"]
+[ext_resource type="Material" path="res://materials/pal_water.tres" id="4_i03bi"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_vwtdh"]
+top_radius = 0.11
+bottom_radius = 0.125
+height = 0.19
+radial_segments = 24
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_i3ikq"]
+top_radius = 0.085
+bottom_radius = 0.085
+height = 0.004
+radial_segments = 24
+rings = 1
+
+[sub_resource type="TorusMesh" id="TorusMesh_jvs7c"]
+inner_radius = 0.096
+outer_radius = 0.116
+rings = 32
+ring_segments = 10
+
+[sub_resource type="TorusMesh" id="TorusMesh_higdk"]
+inner_radius = 0.114
+outer_radius = 0.134
+rings = 32
+ring_segments = 10
+
+[sub_resource type="TorusMesh" id="TorusMesh_jrqk6"]
+inner_radius = 0.068
+outer_radius = 0.085
+rings = 32
+ring_segments = 10
+
+[sub_resource type="TorusMesh" id="TorusMesh_tnryt"]
+inner_radius = 0.052
+outer_radius = 0.069
+rings = 32
+ring_segments = 10
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_qt8ey"]
+top_radius = 0.018
+bottom_radius = 0.032
+height = 0.26925826
+radial_segments = 24
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_3wajo"]
+top_radius = 0.045
+bottom_radius = 0.02
+height = 0.05
+radial_segments = 24
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_wmt84"]
+top_radius = 0.038
+bottom_radius = 0.038
+height = 0.004
+radial_segments = 24
+rings = 1
+
+[sub_resource type="SphereMesh" id="SphereMesh_y3cgf"]
+material = ExtResource("4_i03bi")
+radius = 0.008
+height = 0.022
+radial_segments = 6
+rings = 3
+
+[sub_resource type="Animation" id="Animation_ptgfl"]
+length = 2.4
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Pivot:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.2, 2.4),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, -0.008, 0), Vector3(0, 0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Pivot:rotation_degrees")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1.2, 2.4),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(1.2, 0, 0), Vector3(0, 0, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Pivot/Water:emitting")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_rghnv"]
+length = 2.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Pivot:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.4, 1.55, 2),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(-0.05, 0.05, -0.05), Vector3(-0.05, 0.05, -0.05), Vector3(0, 0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Pivot:rotation_degrees")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.45, 1, 1.55, 2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(7, 0, -2), Vector3(-42, 0, 6), Vector3(-46, 0, 7), Vector3(-42, 0, 6), Vector3(0, 0, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Pivot/Water:emitting")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.38, 1.55),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_yv4em"]
+_data = {
+&"idle": SubResource("Animation_ptgfl"),
+&"pour": SubResource("Animation_rghnv")
+}
+
+[node name="WateringCan" type="Node3D" unique_id=1045481145]
+script = ExtResource("1_nhcj4")
+
+[node name="Pivot" type="Node3D" parent="." unique_id=264414505]
+
+[node name="Body" type="MeshInstance3D" parent="Pivot" unique_id=1095190509]
+material_override = ExtResource("2_ywo3o")
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_vwtdh")
+
+[node name="Opening" type="MeshInstance3D" parent="Pivot" unique_id=811586229]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.096, 0.02)
+material_override = ExtResource("3_y4qnb")
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_i3ikq")
+
+[node name="Rim" type="MeshInstance3D" parent="Pivot" unique_id=1286932102]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.095, 0)
+material_override = ExtResource("2_ywo3o")
+cast_shadow = 0
+mesh = SubResource("TorusMesh_jvs7c")
+
+[node name="Foot" type="MeshInstance3D" parent="Pivot" unique_id=1006498648]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.09, 0)
+material_override = ExtResource("2_ywo3o")
+cast_shadow = 0
+mesh = SubResource("TorusMesh_higdk")
+
+[node name="TopHandle" type="MeshInstance3D" parent="Pivot" unique_id=807184154]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 0.1, 0.01)
+material_override = ExtResource("2_ywo3o")
+cast_shadow = 0
+mesh = SubResource("TorusMesh_jrqk6")
+
+[node name="BackHandle" type="MeshInstance3D" parent="Pivot" unique_id=791654008]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 0, 0.135)
+material_override = ExtResource("2_ywo3o")
+cast_shadow = 0
+mesh = SubResource("TorusMesh_tnryt")
+
+[node name="Spout" type="MeshInstance3D" parent="Pivot" unique_id=1259918904]
+transform = Transform3D(1, 0, 0, 0, 0.51994693, 0.8541986, 0, -0.8541986, 0.51994693, 0, 0.024999999, -0.22)
+material_override = ExtResource("2_ywo3o")
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_qt8ey")
+
+[node name="Rose" type="MeshInstance3D" parent="Pivot" unique_id=902023279]
+transform = Transform3D(1, 0, 0, 0, 0.51994693, 0.8541986, 0, -0.8541986, 0.51994693, 0, 0.10539894, -0.35208398)
+material_override = ExtResource("2_ywo3o")
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_3wajo")
+
+[node name="RoseHoles" type="MeshInstance3D" parent="Pivot" unique_id=1151210738]
+transform = Transform3D(1, 0, 0, 0, 0.51994693, 0.8541986, 0, -0.8541986, 0.51994693, 0, 0.1194375, -0.37514734)
+material_override = ExtResource("3_y4qnb")
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_wmt84")
+
+[node name="Water" type="CPUParticles3D" parent="Pivot" unique_id=1913855540]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.12359708, -0.38198093)
+cast_shadow = 0
+emitting = false
+amount = 90
+lifetime = 0.7
+mesh = SubResource("SphereMesh_y3cgf")
+emission_shape = 1
+emission_sphere_radius = 0.025
+direction = Vector3(0, 0.1, -1)
+spread = 14.0
+gravity = Vector3(0, -7, 0)
+initial_velocity_min = 0.6
+initial_velocity_max = 1.0
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=980256308]
+libraries/ = SubResource("AnimationLibrary_yv4em")

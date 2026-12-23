@@ -26,7 +26,7 @@ andres filer eller göra samma sak två gånger.
 ## Utvecklare A – Danzavodnik (spelkod och bana)
 - **Paxat just nu (vattenkanna, branch `feature/watering-can`):** `scenes/models/tools/`, `scripts/tools/`,
   `scenes/player.tscn`, `project.godot`, `materials/pal_water*`.
-- **Senast klart:** M0–M6, på `main`.
+- **Senast klart:** blå vattenkanna (på `feature/watering-can`, ej på `main` än). M0–M6 på `main`.
 - **Näst på tur:** gemensamt speltest, sedan M7 aggression och strid.
 
 ## Utvecklare B – kollegan (växtmodeller och animationer)
@@ -52,6 +52,7 @@ M4 behöver veta hur modellerna ser ut för att kunna byta ut greyboxen utan oms
 
 ## Logg (nyast överst)
 Format: `datum | vem | commit-ämne | rörda filer/mappar | att tänka på`
+- 2026-12-23 | A | Blå vattenkanna med hällanimation | `scenes/models/tools/`, `scripts/tools/`, `player.tscn`, `project.godot` | Tangenter: vänsterklick och 1 är upptagna.
 - 2026-12-23 | A | Paxar vattenkannan | `scenes/models/tools/`, `scripts/tools/`, `player.tscn`, `project.godot` | B: gör ingen egen vattenkanna.
 - 2026-12-23 | A | M6 på `main`, paxningen släppt | `WORKDISTRIBUTION.md` | B: kör `git pull` och speltesta den första loopen.
 - 2026-12-23 | A | M6 butiken | `scripts/`, `data/`, `project.godot`, `shed_interior.tscn`, `plot.tscn`, `hud.tscn` | B: Runner Bean (6 m) finns nu, modell välkommen.
