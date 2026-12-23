@@ -24,7 +24,8 @@ andres filer eller göra samma sak två gånger.
 | `Docs/`, `CLAUDE.md` | båda, små ändringar, pusha direkt |
 
 ## Utvecklare A – Danzavodnik (spelkod och bana)
-- **Paxat just nu:** inget.
+- **Paxat just nu (häcksaxen i handen, branch `feature/shears`):** `scenes/models/tools/`, `scripts/tools/`,
+  `scenes/player.tscn`, `project.godot`, `materials/pal_metal*`.
 - **Senast klart:** Q slänger vattenkannan och E tar upp den igen. Allt ligger på `main`.
 - **Näst på tur:** gemensamt speltest, sedan M7 aggression och strid.
 
@@ -57,6 +58,7 @@ M4 behöver veta hur modellerna ser ut för att kunna byta ut greyboxen utan oms
 
 ## Logg (nyast överst)
 Format: `datum | vem | commit-ämne | rörda filer/mappar | att tänka på`
+- 2026-12-23 | A | Paxar häcksaxen i handen | `scenes/models/tools/`, `scripts/tools/`, `player.tscn`, `project.godot` | Tangent 2 blir upptagen. Köplogiken rörs inte.
 - 2026-12-23 | B | Paxar Green Bean, växtlåda och fiende | `scripts/plants/`, `scripts/enemies/`, `scenes/plantbox.tscn`, `scenes/enemies/`, `backyard.tscn` | A: örfilen används som Punch utan att era filer ändras.
 - 2026-12-23 | A | Slänga kannan med Q, på `main` | `scenes/models/tools/`, `scripts/tools/`, `project.godot` | Q: slänger det man håller, annars byter frö. Kör `git pull`.
 - 2026-12-23 | A | Paxar slänga föremål med Q | `scenes/models/tools/`, `scripts/tools/`, `project.godot` | Q får två roller: slänga det man håller, annars byta frö.
