@@ -24,7 +24,7 @@ andres filer eller göra samma sak två gånger.
 | `Docs/`, `CLAUDE.md` | båda, små ändringar, pusha direkt |
 
 ## Utvecklare A – Danzavodnik (spelkod och bana)
-- **Paxat just nu:** inget.
+- **Paxat just nu (inspektera med I):** `scripts/tools/held_bean.gd`, `project.godot`.
 - **Senast klart:** bönan plockas upp med E och inspekteras med statskort. Allt ligger på `main`.
 - **Näst på tur:** gemensamt speltest, sedan M7 aggression och strid.
 
@@ -54,6 +54,7 @@ M4 behöver veta hur modellerna ser ut för att kunna byta ut greyboxen utan oms
 
 ## Logg (nyast överst)
 Format: `datum | vem | commit-ämne | rörda filer/mappar | att tänka på`
+- 2026-12-23 | A | Paxar inspektera med I | `held_bean.gd`, `project.godot` | Tangenten I blir upptagen.
 - 2026-12-23 | B | Fiendestriden på `main`, paxningen släppt | `WORKDISTRIBUTION.md` | A: kör `git pull`. M7:s strid är alltså påbörjad av B; prata ihop er innan ni bygger vidare på den.
 - 2026-12-23 | B | Fiendestrid: hopp ur plantan, ben, hoppattack, växtattack, spelarens 10 HP (branch `feature/bean-combat`) | `scripts/enemies/`, `scripts/plants/`, `scripts/player/player_health.gd`, `scripts/ui/hud.gd`, `hud.tscn`, `plantbox.tscn`, `scenes/enemies/` | A: skada på spelaren via `PlayerHealth.find(node).take_damage(1)`. Läser `Hands.is_slapping()`, `is_holding()`, `is_right_hand_busy()`.
 - 2026-12-23 | A | Bönan på `main`, paxningen släppt | `WORKDISTRIBUTION.md` | B: kör `git pull`.
