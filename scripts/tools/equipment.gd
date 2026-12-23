@@ -6,6 +6,7 @@ extends Node
 @onready var _inventory: Inventory = get_node("../Inventory") as Inventory
 @onready var _can: WateringCan = get_node("../Head/Camera/WateringCan") as WateringCan
 @onready var _shears: Shears = get_node("../Head/Camera/Shears") as Shears
+@onready var _bean: HeldBean = get_node("../Head/Camera/HeldBean") as HeldBean
 
 
 func _ready() -> void:
@@ -41,6 +42,7 @@ func _refresh() -> void:
 		_can.set_equipped(false)
 	if id != Shears.TOOL_ID:
 		_shears.set_equipped(false)
+	_bean.set_equipped(BeanCollector.is_bean(id), id)
 	if id == WateringCan.TOOL_ID:
 		_can.set_equipped(true)
 	elif id == Shears.TOOL_ID:

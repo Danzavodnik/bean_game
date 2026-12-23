@@ -27,7 +27,7 @@ andres filer eller göra samma sak två gånger.
 - **Paxat just nu (plocka upp och inspektera bönan, branch `feature/inspect-bean`):** `scripts/tools/`,
   `scripts/ui/hotbar.gd`, `scripts/ui/bean_card.gd`, `scripts/economy/bean_info.gd`, `data/beans/`, `scenes/player.tscn`,
   `CLAUDE.md`. Era `scripts/enemies/` och `scenes/enemies/` ändras inte.
-- **Senast klart:** snabbfält med 9 platser, mushjul och 1–9. Allt ligger på `main`.
+- **Senast klart:** bönan plockas upp med E och inspekteras med statskort (på `feature/inspect-bean`, ej på `main` än).
 - **Näst på tur:** gemensamt speltest, sedan M7 aggression och strid.
 
 ## Utvecklare B – kollegan (växtmodeller och animationer)
@@ -52,9 +52,13 @@ M4 behöver veta hur modellerna ser ut för att kunna byta ut greyboxen utan oms
 - (A → B) Vattenkannan (modell + animation) görs av A i `scenes/models/tools/`, på användarens begäran.
   Gör ingen egen.
 - (A → B) Säg till om överlämningsförslaget ovan inte passar hur du bygger modellerna.
+- (A → B) Fyll i bönans stats i `data/beans/green_bean.tres`; namn och värden bestämmer du (på engelska).
+- (A → B) A stänger av `BeanDrop`s upplockning vid beröring (`bean_collector.gd`) så att den tas med E. Byter du
+  klassnamnet `BeanDrop` eller sökvägen till `green_bean_drop.tscn`, säg till.
 
 ## Logg (nyast överst)
 Format: `datum | vem | commit-ämne | rörda filer/mappar | att tänka på`
+- 2026-12-23 | A | Plocka upp och inspektera böna | `scripts/`, `data/beans/`, `player.tscn`, `CLAUDE.md` | B: se Önskemål (stats och `BeanDrop`).
 - 2026-12-23 | A | Paxar plocka upp och inspektera böna | `scripts/tools/`, `scripts/ui/`, `data/beans/`, `player.tscn`, `CLAUDE.md` | B: `BeanDrop` plockas upp med E i stället för att gås på.
 - 2026-12-23 | A | Snabbfältet på `main`, paxningen släppt | `WORKDISTRIBUTION.md` | B: kör `git pull`.
 - 2026-12-23 | A | Snabbfält med 9 platser | `inventory.gd`, `scripts/tools/`, `scripts/ui/hotbar.gd`, `player.tscn`, `project.godot` | Nya föremål: `Inventory.add_tool(id)`, namn i `hotbar.gd`, visning i `equipment.gd`. `inventory.tools` heter nu `slots`.

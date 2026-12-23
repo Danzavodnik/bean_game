@@ -21,6 +21,10 @@ func has_tool(id: StringName) -> bool:
 	return slots.has(id)
 
 
+func has_free_slot() -> bool:
+	return slots.has(EMPTY)
+
+
 ## Lägger föremålet på första lediga platsen. False om det redan ägs eller allt är fullt.
 func add_tool(id: StringName) -> bool:
 	var index: int = slots.find(EMPTY)

@@ -10,6 +10,9 @@
 [ext_resource type="PackedScene" path="res://scenes/models/tools/shears.tscn" id="5_smehm"]
 [ext_resource type="Script" path="res://scripts/tools/equipment.gd" id="6_equip"]
 [ext_resource type="Script" path="res://scripts/ui/hotbar.gd" id="7_hotbar"]
+[ext_resource type="Script" path="res://scripts/tools/bean_collector.gd" id="8_collect"]
+[ext_resource type="Script" path="res://scripts/ui/bean_card.gd" id="9_card"]
+[ext_resource type="Script" path="res://scripts/tools/held_bean.gd" id="10_bean"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_dqkch"]
 radius = 0.3
@@ -43,6 +46,9 @@ visible = false
 [node name="Shears" parent="Head/Camera" unique_id=1821780245 instance=ExtResource("5_smehm")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.24, -0.19, -0.58)
 
+[node name="HeldBean" type="Node3D" parent="Head/Camera"]
+script = ExtResource("10_bean")
+
 [node name="HUD" parent="." unique_id=435771899 instance=ExtResource("3_qhqgy")]
 interactor_path = NodePath("../Head/Camera/Interactor")
 inventory_path = NodePath("../Inventory")
@@ -59,3 +65,9 @@ script = ExtResource("6_equip")
 
 [node name="Hotbar" type="CanvasLayer" parent="."]
 script = ExtResource("7_hotbar")
+
+[node name="BeanCollector" type="Node" parent="."]
+script = ExtResource("8_collect")
+
+[node name="BeanCard" type="CanvasLayer" parent="."]
+script = ExtResource("9_card")
