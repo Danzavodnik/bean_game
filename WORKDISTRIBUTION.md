@@ -26,7 +26,7 @@ andres filer eller göra samma sak två gånger.
 ## Utvecklare A – Danzavodnik (spelkod och bana)
 - **Paxat just nu (nävar, branch `feature/hands`):** `scenes/models/tools/`, `scripts/tools/`,
   `scenes/player.tscn`, `materials/pal_skin*`, `materials/pal_sleeve*`.
-- **Senast klart:** nävar i förstaperson (på `feature/hands`, ej på `main` än).
+- **Senast klart:** händer som greppar kannan och en örfil på vänsterklick (på `feature/hands`, ej på `main` än).
 - **Näst på tur:** gemensamt speltest, sedan M7 aggression och strid.
 
 ## Utvecklare B – kollegan (växtmodeller och animationer)
@@ -56,6 +56,7 @@ M4 behöver veta hur modellerna ser ut för att kunna byta ut greyboxen utan oms
 
 ## Logg (nyast överst)
 Format: `datum | vem | commit-ämne | rörda filer/mappar | att tänka på`
+- 2026-12-23 | A | Grepp om kannan och örfil | `scenes/models/tools/hands.tscn`, `scripts/tools/hands.gd`, `player.tscn` | Örfilen (`Head/Camera/Hands.slap()`) gör ingen skada än; koppla fiendeskada dit senare.
 - 2026-12-23 | A | Nävar i förstaperson | `scenes/models/tools/`, `scripts/tools/`, `player.tscn`, `materials/` | Nävarna döljs när kannan (`Head/Camera/WateringCan`) syns.
 - 2026-12-23 | A | Paxar nävar i förstaperson | `scenes/models/tools/`, `scripts/tools/`, `player.tscn` | Rör inte era paxade filer.
 - 2026-12-23 | B | Paxar borttagning av fröet i boden | se sektion B | A: rör inte `shed_interior.tscn` förrän det är klart.
