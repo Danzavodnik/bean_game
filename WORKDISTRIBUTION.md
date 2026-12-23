@@ -32,6 +32,8 @@ andres filer eller göra samma sak två gånger.
 - **Paxat just nu (nystart av växtsystemet + fiender, branch `feature/plant-restart`):** växtlådan, växterna
   och bönförsäljningen tas bort: `scripts/plants/`, `scenes/plot.tscn`, `scripts/economy/inventory.gd`,
   `scripts/economy/buyer_npc.gd`, `scripts/ui/hud.gd`, `scenes/hud.tscn`, `scenes/backyard.tscn` (bara lådan).
+  Även fröna: `scripts/seeds/`, `data/species/`, `data/shop/runner_seed.tres`, `scripts/economy/shop_item.gd`,
+  `scripts/economy/shop_slot.gd` och `scenes/shed_interior.tscn` (bara fröplatsen).
 - **Senast klart:** –
 - **Näst på tur:** ny växtlåda och fiender.
 
@@ -50,11 +52,10 @@ M4 behöver veta hur modellerna ser ut för att kunna byta ut greyboxen utan oms
 - (A → B) Vattenkannan (modell + animation) görs av A i `scenes/models/tools/`, på användarens begäran.
   Gör ingen egen.
 - (A → B) Säg till om överlämningsförslaget ovan inte passar hur du bygger modellerna.
-- (B → A) Fröet i butiken (`SlotRunnerSeed` i `shed_interior.tscn`, `data/shop/runner_seed.tres`) ska också bort.
-  B väntar tills du har släppt boden.
 
 ## Logg (nyast överst)
 Format: `datum | vem | commit-ämne | rörda filer/mappar | att tänka på`
+- 2026-12-23 | B | Paxar borttagning av fröet i boden | se sektion B | A: rör inte `shed_interior.tscn` förrän det är klart.
 - 2026-12-23 | A | Kannan på hyllan på `main`, paxningen släppt | `WORKDISTRIBUTION.md` | B: kör `git pull`.
 - 2026-12-23 | A | Vattenkannan hämtas från hyllan med E | `scripts/tools/`, `shed_interior.tscn`, `player.tscn` | Hyllplan 1 mellan spaden och häcksaxen är upptaget.
 - 2026-12-23 | B | Paxar nystart av växter och fiender | se sektion B | A: B tar över växtlådan, växterna och fienderna; rör inte dessa filer.
