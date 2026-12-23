@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://d2e73vwb8sc5d"]
+
+[ext_resource type="Script" uid="uid://cmepresdf5iwd" path="res://scripts/player/first_person_controller.gd" id="1_g2els"]
+[ext_resource type="Script" uid="uid://dfqqn1mh3faj3" path="res://scripts/player/player_interactor.gd" id="2_qhqgy"]
+[ext_resource type="PackedScene" uid="uid://1ejbu5fvv6mk" path="res://scenes/hud.tscn" id="3_qhqgy"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_dqkch"]
+radius = 0.3
+height = 1.8
+
+[node name="Player" type="CharacterBody3D" unique_id=729579393]
+script = ExtResource("1_g2els")
+
+[node name="Collision" type="CollisionShape3D" parent="." unique_id=1297676149]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("CapsuleShape3D_dqkch")
+
+[node name="Head" type="Node3D" parent="." unique_id=1965560100]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.65, 0)
+
+[node name="Camera" type="Camera3D" parent="Head" unique_id=1389022823]
+current = true
+far = 300.0
+
+[node name="Interactor" type="RayCast3D" parent="Head/Camera" unique_id=1949275763]
+target_position = Vector3(0, 0, -3)
+collide_with_areas = true
+script = ExtResource("2_qhqgy")
+
+[node name="HUD" parent="." unique_id=435771899 instance=ExtResource("3_qhqgy")]
+interactor_path = NodePath("../Head/Camera/Interactor")

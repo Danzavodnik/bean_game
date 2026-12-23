@@ -2,9 +2,13 @@
 
 [ext_resource type="Material" path="res://materials/pal_shed.tres" id="1_204wa"]
 [ext_resource type="Material" path="res://materials/pal_soil.tres" id="2_j5w88"]
-[ext_resource type="Material" path="res://materials/pal_fence.tres" id="3_gbkui"]
 [ext_resource type="Material" path="res://materials/pal_money.tres" id="4_jhr7m"]
 [ext_resource type="Material" path="res://materials/pal_ui_dark.tres" id="5_51bmj"]
+[ext_resource type="Script" uid="uid://08iebs412v8j" path="res://scripts/shed/shed_door.gd" id="5_j5w88"]
+[ext_resource type="Material" path="res://materials/pal_fence.tres" id="6_gbkui"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_jhr7m"]
+size = Vector3(0.2, 2.3, 1.2)
 
 [node name="Shed" type="Node3D" unique_id=421083481]
 
@@ -19,11 +23,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.375, 0)
 use_collision = true
 size = Vector3(7.6, 0.25, 9.6)
 material = ExtResource("2_j5w88")
-
-[node name="Door" type="CSGBox3D" parent="." unique_id=2086169733]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.53, 1.15, 2.5)
-size = Vector3(0.1, 2.3, 1.2)
-material = ExtResource("3_gbkui")
 
 [node name="DoorHandle" type="CSGBox3D" parent="." unique_id=1399388270]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.6, 1.05, 2.1)
@@ -44,3 +43,22 @@ material = ExtResource("5_51bmj")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8, 4.52)
 size = Vector3(2, 1.1, 0.08)
 material = ExtResource("5_51bmj")
+
+[node name="DoorHinge" type="Area3D" parent="." unique_id=710753459]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.53, 0, 1.9)
+script = ExtResource("5_j5w88")
+
+[node name="Leaf" type="CSGBox3D" parent="DoorHinge" unique_id=1845056003]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.15, 0.6)
+use_collision = true
+size = Vector3(0.1, 2.3, 1.2)
+material = ExtResource("6_gbkui")
+
+[node name="Handle" type="CSGBox3D" parent="DoorHinge" unique_id=295086655]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.07, 1.05, 0.2)
+size = Vector3(0.08, 0.15, 0.1)
+material = ExtResource("4_jhr7m")
+
+[node name="InteractShape" type="CollisionShape3D" parent="DoorHinge" unique_id=523858056]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.15, 0.6)
+shape = SubResource("BoxShape3D_jhr7m")

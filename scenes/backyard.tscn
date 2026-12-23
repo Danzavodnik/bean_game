@@ -11,6 +11,7 @@
 [ext_resource type="PackedScene" uid="uid://c0laedetrm6jp" path="res://scenes/plot.tscn" id="9_4b2hr"]
 [ext_resource type="Material" path="res://materials/pal_aggressive.tres" id="10_68s3t"]
 [ext_resource type="Material" path="res://materials/pal_bean_plant.tres" id="11_howbs"]
+[ext_resource type="PackedScene" uid="uid://d2e73vwb8sc5d" path="res://scenes/player.tscn" id="12_si3mq"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_howbs"]
 sky_top_color = Color(0.62352943, 0.827451, 0.9490196, 1)
@@ -35,11 +36,6 @@ fog_depth_begin = 40.0
 fog_depth_end = 220.0
 
 [node name="Backyard" type="Node3D" unique_id=2017215214]
-
-[node name="Camera" type="Camera3D" parent="." unique_id=30363395]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -5.5, 1.65, -12.5)
-current = true
-far = 300.0
 
 [node name="Sun" type="DirectionalLight3D" parent="." unique_id=753955606]
 transform = Transform3D(0.49999997, 0.64358234, -0.5794841, 0, 0.66913056, 0.74314487, 0.86602545, -0.3715724, 0.33456525, 0, 0, 0)
@@ -395,4 +391,7 @@ material = ExtResource("11_howbs")
 environment = SubResource("Environment_2eir4")
 
 [node name="PlayerSpawn" type="Marker3D" parent="." unique_id=603146035]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -5.5, 0, -12.5)
+
+[node name="Player" parent="." unique_id=729579393 instance=ExtResource("12_si3mq")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -5.5, 0, -12.5)
