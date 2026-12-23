@@ -16,5 +16,10 @@ func can_interact(_player: Node3D) -> bool:
 	return true
 
 
+## False när prompten bara informerar (ingen tangent visas).
+func can_press(_player: Node3D) -> bool:
+	return true
+
+
 func interact(player: Node3D) -> void:
 	interacted.emit(player)

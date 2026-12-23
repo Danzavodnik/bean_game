@@ -26,7 +26,7 @@ andres filer eller göra samma sak två gånger.
 ## Utvecklare A – Danzavodnik (spelkod och bana)
 - **Paxat just nu (M4, branch `feature/m4-plant-growth`):** `scripts/`, `data/`, `scenes/plot.tscn`,
   `scenes/player.tscn`, `scenes/hud.tscn`, `Docs/07_Roadmap.md`.
-- **Senast klart:** M0–M3 (projektgrund, greybox, spelare, inrett skjul), på `main`.
+- **Senast klart:** M4 plantera och växa (på `feature/m4-plant-growth`, ej på `main` än). M0–M3 på `main`.
 - **Näst på tur:** M5 inventarie, gubben och pengar.
 
 ## Utvecklare B – kollegan (växtmodeller och animationer)
@@ -42,11 +42,14 @@ M4 behöver veta hur modellerna ser ut för att kunna byta ut greyboxen utan oms
 - Animationer i en `AnimationPlayer` med namnen `grow`, `idle`, senare `attack`, `hit`, `die`.
 - `grow` går från frö (0 %) till full höjd (100 %), så att koden kan styra den efter tillväxttiden.
 - Höga arter (upp till 60 m) byggs i segment, inte som en enda stor mesh.
+- **Inkoppling (finns i koden sedan M4):** lägg scenen i fältet `model_scene` i artens `.tres`
+  (`data/species/<art_id>.tres`, A gör det). Koden söker upp `AnimationPlayer` och spolar `grow` efter tillväxten.
 
 ## Önskemål till den andre
 - (A → B) Säg till om överlämningsförslaget ovan inte passar hur du bygger modellerna.
 
 ## Logg (nyast överst)
 Format: `datum | vem | commit-ämne | rörda filer/mappar | att tänka på`
+- 2026-12-23 | A | M4 plantera och växa | `scripts/`, `data/species/common.tres`, `plot.tscn`, `player.tscn`, `hud.tscn` | B: modeller kopplas in via `model_scene`, se Överlämning.
 - 2026-12-23 | A | Paxar M4 | se sektion A | B: rör inte dessa filer förrän M4 är på `main`.
 - 2026-12-23 | A | Arbetsfördelning införd | `WORKDISTRIBUTION.md`, `CLAUDE.md`, `Docs/08_TeamWorkflow.md`, `.gitattributes` | B: kör `git pull` innan nästa session.

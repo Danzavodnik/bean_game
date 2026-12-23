@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://cmepresdf5iwd" path="res://scripts/player/first_person_controller.gd" id="1_g2els"]
 [ext_resource type="Script" uid="uid://dfqqn1mh3faj3" path="res://scripts/player/player_interactor.gd" id="2_qhqgy"]
 [ext_resource type="PackedScene" uid="uid://1ejbu5fvv6mk" path="res://scenes/hud.tscn" id="3_qhqgy"]
+[ext_resource type="Script" uid="uid://whxspbyrs4ve" path="res://scripts/economy/inventory.gd" id="4_dqkch"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_dqkch"]
 radius = 0.3
@@ -29,3 +30,7 @@ script = ExtResource("2_qhqgy")
 
 [node name="HUD" parent="." unique_id=435771899 instance=ExtResource("3_qhqgy")]
 interactor_path = NodePath("../Head/Camera/Interactor")
+inventory_path = NodePath("../Inventory")
+
+[node name="Inventory" type="Node" parent="." unique_id=1777094822]
+script = ExtResource("4_dqkch")
