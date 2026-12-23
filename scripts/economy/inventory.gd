@@ -1,16 +1,13 @@
 class_name Inventory
 extends Node
-## Skördade bönor, frön och ägda verktyg.
+## Frön och ägda verktyg.
 
-signal changed(total: int)
 ## Valt frö eller antalet frön har ändrats.
 signal seed_changed(species: BeanSpecies, count: int)
 
 ## Gratisfröet som aldrig tar slut, så att spelaren inte kan köra fast.
 @export var free_seed: BeanSpecies = preload("res://data/species/common.tres")
 
-## BeanSpecies -> antal skördade.
-var beans: Dictionary = {}
 ## BeanSpecies -> antal köpta frön.
 var seeds: Dictionary = {}
 var tools: Array[StringName] = []
@@ -24,34 +21,6 @@ func _ready() -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("cycle_seed"):
 		cycle_seed()
-
-
-func add_bean(species: BeanSpecies) -> void:
-	beans[species] = beans.get(species, 0) + 1
-	changed.emit(total())
-
-
-func total() -> int:
-	var sum: int = 0
-	for amount: int in beans.values():
-		sum += amount
-	return sum
-
-
-## Vad allt är värt hos gubben.
-func value() -> int:
-	var sum: int = 0
-	for species: BeanSpecies in beans:
-		sum += species.base_sell_price * beans[species]
-	return sum
-
-
-## Tömmer förrådet och returnerar värdet.
-func take_all() -> int:
-	var sum: int = value()
-	beans.clear()
-	changed.emit(0)
-	return sum
 
 
 func seed_count(species: BeanSpecies) -> int:

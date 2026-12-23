@@ -35,17 +35,6 @@ theme_override_constants/outline_size = 6
 theme_override_font_sizes/font_size = 24
 horizontal_alignment = 1
 
-[node name="BeanLabel" type="Label" parent="." unique_id=632029908]
-offset_left = 24.0
-offset_top = 18.0
-offset_right = 320.0
-offset_bottom = 60.0
-theme_override_colors/font_color = Color(0.9490196, 0.75686276, 0.30588236, 1)
-theme_override_colors/font_outline_color = Color(0.11764706, 0.11764706, 0.14117648, 1)
-theme_override_constants/outline_size = 6
-theme_override_font_sizes/font_size = 26
-text = "Beans: 0"
-
 [node name="MoneyLabel" type="Label" parent="." unique_id=505513944]
 offset_left = 24.0
 offset_top = 58.0
@@ -73,14 +62,3 @@ theme_override_colors/font_outline_color = Color(0.11764706, 0.11764706, 0.14117
 theme_override_constants/outline_size = 6
 theme_override_font_sizes/font_size = 24
 horizontal_alignment = 1
-
-[node name="SeedLabel" type="Label" parent="." unique_id=1999501337]
-offset_left = 24.0
-offset_top = 98.0
-offset_right = 520.0
-offset_bottom = 140.0
-theme_override_colors/font_color = Color(0.95686275, 0.94509804, 0.9098039, 1)
-theme_override_colors/font_outline_color = Color(0.11764706, 0.11764706, 0.14117648, 1)
-theme_override_constants/outline_size = 6
-theme_override_font_sizes/font_size = 22
-text = "Seed: Common Bean [Q]"

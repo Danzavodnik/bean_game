@@ -56,6 +56,7 @@ M4 behöver veta hur modellerna ser ut för att kunna byta ut greyboxen utan oms
 
 ## Logg (nyast överst)
 Format: `datum | vem | commit-ämne | rörda filer/mappar | att tänka på`
+- 2026-12-23 | B | Gamla växtlådan, växterna och bönförsäljningen borttagna (branch `feature/plant-restart`) | `scripts/plants/`, `scripts/economy/`, `scripts/ui/hud.gd`, `plot.tscn`, `hud.tscn`, `backyard.tscn` | A: kolla innan det går in på `main`; inga bönor eller pengar går att få just nu.
 - 2026-12-23 | B | Paxar nystart av växter och fiender | se sektion B | A: B tar över växtlådan, växterna och fienderna; rör inte dessa filer.
 - 2026-12-23 | A | Paxar vattenkannan på hyllan | `scripts/tools/`, `shed_interior.tscn`, `player.tscn` | B: rör inte dessa filer än.
 - 2026-12-23 | A | Vattenkannan på `main`, paxningen släppt | `WORKDISTRIBUTION.md` | B: kör `git pull`.
