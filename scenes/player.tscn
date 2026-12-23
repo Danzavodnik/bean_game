@@ -7,6 +7,7 @@
 [ext_resource type="Script" uid="uid://whxspbyrs4ve" path="res://scripts/economy/inventory.gd" id="4_dqkch"]
 [ext_resource type="PackedScene" uid="uid://b0ot3w5m8twq5" path="res://scenes/models/tools/hands.tscn" id="4_fjrip"]
 [ext_resource type="Script" uid="uid://bhf6paahra6b4" path="res://scripts/economy/wallet.gd" id="5_qlg0r"]
+[ext_resource type="PackedScene" path="res://scenes/models/tools/shears.tscn" id="5_smehm"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_dqkch"]
 radius = 0.3
@@ -36,6 +37,9 @@ transform = Transform3D(0.88294756, 0.065337814, 0.4649027, 0, 0.99026805, -0.13
 visible = false
 
 [node name="Hands" parent="Head/Camera" unique_id=1482257667 instance=ExtResource("4_fjrip")]
+
+[node name="Shears" parent="Head/Camera" unique_id=1821780245 instance=ExtResource("5_smehm")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.24, -0.19, -0.58)
 
 [node name="HUD" parent="." unique_id=435771899 instance=ExtResource("3_qhqgy")]
 interactor_path = NodePath("../Head/Camera/Interactor")

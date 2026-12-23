@@ -1,8 +1,11 @@
 extends Node3D
 ## Spelarens händer. Tomhänt: två nävar, och vänsterklick ger en örfil (ingen skada än).
 ## Med vattenkannan framme greppar båda händerna kannan och följer med när den rör sig.
+## Med häcksaxen framme syns bara vänster näve; högerhanden ingår i saxens scen.
 
 @export var held_item: Node3D
+## Verktyg som bara upptar högerhanden.
+@export var one_hand_item: Node3D
 
 ## Grepp i kannans egna koordinater: höger om bakre handtaget, vänster under framsidan.
 @export var right_grip: Vector3 = Vector3(0.0, -0.005, 0.195)
@@ -28,6 +31,10 @@ func _ready() -> void:
 		if _item_pivot == null:
 			_item_pivot = held_item
 		held_item.visibility_changed.connect(_refresh)
+	if one_hand_item == null:
+		one_hand_item = get_node_or_null("../Shears") as Node3D
+	if one_hand_item:
+		one_hand_item.visibility_changed.connect(_refresh)
 	_refresh()
 
 
@@ -50,8 +57,12 @@ func is_slapping() -> bool:
 	return _animation.current_animation == &"slap"
 
 
+func is_right_hand_busy() -> bool:
+	return one_hand_item != null and one_hand_item.visible
+
+
 func slap() -> void:
-	if is_holding() or is_slapping():
+	if is_holding() or is_right_hand_busy() or is_slapping():
 		return
 	_animation.play(&"slap")
 
@@ -61,6 +72,7 @@ func _refresh() -> void:
 	_animation.advance(0.0)
 	_bare.visible = not is_holding()
 	_hold.visible = is_holding()
+	$Bare/RightFist.visible = not is_right_hand_busy()
 
 
 ## Sätter näven vid greppet med underarmen vänd mot armbågen.
