@@ -29,7 +29,9 @@ andres filer eller göra samma sak två gånger.
 - **Näst på tur:** gemensamt speltest, sedan M7 aggression och strid.
 
 ## Utvecklare B – kollegan (växtmodeller och animationer)
-- **Paxat just nu:** inget.
+- **Paxat just nu (fiendestrid, växtattack och spelarens 10 HP, branch `feature/bean-combat`):** `scripts/plants/`,
+  `scripts/enemies/`, `scripts/player/player_health.gd`, `scripts/ui/hud.gd`, `scenes/hud.tscn`,
+  `scenes/plantbox.tscn`, `scenes/enemies/`. Rör inte `player.tscn` eller snabbfältets filer.
 - **Senast klart:** nystart av växtsystemet: Green Bean, växtlåda, vattning, fiende och bönfall. På `main`.
 - **Näst på tur:** fiender och strid.
 
@@ -53,6 +55,7 @@ M4 behöver veta hur modellerna ser ut för att kunna byta ut greyboxen utan oms
 Format: `datum | vem | commit-ämne | rörda filer/mappar | att tänka på`
 - 2026-12-23 | A | Snabbfältet på `main`, paxningen släppt | `WORKDISTRIBUTION.md` | B: kör `git pull`.
 - 2026-12-23 | A | Snabbfält med 9 platser | `inventory.gd`, `scripts/tools/`, `scripts/ui/hotbar.gd`, `player.tscn`, `project.godot` | Nya föremål: `Inventory.add_tool(id)`, namn i `hotbar.gd`, visning i `equipment.gd`. `inventory.tools` heter nu `slots`.
+- 2026-12-23 | B | Paxar fiendestrid och spelarens HP | se sektion B | A: HP-mätaren hamnar uppe till vänster ovanför pengarna; `player.tscn` rörs inte.
 - 2026-12-23 | A | Paxar snabbfält med 9 platser | `scripts/tools/`, `scripts/ui/hotbar.gd`, `inventory.gd`, `player.tscn`, `project.godot` | Mushjul och 1–9 byter föremål.
 - 2026-12-23 | B | Green Bean på `main`, paxningen släppt | `scripts/plants/`, `scripts/enemies/`, `scenes/plantbox.tscn`, `scenes/enemies/`, `backyard.tscn`, `scripts/economy/`, `hud.tscn`, `shed_interior.tscn` | A: kör `git pull`. Gamla växter, frön och bönförsäljning är borta, så inga pengar går att tjäna än. B tar växter och fiender; prata ihop er före M7.
 - 2026-12-23 | B | Green Bean: växtlåda, vattenmätare (håll för att vattna), fiende och bönfall (branch `feature/plant-restart`) | `scripts/plants/`, `scripts/enemies/`, `scenes/plantbox.tscn`, `scenes/enemies/`, `backyard.tscn` | A: läser `Hands.is_slapping()` och kannans `AnimationPlayer`; säg till om ni byter namn.
