@@ -24,7 +24,8 @@ andres filer eller göra samma sak två gånger.
 | `Docs/`, `CLAUDE.md` | båda, små ändringar, pusha direkt |
 
 ## Utvecklare A – Danzavodnik (spelkod och bana)
-- **Paxat just nu:** inget.
+- **Paxat just nu (slänga föremål, branch `feature/drop-item`):** `scenes/models/tools/`, `scripts/tools/`,
+  `project.godot`.
 - **Senast klart:** händer som greppar kannan och en örfil på vänsterklick. Allt ligger på `main`.
 - **Näst på tur:** gemensamt speltest, sedan M7 aggression och strid.
 
@@ -55,6 +56,7 @@ M4 behöver veta hur modellerna ser ut för att kunna byta ut greyboxen utan oms
 
 ## Logg (nyast överst)
 Format: `datum | vem | commit-ämne | rörda filer/mappar | att tänka på`
+- 2026-12-23 | A | Paxar slänga föremål med Q | `scenes/models/tools/`, `scripts/tools/`, `project.godot` | Q får två roller: slänga det man håller, annars byta frö.
 - 2026-12-23 | A | Händer och örfil på `main`, paxningen släppt | `WORKDISTRIBUTION.md` | B: kör `git pull`.
 - 2026-12-23 | A | Grepp om kannan och örfil | `scenes/models/tools/hands.tscn`, `scripts/tools/hands.gd`, `player.tscn` | Örfilen (`Head/Camera/Hands.slap()`) gör ingen skada än; koppla fiendeskada dit senare.
 - 2026-12-23 | A | Nävar i förstaperson | `scenes/models/tools/`, `scripts/tools/`, `player.tscn`, `materials/` | Nävarna döljs när kannan (`Head/Camera/WateringCan`) syns.
