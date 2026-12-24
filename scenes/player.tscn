@@ -13,6 +13,7 @@
 [ext_resource type="Script" path="res://scripts/tools/bean_collector.gd" id="8_collect"]
 [ext_resource type="Script" path="res://scripts/ui/bean_card.gd" id="9_card"]
 [ext_resource type="Script" path="res://scripts/tools/held_bean.gd" id="10_bean"]
+[ext_resource type="PackedScene" path="res://scenes/models/tools/held_seeds.tscn" id="11_seeds"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_dqkch"]
 radius = 0.3
@@ -48,6 +49,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.24, -0.19, -0.58)
 
 [node name="HeldBean" type="Node3D" parent="Head/Camera"]
 script = ExtResource("10_bean")
+
+[node name="HeldSeeds" parent="Head/Camera" instance=ExtResource("11_seeds")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.24, -0.21, -0.55)
 
 [node name="HUD" parent="." unique_id=435771899 instance=ExtResource("3_qhqgy")]
 interactor_path = NodePath("../Head/Camera/Interactor")

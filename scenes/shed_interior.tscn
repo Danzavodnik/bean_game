@@ -14,6 +14,11 @@
 [ext_resource type="Resource" path="res://data/shop/hedge_shears.tres" id="13_mmw1u"]
 [ext_resource type="Script" uid="uid://cwlwieet310ho" path="res://scripts/tools/watering_can_pickup.gd" id="14_eken8"]
 [ext_resource type="PackedScene" path="res://scenes/models/tools/watering_can.tscn" id="15_ms84g"]
+[ext_resource type="Script" path="res://scripts/tools/seed_pack_pickup.gd" id="16_seedpick"]
+[ext_resource type="PackedScene" path="res://scenes/models/tools/seed_pack.tscn" id="17_seedpack"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_seeds"]
+size = Vector3(0.45, 0.45, 0.35)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_2tii6"]
 size = Vector3(1, 0.34, 0.5)
@@ -137,10 +142,15 @@ transform = Transform3D(0.9702957, 0.2419219, 0, -0.2419219, 0.9702957, 0, 0, 0,
 size = Vector3(0.7, 0.05, 0.05)
 material = ExtResource("5_mmw1u")
 
-[node name="Seeds1" type="CSGBox3D" parent="ShopWall" unique_id=1005116857]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6, 1.81, 0)
-size = Vector3(0.3, 0.36, 0.2)
-material = ExtResource("4_7em8y")
+[node name="SeedPackPickup" type="Area3D" parent="ShopWall"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6, 1.8, 0.05)
+script = ExtResource("16_seedpick")
+
+[node name="Shape" type="CollisionShape3D" parent="ShopWall/SeedPackPickup"]
+shape = SubResource("BoxShape3D_seeds")
+
+[node name="Model" parent="ShopWall/SeedPackPickup" instance=ExtResource("17_seedpack")]
+scale = Vector3(1.2, 1.2, 1.2)
 
 [node name="Seeds2" type="CSGBox3D" parent="ShopWall" unique_id=774090486]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8, 1.81, 0)
