@@ -23,3 +23,11 @@ static func of_seeds(item_id: StringName) -> BeanSpecies:
 		if species.seed_id() == item_id:
 			return species
 	return null
+
+
+## Sorten för ett material i snabbfältet, eller null.
+static func of_powder(item_id: StringName) -> BeanSpecies:
+	for species: BeanSpecies in ALL:
+		if species.powder_id() == item_id:
+			return species
+	return null

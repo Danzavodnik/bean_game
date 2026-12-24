@@ -1,0 +1,72 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/tools/held_powder.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/machines/powder_jar.tscn" id="2"]
+[ext_resource type="Material" path="res://materials/pal_skin.tres" id="3"]
+[ext_resource type="Material" path="res://materials/pal_sleeve.tres" id="4"]
+
+[sub_resource type="BoxMesh" id="palm"]
+size = Vector3(0.09, 0.09, 0.035)
+
+[sub_resource type="CapsuleMesh" id="finger"]
+radius = 0.013
+height = 0.09
+radial_segments = 8
+rings = 2
+
+[sub_resource type="CylinderMesh" id="wrist"]
+top_radius = 0.034
+bottom_radius = 0.042
+height = 0.12
+
+[sub_resource type="CylinderMesh" id="sleeve"]
+top_radius = 0.052
+bottom_radius = 0.064
+height = 0.3
+
+[node name="HeldPowder" type="Node3D"]
+visible = false
+script = ExtResource("1")
+
+[node name="Jar" parent="." instance=ExtResource("2")]
+position = Vector3(-0.02, -0.03, 0)
+scale = Vector3(0.75, 0.75, 0.75)
+
+[node name="Hand" type="Node3D" parent="."]
+position = Vector3(0.02, -0.03, 0)
+
+[node name="Palm" type="MeshInstance3D" parent="Hand"]
+position = Vector3(0.03, -0.005, -0.04)
+cast_shadow = 0
+mesh = SubResource("palm")
+surface_material_override/0 = ExtResource("3")
+
+[node name="Thumb" type="MeshInstance3D" parent="Hand"]
+position = Vector3(0.02, 0.02, 0.034)
+rotation = Vector3(0, 0, 0.7)
+cast_shadow = 0
+mesh = SubResource("finger")
+surface_material_override/0 = ExtResource("3")
+
+[node name="ThumbBase" type="MeshInstance3D" parent="Hand"]
+position = Vector3(0.055, -0.015, 0.005)
+rotation = Vector3(1.57, 0, 0)
+cast_shadow = 0
+mesh = SubResource("finger")
+surface_material_override/0 = ExtResource("3")
+
+[node name="Forearm" type="Node3D" parent="Hand"]
+position = Vector3(0.04, -0.04, -0.01)
+rotation = Vector3(-0.95, 0, 0.35)
+
+[node name="Wrist" type="MeshInstance3D" parent="Hand/Forearm"]
+position = Vector3(0, -0.05, 0)
+cast_shadow = 0
+mesh = SubResource("wrist")
+surface_material_override/0 = ExtResource("3")
+
+[node name="Sleeve" type="MeshInstance3D" parent="Hand/Forearm"]
+position = Vector3(0, -0.25, 0)
+cast_shadow = 0
+mesh = SubResource("sleeve")
+surface_material_override/0 = ExtResource("4")

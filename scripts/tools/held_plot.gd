@@ -1,8 +1,8 @@
 class_name HeldPlot
 extends Node3D
-## Odlingsrutan eller vattenspridaren i handen. En genomskinlig ruta visar var den hamnar: grön = går bra,
-## röd = går inte. Blått visar vad en spridare når. Vänsterklick bygger.
-## Q lyfter en tom ruta eller en spridare som spelaren tittar på, vad man än håller utom kannan och bönor.
+## Odlingsrutan eller maskinen i handen. En genomskinlig ruta visar var den hamnar: grön = går bra,
+## röd = går inte. Blått visar vad en maskin når. Vänsterklick bygger.
+## Q lyfter en tom ruta eller maskin som spelaren tittar på, vad man än håller utom kannan och bönor.
 
 ## Så långt bort går det att bygga.
 @export var build_reach: float = 5.0
@@ -11,11 +11,14 @@ const GOOD_COLOR: Color = Color(0.35, 1.0, 0.45, 0.5)
 const BAD_COLOR: Color = Color(1.0, 0.3, 0.25, 0.5)
 
 var _id: StringName
-## En blå ruta för varje plats som spridaren i handen når.
+## Null för en odlingsruta.
+var _machine: MachineType
+## Maskinens modell i handen.
+var _machine_model: Node3D
+## En blå ruta för varje plats som maskinen i handen når.
 var _reach_tiles: Array[MeshInstance3D] = []
 
 @onready var _frame: Node3D = $Frame
-@onready var _sprinkler: Node3D = $Sprinkler
 @onready var _preview: MeshInstance3D = $Preview
 @onready var _preview_material: StandardMaterial3D = _preview.mesh.surface_get_material(0) as StandardMaterial3D
 
@@ -29,15 +32,21 @@ func _ready() -> void:
 func set_equipped(id: StringName) -> void:
 	visible = BuildItems.exists(id)
 	_id = id
-	var sprinkler: SprinklerType = BuildItems.sprinkler(id)
-	_frame.visible = sprinkler == null
-	_sprinkler.visible = sprinkler != null
+	_machine = BuildItems.machine(id)
+	_frame.visible = _machine == null
+	if _machine_model:
+		_machine_model.queue_free()
+		_machine_model = null
 	_preview.visible = false
 	for tile: MeshInstance3D in _reach_tiles:
 		tile.queue_free()
 	_reach_tiles.clear()
-	if sprinkler:
-		for offset: Vector2i in sprinkler.reach:
+	if _machine:
+		_machine_model = (load(_machine.model_path) as PackedScene).instantiate() as Node3D
+		_machine_model.position = Vector3(-0.02, -0.08, 0.0)
+		_machine_model.scale = Vector3.ONE * _machine.held_scale
+		add_child(_machine_model)
+		for offset: Vector2i in _machine.reach:
 			var tile := $ReachTile.duplicate() as MeshInstance3D
 			tile.visible = true
 			tile.position = Vector3(offset.x, 0.0, offset.y)
@@ -60,7 +69,7 @@ func _process(_delta: float) -> void:
 	if _preview.visible:
 		var cell: Vector2i = FarmPlots.cell_at(point)
 		_preview.global_transform = Transform3D(Basis.IDENTITY, FarmPlots.center_of(cell) + Vector3.UP * 0.07)
-		_preview_material.albedo_color = GOOD_COLOR if FarmPlots.find(self).can_build(cell) else BAD_COLOR
+		_preview_material.albedo_color = GOOD_COLOR if _can_place(cell) else BAD_COLOR
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -77,13 +86,14 @@ func build() -> void:
 	var point: Variant = _aimed_ground()
 	if point == null or _looks_at_piece():
 		return
-	if FarmPlots.find(self).place(FarmPlots.cell_at(point), _id):
+	var cell: Vector2i = FarmPlots.cell_at(point)
+	if _can_place(cell) and FarmPlots.find(self).place(cell, _id, _turn_towards_player()):
 		_inventory().remove_one(_inventory().selected)
 	else:
 		_say("You can't build here")
 
 
-## Lyfter den tomma rutan eller spridaren som spelaren tittar på och tar fram den.
+## Lyfter den tomma rutan eller maskinen som spelaren tittar på och tar fram den.
 func lift() -> void:
 	var piece := _interactor().get_collider() as Interactable
 	if piece == null or not can_lift(owner as Node3D, piece):
@@ -93,6 +103,20 @@ func lift() -> void:
 		_say("Inventory full")
 	elif FarmPlots.find(self).remove(piece):
 		_inventory().select(_inventory().add_stacked(id))
+
+
+## En stor maskin får inte hamna på spelaren.
+func _can_place(cell: Vector2i) -> bool:
+	if _machine and _machine.solid:
+		var offset: Vector3 = (owner as Node3D).global_position - FarmPlots.center_of(cell)
+		if maxf(absf(offset.x), absf(offset.z)) < 0.85:
+			return false
+	return FarmPlots.find(self).can_build(cell)
+
+
+## Framsidan (+z) mot spelaren, i hela kvarts varv.
+func _turn_towards_player() -> float:
+	return snappedf((owner as Node3D).global_rotation.y, PI * 0.5)
 
 
 ## Punkten på marken mitt i siktet, eller null om den är för långt bort eller bakom något.
@@ -108,7 +132,7 @@ func _aimed_ground() -> Variant:
 
 func _looks_at_piece() -> bool:
 	var target: Object = _interactor().get_collider()
-	return target is Plantbox or target is Sprinkler
+	return target is Plantbox or target is Machine
 
 
 func _interactor() -> RayCast3D:

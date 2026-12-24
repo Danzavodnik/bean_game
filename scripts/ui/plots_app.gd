@@ -1,12 +1,11 @@
 class_name PlotsApp
 extends HBoxContainer
-## Odlingen: en sammanfattning av alla rutor till vänster, och köp av rutor och vattenspridare till höger.
+## Odlingen: en sammanfattning av alla rutor till vänster, och köp av rutor och maskiner till höger.
 ## Drönaren lämnar dem vid skjulet.
 
 const UPDATE_SECONDS: float = 0.25
 ## Så många rutor går det att köpa per klick.
 const PLOT_AMOUNTS: Array[int] = [1, 5, 10]
-const SPRINKLER_AMOUNTS: Array[int] = [1, 5]
 
 var player: Node3D
 
@@ -39,7 +38,7 @@ func _build_farm_side() -> void:
 	var spacer := Control.new()
 	spacer.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	side.add_child(spacer)
-	side.add_child(_make_text("Left click places what you hold. Q picks up a sprinkler or an empty plot, so you can move it for free."))
+	side.add_child(_make_text("Left click places what you hold. Q picks up empty plots and machines, so you can move them for free."))
 	_status = ComputerScreen.make_label("", 18, ComputerScreen.ACCENT)
 	side.add_child(_status)
 
@@ -50,10 +49,14 @@ func _build_buy_side() -> void:
 	side.add_child(_make_buy_row(BuildItems.PLOT, PLOT_AMOUNTS))
 	side.add_child(HSeparator.new())
 	side.add_child(ComputerScreen.make_label("Equipment", 26))
-	for type: SprinklerType in BuildItems.SPRINKLERS:
-		side.add_child(ComputerScreen.make_label(type.display_name, 20))
+	for type: MachineType in BuildItems.MACHINES:
+		var row := _make_buy_row(type.id, type.buy_amounts)
+		var title := ComputerScreen.make_label(type.display_name, 18)
+		title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		row.add_child(title)
+		row.move_child(title, 0)
+		side.add_child(row)
 		side.add_child(_make_text(type.description))
-		side.add_child(_make_buy_row(type.id, SPRINKLER_AMOUNTS))
 
 
 func _process(delta: float) -> void:
@@ -118,6 +121,8 @@ func _summary_text() -> String:
 		var amount: int = _farm.count(entry[1])
 		if amount > 0:
 			lines.append("%s: %d" % [entry[0], amount])
-	if _farm.sprinkler_count() > 0:
-		lines.append("Sprinklers: %d" % _farm.sprinkler_count())
+	for type: MachineType in BuildItems.MACHINES:
+		var amount: int = _farm.machines(type.id).size()
+		if amount > 0:
+			lines.append("%ss: %d" % [type.noun.capitalize(), amount])
 	return "\n".join(lines)

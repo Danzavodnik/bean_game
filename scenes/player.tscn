@@ -15,6 +15,7 @@
 [ext_resource type="Script" path="res://scripts/tools/held_bean.gd" id="10_bean"]
 [ext_resource type="PackedScene" path="res://scenes/models/tools/held_seeds.tscn" id="11_seeds"]
 [ext_resource type="PackedScene" path="res://scenes/models/tools/held_plot.tscn" id="12_plot"]
+[ext_resource type="PackedScene" path="res://scenes/models/tools/held_powder.tscn" id="13_powder"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_dqkch"]
 radius = 0.3
@@ -55,6 +56,9 @@ script = ExtResource("10_bean")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.24, -0.21, -0.55)
 
 [node name="HeldPlot" parent="Head/Camera" instance=ExtResource("12_plot")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.24, -0.21, -0.55)
+
+[node name="HeldPowder" parent="Head/Camera" instance=ExtResource("13_powder")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.24, -0.21, -0.55)
 
 [node name="HUD" parent="." unique_id=435771899 instance=ExtResource("3_qhqgy")]

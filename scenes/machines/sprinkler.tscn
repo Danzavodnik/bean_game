@@ -1,7 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://scripts/plants/sprinkler.gd" id="1"]
-[ext_resource type="PackedScene" path="res://scenes/sprinkler_model.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/machines/sprinkler_model.tscn" id="2"]
 
 [sub_resource type="BoxShape3D" id="ground"]
 size = Vector3(1, 0.1, 1)

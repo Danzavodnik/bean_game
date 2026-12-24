@@ -1,32 +1,33 @@
 class_name BuildItems
 extends RefCounted
-## Allt som köps på datorn och ställs ut på rutnätet: odlingsrutor och vattenspridare.
+## Allt som köps på datorn och ställs ut på rutnätet: odlingsrutor och maskiner.
 
 const PLOT: StringName = &"plot"
 const PLOT_PRICE: int = 50
-const BASIC_SPRINKLER: SprinklerType = preload("res://data/equipment/basic_sprinkler.tres")
-const SPRINKLERS: Array[SprinklerType] = [BASIC_SPRINKLER]
+const BASIC_SPRINKLER: MachineType = preload("res://data/equipment/basic_sprinkler.tres")
+const RECYCLER: MachineType = preload("res://data/equipment/recycler.tres")
+const MACHINES: Array[MachineType] = [BASIC_SPRINKLER, RECYCLER]
 
 
 static func exists(id: StringName) -> bool:
-	return id == PLOT or sprinkler(id) != null
+	return id == PLOT or machine(id) != null
 
 
-## Sorten för en spridare i snabbfältet, eller null.
-static func sprinkler(id: StringName) -> SprinklerType:
-	for type: SprinklerType in SPRINKLERS:
+## Sorten för en maskin i snabbfältet, eller null.
+static func machine(id: StringName) -> MachineType:
+	for type: MachineType in MACHINES:
 		if type.id == id:
 			return type
 	return null
 
 
 static func price(id: StringName) -> int:
-	return PLOT_PRICE if id == PLOT else sprinkler(id).price
+	return PLOT_PRICE if id == PLOT else machine(id).price
 
 
 ## T.ex. "5 plots" eller "1 sprinkler".
 static func amount_text(id: StringName, amount: int) -> String:
-	var word: String = "plot" if id == PLOT else "sprinkler"
+	var word: String = "plot" if id == PLOT else machine(id).noun
 	return "%d %s" % [amount, word if amount == 1 else word + "s"]
 
 
