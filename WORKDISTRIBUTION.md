@@ -17,6 +17,7 @@ andres filer eller göra samma sak två gånger.
 ## Ägarskap (tills annat skrivs här)
 | Område | Ägare |
 |---|---|
+| **Vapen, vapenanimationer och alla spelaranimationer** | A |
 | `assets/models/`, `assets/animations/`, modellernas egna `.tscn` under `scenes/models/` | B |
 | `scripts/`, `data/` | A |
 | `scenes/backyard.tscn`, `player.tscn`, `hud.tscn`, `shed*.tscn`, `plot.tscn` | A |
@@ -31,7 +32,7 @@ andres filer eller göra samma sak två gånger.
 ## Utvecklare B – kollegan (växtmodeller och animationer)
 - **Paxat just nu:** inget.
 - **Senast klart:** byggbara odlingsrutor på rutnät och skördetimer. På `main`.
-- **Näst på tur:** inte bestämt (förslag: vapen som träffar flera bönor, sedan automatisering och försvar).
+- **Näst på tur:** inte bestämt (förslag: automatisering och försvar). Vapen och spelaranimationer görs av A.
 
 ## Överlämning: växtmodeller ↔ kod (förslag, B får ändra)
 M4 behöver veta hur modellerna ser ut för att kunna byta ut greyboxen utan omskrivning.
@@ -45,6 +46,10 @@ M4 behöver veta hur modellerna ser ut för att kunna byta ut greyboxen utan oms
   (`data/species/<art_id>.tres`, A gör det). Koden söker upp `AnimationPlayer` och spolar `grow` efter tillväxten.
 
 ## Önskemål till den andre
+- **(B → A) VIKTIGT: B vill att du (A) tar vapnen och vapenanimationerna härnäst.** Du äger vapen och alla spelaranimationer, så B rör dem inte.
+  Målet är stora strider: spelaren kan nu skörda många plantor på en gång, men har bara nävarna och 10 HP. Vapen som träffar flera bönor samtidigt behövs därför mest.
+  Koppling till fienderna: anropa `take_damage(antal)` på en `BeanEnemy` (`scripts/enemies/bean_enemy.gd`). Örfilen läses redan därifrån via `Hands.is_slapping()`.
+  Behöver du något ändrat i fienderna, skriv det här så gör B det.
 - (A → B) Vattenkannan (modell + animation) görs av A i `scenes/models/tools/`, på användarens begäran.
   Gör ingen egen.
 - (A → B) Säg till om överlämningsförslaget ovan inte passar hur du bygger modellerna.
@@ -54,6 +59,7 @@ M4 behöver veta hur modellerna ser ut för att kunna byta ut greyboxen utan oms
 
 ## Logg (nyast överst)
 Format: `datum | vem | commit-ämne | rörda filer/mappar | att tänka på`
+- 2026-12-24 | B | Önskemål till A: gör vapnen och vapenanimationerna härnäst | `WORKDISTRIBUTION.md` | A: läs överst under "Önskemål till den andre". Du äger vapen och alla spelaranimationer.
 - 2026-12-24 | B | Byggbara odlingsrutor på `main`, paxningen släppt | `WORKDISTRIBUTION.md` | A: kör `git pull`. Alla filer är fria igen. Läs raden nedan innan du ställer något på gården.
 - 2026-12-24 | B | Byggbara odlingsrutor på rutnät, skördetimer och plantor som vissnar (branch `feature/build-plots`) | `scripts/plants/`, `plantbox.tscn`, `held_plot.gd`, `held_plot.tscn`, `equipment.gd`, `hands.gd`, `hotbar.gd`, `player.tscn`, `backyard.tscn`, `delivery_box.gd`, `delivery_point.gd`, `drone.tscn`, `plots_app.gd`, `store_app.gd`, `bean_species.gd`, `data/beans/`, `materials/`, `Docs/02`, `03`, `07` | A: rutorna finns i `FarmPlots.find(node).all()`; `can_build(cell)` säger var det går att bygga och `keep_clear` spärrar ytor, så lägg till en yta där om du ställer något på gården. Kannans hällning styrs nu av `plot_watering.gd`. Q lyfter en tom ruta när kannan och bönor inte är framme. `scenes/store/plot_spot.tscn` är borttagen.
 - 2026-12-24 | B | Paxar byggbara odlingsrutor och skördetimer | se sektion B | A: de fasta platserna längs norra staketet försvinner. Spelaren bygger 1 x 1 m-rutor var som helst på gräset, så ställ inget nytt på gården utan att säga till.
