@@ -5,7 +5,8 @@ extends RefCounted
 const JUMPING: BeanSpecies = preload("res://data/beans/jumping_bean_species.tres")
 const CHILI: BeanSpecies = preload("res://data/beans/chili_bean_species.tres")
 const NAVY: BeanSpecies = preload("res://data/beans/navy_bean_species.tres")
-const ALL: Array[BeanSpecies] = [JUMPING, NAVY, CHILI]
+const COFFEE: BeanSpecies = preload("res://data/beans/coffee_bean_species.tres")
+const ALL: Array[BeanSpecies] = [JUMPING, NAVY, CHILI, COFFEE]
 
 
 ## Sorten för en böna i snabbfältet, eller null.

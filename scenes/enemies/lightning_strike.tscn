@@ -1,0 +1,129 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/enemies/lightning_strike.gd" id="1"]
+
+[sub_resource type="StandardMaterial3D" id="mat_circle"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(1, 0.85, 0.15, 0.35)
+
+[sub_resource type="CylinderMesh" id="circle"]
+material = SubResource("mat_circle")
+top_radius = 1.0
+bottom_radius = 1.0
+height = 0.01
+radial_segments = 32
+rings = 0
+
+[sub_resource type="StandardMaterial3D" id="mat_fill"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(1, 0.9, 0.3, 0.55)
+
+[sub_resource type="CylinderMesh" id="fill"]
+material = SubResource("mat_fill")
+top_radius = 1.0
+bottom_radius = 1.0
+height = 0.01
+radial_segments = 32
+rings = 0
+
+[sub_resource type="StandardMaterial3D" id="mat_bolt"]
+shading_mode = 0
+albedo_color = Color(1, 0.97, 0.7, 1)
+
+[sub_resource type="BoxMesh" id="bolt0"]
+material = SubResource("mat_bolt")
+size = Vector3(0.12, 1.396, 0.12)
+
+[sub_resource type="BoxMesh" id="bolt1"]
+material = SubResource("mat_bolt")
+size = Vector3(0.12, 1.080, 0.12)
+
+[sub_resource type="BoxMesh" id="bolt2"]
+material = SubResource("mat_bolt")
+size = Vector3(0.12, 1.573, 0.12)
+
+[sub_resource type="BoxMesh" id="bolt3"]
+material = SubResource("mat_bolt")
+size = Vector3(0.12, 1.370, 0.12)
+
+[sub_resource type="BoxMesh" id="bolt4"]
+material = SubResource("mat_bolt")
+size = Vector3(0.12, 1.894, 0.12)
+
+[sub_resource type="BoxMesh" id="bolt5"]
+material = SubResource("mat_bolt")
+size = Vector3(0.12, 2.469, 0.12)
+
+[sub_resource type="BoxMesh" id="spark"]
+material = SubResource("mat_bolt")
+size = Vector3(0.03, 0.16, 0.03)
+
+[node name="LightningStrike" type="Node3D"]
+script = ExtResource("1")
+
+[node name="Circle" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.14, 0)
+cast_shadow = 0
+mesh = SubResource("circle")
+
+[node name="Fill" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.155, 0)
+cast_shadow = 0
+mesh = SubResource("fill")
+
+[node name="Bolt" type="Node3D" parent="."]
+visible = false
+
+[node name="Part0" type="MeshInstance3D" parent="Bolt"]
+position = Vector3(0.175, 0.650, 0)
+rotation = Vector3(0, 0, -0.2630)
+cast_shadow = 0
+mesh = SubResource("bolt0")
+
+[node name="Part1" type="MeshInstance3D" parent="Bolt"]
+position = Vector3(0.100, 1.750, 0)
+rotation = Vector3(0, 0, 0.5071)
+cast_shadow = 0
+mesh = SubResource("bolt1")
+
+[node name="Part2" type="MeshInstance3D" parent="Bolt"]
+position = Vector3(0.150, 2.900, 0)
+rotation = Vector3(0, 0, -0.4049)
+cast_shadow = 0
+mesh = SubResource("bolt2")
+
+[node name="Part3" type="MeshInstance3D" parent="Bolt"]
+position = Vector3(0.175, 4.200, 0)
+rotation = Vector3(0, 0, 0.4298)
+cast_shadow = 0
+mesh = SubResource("bolt3")
+
+[node name="Part4" type="MeshInstance3D" parent="Bolt"]
+position = Vector3(0.100, 5.700, 0)
+rotation = Vector3(0, 0, -0.2187)
+cast_shadow = 0
+mesh = SubResource("bolt4")
+
+[node name="Part5" type="MeshInstance3D" parent="Bolt"]
+position = Vector3(0.150, 7.800, 0)
+rotation = Vector3(0, 0, 0.1244)
+cast_shadow = 0
+mesh = SubResource("bolt5")
+
+[node name="Sparks" type="CPUParticles3D" parent="."]
+position = Vector3(0, 0.2, 0)
+cast_shadow = 0
+emitting = false
+amount = 26
+lifetime = 0.35
+one_shot = true
+explosiveness = 1.0
+mesh = SubResource("spark")
+particle_flag_align_y = true
+direction = Vector3(0, 1, 0)
+spread = 80.0
+gravity = Vector3(0, -9, 0)
+initial_velocity_min = 2.5
+initial_velocity_max = 5.0

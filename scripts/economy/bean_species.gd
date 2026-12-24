@@ -2,7 +2,7 @@ class_name BeanSpecies
 extends Resource
 ## En bönsort: allt som skiljer sorterna åt. Ligger i data/beans/. Lägg nya sorter i BeanCatalog.
 
-enum Element { EARTH, FIRE, WATER }
+enum Element { EARTH, FIRE, WATER, LIGHTNING }
 
 ## T.ex. "jumping_bean". Föremål i snabbfältet heter "jumping_bean_1" (böna) och "seed_pack_jumping_bean" (fröpåse).
 @export var id: StringName
