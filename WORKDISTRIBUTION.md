@@ -29,7 +29,8 @@ andres filer eller göra samma sak två gånger.
 - **Näst på tur:** gemensamt speltest, sedan M7 aggression och strid.
 
 ## Utvecklare B – kollegan (växtmodeller och animationer)
-- **Paxat just nu:** inget.
+- **Paxat just nu (Farm Plots, branch `feature/farm-plots`):** `scripts/plants/`, `scripts/economy/delivery_point.gd`, `drone.gd`,
+  `scripts/ui/computer_screen.gd`, `plots_app.gd`, `scenes/store/`, `scenes/backyard.tscn` (bara de nya odlingsplatserna).
 - **Senast klart:** dator med Bean Store, vagn och drönare i stället för gubben; bönor staplas. På `main`.
 - **Näst på tur:** appen Farm Plots på datorn (köpa fler växtlådor).
 
@@ -54,6 +55,7 @@ M4 behöver veta hur modellerna ser ut för att kunna byta ut greyboxen utan oms
 
 ## Logg (nyast överst)
 Format: `datum | vem | commit-ämne | rörda filer/mappar | att tänka på`
+- 2026-12-24 | B | Paxar Farm Plots | se sektion B | A: tre nya platser för växtlådor längs norra staketet, vid x = 8,6, 3,8 och −1. Bygg inget där.
 - 2026-12-24 | B | Dator, butik, vagn och drönare på `main`, paxningen släppt | `WORKDISTRIBUTION.md` | A: kör `git pull`. Alla filer är fria igen. Gubben är borta; läs raden nedan.
 - 2026-12-24 | B | Dator med Bean Store, vagn och drönare i stället för gubben; bönor staplas (branch `feature/computer-store`) | `scripts/economy/`, `scenes/store/`, `computer_screen.gd`, `store_app.gd`, `hotbar.gd`, `scripts/tools/`, `backyard.tscn`, `shed_interior.tscn`, `data/beans/`, `Docs/02`, `03`, `07` | A: `buyer_npc.gd` och gubben är borttagna. `Inventory` har nu `counts`, `add_stacked()`, `remove_one()` och `clear_slot()`; `add_tool()` fungerar som förut för verktyg. Bönors id är nu sort + kvalitet, t.ex. `chili_bean_perfect`. Nya appar läggs till i `ComputerScreen.show_home()`. Spaden och saxen säljs fortfarande på väggen.
 - 2026-12-24 | B | Paxar dator, butik, vagn och drönare | se sektion B | A: på användarens begäran försvinner gubben och skjulet får en dator. Bönor staplas (10 per plats), så `Inventory` ändras. Säg till om du inte håller med!
