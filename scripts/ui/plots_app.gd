@@ -44,7 +44,17 @@ func _build_farm_side() -> void:
 
 
 func _build_buy_side() -> void:
-	var side := _make_side("Plots", 1.0)
+	# Listan växer med varje ny maskin, så den går att rulla.
+	var scroll := ScrollContainer.new()
+	scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	scroll.size_flags_stretch_ratio = 1.1
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	add_child(scroll)
+	var side := VBoxContainer.new()
+	side.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	side.add_theme_constant_override("separation", 12)
+	side.add_child(ComputerScreen.make_label("Plots", 26))
+	scroll.add_child(side)
 	side.add_child(_make_text("One plot holds one plant. Put them side by side to make a bigger bed."))
 	side.add_child(_make_buy_row(BuildItems.PLOT, PLOT_AMOUNTS))
 	side.add_child(HSeparator.new())

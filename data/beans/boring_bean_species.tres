@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="BeanSpecies" format=3]
+
+[ext_resource type="Script" path="res://scripts/economy/bean_species.gd" id="1"]
+[ext_resource type="Material" path="res://materials/pal_boring_bean.tres" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/boring_bean.tscn" id="3"]
+[ext_resource type="Resource" path="res://data/beans/boring_bean.tres" id="4"]
+[ext_resource type="ArrayMesh" path="res://assets/models/beans/boring_bean_mesh.tres" id="5"]
+
+[resource]
+script = ExtResource("1")
+id = &"boring_bean"
+display_name = "Boring Bean"
+element = 4
+material = ExtResource("2")
+mesh = ExtResource("5")
+monster_scene = ExtResource("3")
+sell_price = 0
+seed_price = 5
+harvest_time = 240.0
+info = ExtResource("4")

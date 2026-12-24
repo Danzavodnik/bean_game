@@ -70,6 +70,24 @@ func remove_one(index: int) -> void:
 		clear_slot(index)
 
 
+## Antal av ett föremål i alla platser.
+func count_of(id: StringName) -> int:
+	var total: int = 0
+	for index: int in SLOT_COUNT:
+		if slots[index] == id:
+			total += counts[index]
+	return total
+
+
+## Tar bort så många av ett föremål, från en eller flera staplar.
+func remove_amount(id: StringName, amount: int) -> void:
+	for i: int in amount:
+		var index: int = slots.find(id)
+		if index < 0:
+			return
+		remove_one(index)
+
+
 func clear_slot(index: int) -> void:
 	_set_slot(index, EMPTY, 0)
 

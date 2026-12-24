@@ -49,6 +49,15 @@ func pick_up(new_species: BeanSpecies) -> bool:
 	return true
 
 
+## Lägger till frön, eller tar bort dem om amount är negativt. Byter inte föremål i handen.
+func add_seeds(of_species: BeanSpecies, amount: int) -> void:
+	_seeds_left[of_species] = maxi(count(of_species) + amount, 0)
+	if _seeds_left[of_species] == 0:
+		_inventory().remove_tool(of_species.seed_id())
+	elif not _inventory().add_tool(of_species.seed_id()):
+		_inventory().slots_changed.emit()
+
+
 func can_plant() -> bool:
 	return visible and count(species) > 0
 

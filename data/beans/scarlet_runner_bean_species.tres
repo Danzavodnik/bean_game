@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="BeanSpecies" format=3]
+
+[ext_resource type="Script" path="res://scripts/economy/bean_species.gd" id="1"]
+[ext_resource type="Material" path="res://materials/pal_scarlet_runner_bean.tres" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/scarlet_runner_bean.tscn" id="3"]
+[ext_resource type="Resource" path="res://data/beans/scarlet_runner_bean.tres" id="4"]
+[ext_resource type="ArrayMesh" path="res://assets/models/beans/scarlet_runner_bean_mesh.tres" id="5"]
+[ext_resource type="Resource" path="res://data/beans/chili_bean_species.tres" id="6"]
+[ext_resource type="Resource" path="res://data/beans/coffee_bean_species.tres" id="7"]
+
+[resource]
+script = ExtResource("1")
+id = &"scarlet_runner_bean"
+display_name = "Scarlet Runner Bean"
+element = 8
+material = ExtResource("2")
+mesh = ExtResource("5")
+monster_scene = ExtResource("3")
+sell_price = 45
+seed_price = 0
+harvest_time = 90.0
+parents = Array[Resource]([ExtResource("6"), ExtResource("7")])
+info = ExtResource("4")

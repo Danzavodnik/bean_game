@@ -113,7 +113,11 @@ func _start_next_job() -> void:
 
 ## Fröpåsar som är på väg, beställda eller i luften.
 func packs_on_the_way() -> int:
-	return orders.size() + _drone_load.size()
+	return seeds_on_the_way().size()
+
+
+func seeds_on_the_way() -> Array[BeanSpecies]:
+	return orders + _drone_load
 
 
 func items_on_the_way() -> Dictionary[StringName, int]:

@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="MachineType" format=3]
+
+[ext_resource type="Script" path="res://scripts/plants/machine_type.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"mixing_station"
+display_name = "Mixing Station"
+short_name = "Mixing\nStation"
+noun = "mixing station"
+description = "Mix two powders with Boring seeds to make new seeds. Takes up 2 squares."
+price = 300
+buy_amounts = Array[int]([1])
+scene_path = "res://scenes/machines/mixing_station.tscn"
+model_path = "res://scenes/machines/mixing_station_model.tscn"
+held_scale = 0.17
+size = Vector2i(2, 1)
+solid = true

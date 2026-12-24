@@ -30,9 +30,9 @@ andres filer eller göra samma sak två gånger.
 - **Näst på tur:** gemensamt speltest, sedan M7 aggression och strid.
 
 ## Utvecklare B – kollegan (växtmodeller och animationer)
-- **Paxat just nu:** Boring Bean, grunden för blandning, och blandningsstationen (Mixing Station). Filer: `scripts/plants/`, `scripts/mixing/`, `scenes/machines/`, `data/equipment/`, `build_items.gd`, `inventory.gd` (två små funktioner), `held_seeds.gd`, `held_plot.gd`, `plots_app.gd`, `scripts/enemies/`, `scenes/enemies/`, `data/beans/`, `assets/models/beans/`, `materials/`, `bean_species.gd`, `bean_catalog.gd`, `sell_cart.gd`, `store_app.gd`, `Docs/05`, `07`.
-- **Senast klart:** återvinnaren (Recycler). På `main`.
-- **Näst på tur:** blandningsstationen och kombinationsbönorna (`Docs/05`), sedan automatisering och försvar. Vapen och spelaranimationer görs av A.
+- **Paxat just nu:** inget.
+- **Senast klart:** Boring Bean, blandningsstationen och alla sex kombinationsbönor. På `main`.
+- **Näst på tur:** inte bestämt (förslag: automatisering, bättre spridare och försvar). Vapen och spelaranimationer görs av A.
 
 ## Överlämning: växtmodeller ↔ kod (förslag, B får ändra)
 M4 behöver veta hur modellerna ser ut för att kunna byta ut greyboxen utan omskrivning.
@@ -59,6 +59,8 @@ M4 behöver veta hur modellerna ser ut för att kunna byta ut greyboxen utan oms
 
 ## Logg (nyast överst)
 Format: `datum | vem | commit-ämne | rörda filer/mappar | att tänka på`
+- 2026-12-24 | B | Boring Bean, blandningsstationen och kombinationsbönorna på `main`, paxningen släppt | `WORKDISTRIBUTION.md` | A: kör `git pull` och ladda om projektet i Godot. Alla filer är fria igen. Raden nedan har tips för vapnen.
+- 2026-12-24 | B | Boring Bean, blandningsstationen och sex kombinationsbönor (branch `feature/boring-bean`) | `scripts/enemies/`, `scenes/enemies/`, `scripts/mixing/`, `scenes/machines/`, `data/`, `assets/models/beans/`, `materials/`, `player_slow.gd`, `bean_catalog.gd`, `bean_species.gd`, `build_items.gd`, `delivery_point.gd`, `inventory.gd`, `farm_plots.gd`, `machine_type.gd`, `held_plot.gd`, `held_seeds.gd`, `admin_menu.gd`, `plots_app.gd`, `store_app.gd`, `Docs/02`, `05`, `07` | A: alla bönor ärver `BeanEnemy`, så `take_damage(antal)` räcker för vapnen. Fråga `_can_be_hurt()` först: Chili i snurran och Cannellini som ånga går inte att skada. `PlayerSlow` sänker `walk_speed` och `sprint_speed` tillfälligt i lera, så läs farten därifrån och spara den inte på annat håll. Under blandning flyttas kameran och `Head` göms. P-menyn har knappar för pulver och alla blandade frön.
 - 2026-12-24 | B | Paxar även blandningsstationen | se sektion B | A: medan spelaren blandar flyttas spelarens kamera till bordet och händerna göms. Inga animationer eller vapen ändras.
 - 2026-12-24 | B | Paxar Boring Bean | se sektion B | A: en böna utan element som inte anfaller. Vapen och spelaranimationer rörs inte.
 - 2026-12-24 | B | Återvinnaren på `main`, paxningen släppt | `WORKDISTRIBUTION.md` | A: kör `git pull` och ladda om projektet i Godot (scener har flyttats). Alla filer är fria igen.

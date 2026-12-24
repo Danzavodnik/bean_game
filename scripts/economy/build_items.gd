@@ -6,7 +6,8 @@ const PLOT: StringName = &"plot"
 const PLOT_PRICE: int = 50
 const BASIC_SPRINKLER: MachineType = preload("res://data/equipment/basic_sprinkler.tres")
 const RECYCLER: MachineType = preload("res://data/equipment/recycler.tres")
-const MACHINES: Array[MachineType] = [BASIC_SPRINKLER, RECYCLER]
+const MIXING_STATION: MachineType = preload("res://data/equipment/mixing_station.tres")
+const MACHINES: Array[MachineType] = [BASIC_SPRINKLER, RECYCLER, MIXING_STATION]
 
 
 static func exists(id: StringName) -> bool:

@@ -68,7 +68,7 @@ func _process(_delta: float) -> void:
 	_preview.visible = point != null and not _looks_at_piece()
 	if _preview.visible:
 		var cell: Vector2i = FarmPlots.cell_at(point)
-		_preview.global_transform = Transform3D(Basis.IDENTITY, FarmPlots.center_of(cell) + Vector3.UP * 0.07)
+		_preview.global_transform = _preview_place(cell)
 		_preview_material.albedo_color = GOOD_COLOR if _can_place(cell) else BAD_COLOR
 
 
@@ -105,13 +105,26 @@ func lift() -> void:
 		_inventory().select(_inventory().add_stacked(id))
 
 
-## En stor maskin får inte hamna på spelaren.
+## Förhandsvisningen täcker alla rutor som en stor maskin tar.
+func _preview_place(cell: Vector2i) -> Transform3D:
+	var up: Vector3 = Vector3.UP * 0.07
+	if _machine == null or _machine.size == Vector2i.ONE:
+		return Transform3D(Basis.IDENTITY, FarmPlots.center_of(cell) + up)
+	var turn: float = _turn_towards_player()
+	var size: Vector3 = Vector3(_machine.size.x, 1.0, _machine.size.y)
+	return Transform3D(Basis(Vector3.UP, turn) * Basis.from_scale(size), FarmPlots.middle_of(FarmPlots.cells_of(_machine, cell, turn)) + up)
+
+
+## Alla rutor måste vara lediga, och en stor maskin får inte hamna på spelaren.
 func _can_place(cell: Vector2i) -> bool:
-	if _machine and _machine.solid:
-		var offset: Vector3 = (owner as Node3D).global_position - FarmPlots.center_of(cell)
-		if maxf(absf(offset.x), absf(offset.z)) < 0.85:
+	var farm := FarmPlots.find(self)
+	if _machine == null:
+		return farm.can_build(cell)
+	for covered: Vector2i in FarmPlots.cells_of(_machine, cell, _turn_towards_player()):
+		var offset: Vector3 = (owner as Node3D).global_position - FarmPlots.center_of(covered)
+		if not farm.can_build(covered) or (_machine.solid and maxf(absf(offset.x), absf(offset.z)) < 0.85):
 			return false
-	return FarmPlots.find(self).can_build(cell)
+	return true
 
 
 ## Framsidan (+z) mot spelaren, i hela kvarts varv.

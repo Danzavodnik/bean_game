@@ -10,16 +10,28 @@ Visuellt: artens mesh/scen + traits som ändrar färg, skala, partiklar, beteend
 
 ## Bönor i spelet och kombinationer (2026-12-24)
 Fyra grundbönor, en per element: Jumping (jord), Chili (eld), Navy (vatten) och Coffee (blixt).
-Två av samma sort ger bara samma böna. Kombinationerna är bestämda men **inte byggda än**:
+Två av samma sort ger bara samma böna. Alla sex kombinationer finns i spelet:
 
-| Blandning | Element | Böna | Strid |
-|---|---|---|---|
-| Chili + Navy | Ånga | Cannellini Bean | Vitt spöke: blir ånga och kan inte träffas, glider bakom spelaren och anfaller |
-| Jumping + Chili | Lava | Dragon Tongue Bean | Hoppar; eldspår längs hoppet i 1 s och en brinnande pöl där den landar |
-| Jumping + Navy | Lera | Pinto Bean | Långsam och tålig; kastar lera, lerspår i 5 s som gör spelaren ca 40 % långsammare |
-| Coffee + Chili | Plasma | Scarlet Runner Bean | Springer i cirklar runt spelaren och exploderar i gnistor |
-| Coffee + Navy | Storm | Soybean | Svävar som ett moln, regnar pölar och elektrifierar dem |
-| Coffee + Jumping | Magnet | Black Bean | Tung järnböna som drar spelaren till sig och slår i marken |
+| Blandning | Element | Böna | HP | Skada | Säljs för | Strid |
+|---|---|---|---|---|---|---|
+| Chili + Navy | Ånga | Cannellini Bean | 14 | 3 | 30 | Blir ånga i 2 s och kan inte träffas, glider bakom spelaren, visslar och blåser ut ånga runt sig |
+| Jumping + Chili | Lava | Dragon Tongue Bean | 14 | 2 + eld | 26 | Hoppar; eld under hela hoppet i 1 s och en brinnande pöl i 3 s |
+| Jumping + Navy | Lera | Pinto Bean | 20 | 2 | 22 | Lerspår i 5 s och lerklumpar i en båge; lera gör spelaren 40 % långsammare |
+| Coffee + Chili | Plasma | Scarlet Runner Bean | 10 | 3 | 45 | Springer allt tätare cirklar runt spelaren och exploderar |
+| Coffee + Navy | Storm | Soybean | 12 | 3 | 38 | Regnar fyra pölar där spelaren går och skickar blixt genom alla |
+| Coffee + Jumping | Magnet | Black Bean | 22 | 4 | 34 | Drar spelaren till sig och slår i marken; går att hoppa över |
+
+
+**Boring Bean** (inget element, finns i spelet) är grunden för all blandning. Den anfaller inte, säljs för
+0 BC och fröna kostar 5 BC. Reglerna för blandningsstationen (`mix_recipes.gd`) är 1 frö + 2 pulver:
+
+| Frö | Pulver | Resultat |
+|---|---|---|
+| Boring | A + B | Kombinationen av A och B |
+| Boring | A + A | A |
+| Kombination av A och B | Boring + A | A (B tas bort) |
+
+Kombinationsfrön går bara att få genom blandning, aldrig i butiken.
 
 ## Arter (BeanSpecies) – startlista
 | Id | Namn | Pris frö | Bas-säljpris | Tillväxt | Maxhöjd | Aggression | Fas |

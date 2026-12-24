@@ -2,7 +2,7 @@ class_name BeanSpecies
 extends Resource
 ## En bönsort: allt som skiljer sorterna åt. Ligger i data/beans/. Lägg nya sorter i BeanCatalog.
 
-enum Element { EARTH, FIRE, WATER, LIGHTNING }
+enum Element { EARTH, FIRE, WATER, LIGHTNING, NONE, STEAM, LAVA, MUD, PLASMA, STORM, MAGNET }
 
 ## T.ex. "jumping_bean". Föremål i snabbfältet heter "jumping_bean_1" (böna) och "seed_pack_jumping_bean" (fröpåse).
 @export var id: StringName
@@ -19,6 +19,9 @@ enum Element { EARTH, FIRE, WATER, LIGHTNING }
 @export var seed_price: int = 10
 ## Sekunder som den mogna plantan väntar på att skördas innan den vissnar.
 @export var harvest_time: float = 240.0
+## De två bönorna som blandas till den här. Tomt för grundbönorna, som säljs i butiken.
+## Resource i stället för BeanSpecies: ett skript som pekar på sig självt släpps inte när spelet stängs.
+@export var parents: Array[Resource] = []
 ## Kortet när bönan inspekteras.
 @export var info: BeanInfo
 
@@ -39,6 +42,11 @@ func powder_name() -> String:
 
 func is_bean(item_id: StringName) -> bool:
 	return String(item_id).begins_with(id + "_")
+
+
+## False för bönor som bara ger 0 BC.
+func is_worth_money() -> bool:
+	return sell_price > 0
 
 
 func price_for(quality: PlantCare.Quality) -> int:
