@@ -30,7 +30,7 @@ andres filer eller göra samma sak två gånger.
 - **Näst på tur:** gemensamt speltest, sedan M7 aggression och strid.
 
 ## Utvecklare B – kollegan (växtmodeller och animationer)
-- **Paxat just nu:** inget.
+- **Paxat just nu:** vattenspridare. Filer: `scripts/plants/`, `scenes/store/`, `scenes/sprinkler*.tscn`, `data/equipment/`, `scripts/economy/` (`delivery_*`, `build_items`), `plots_app.gd`, `hotbar.gd`, `held_plot.gd`, `held_plot.tscn`, `equipment.gd` (en rad), `Docs/02`, `07`.
 - **Senast klart:** byggbara odlingsrutor på rutnät och skördetimer. På `main`.
 - **Näst på tur:** inte bestämt (förslag: automatisering och försvar). Vapen och spelaranimationer görs av A.
 
@@ -59,6 +59,7 @@ M4 behöver veta hur modellerna ser ut för att kunna byta ut greyboxen utan oms
 
 ## Logg (nyast överst)
 Format: `datum | vem | commit-ämne | rörda filer/mappar | att tänka på`
+- 2026-12-24 | B | Paxar vattenspridare | se sektion B | A: vapen och spelaranimationer rörs inte. Bara en rad i `equipment.gd` ändras (hur `HeldPlot` visas).
 - 2026-12-24 | B | Önskemål till A: gör vapnen och vapenanimationerna härnäst | `WORKDISTRIBUTION.md` | A: läs överst under "Önskemål till den andre". Du äger vapen och alla spelaranimationer.
 - 2026-12-24 | B | Byggbara odlingsrutor på `main`, paxningen släppt | `WORKDISTRIBUTION.md` | A: kör `git pull`. Alla filer är fria igen. Läs raden nedan innan du ställer något på gården.
 - 2026-12-24 | B | Byggbara odlingsrutor på rutnät, skördetimer och plantor som vissnar (branch `feature/build-plots`) | `scripts/plants/`, `plantbox.tscn`, `held_plot.gd`, `held_plot.tscn`, `equipment.gd`, `hands.gd`, `hotbar.gd`, `player.tscn`, `backyard.tscn`, `delivery_box.gd`, `delivery_point.gd`, `drone.tscn`, `plots_app.gd`, `store_app.gd`, `bean_species.gd`, `data/beans/`, `materials/`, `Docs/02`, `03`, `07` | A: rutorna finns i `FarmPlots.find(node).all()`; `can_build(cell)` säger var det går att bygga och `keep_clear` spärrar ytor, så lägg till en yta där om du ställer något på gården. Kannans hällning styrs nu av `plot_watering.gd`. Q lyfter en tom ruta när kannan och bönor inte är framme. `scenes/store/plot_spot.tscn` är borttagen.
