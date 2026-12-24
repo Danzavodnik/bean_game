@@ -1,6 +1,6 @@
 class_name Plantbox
 extends Interactable
-## En ruta, ett frö: E planterar, håll vänster musknapp för att vattna, och den färdiga bönan blir en fiende.
+## En ruta, ett frö: E planterar med fröpåsen i handen, håll vänster musknapp för att vattna, och den färdiga bönan blir en fiende.
 
 enum State { EMPTY, GROWING, MONSTER }
 
@@ -40,17 +40,24 @@ func _ready() -> void:
 	_water_bar.visible = false
 
 
-func get_prompt(_player: Node3D) -> String:
-	return "Plant Green Bean"
+func get_prompt(player: Node3D) -> String:
+	return "Plant Green Bean" if can_press(player) else "Hold Green Bean seeds to plant"
 
 
 func can_interact(_player: Node3D) -> bool:
 	return state == State.EMPTY
 
 
+## Kräver att spelaren håller fröpåsen.
+func can_press(player: Node3D) -> bool:
+	var seeds := HeldSeeds.of(player)
+	return state == State.EMPTY and seeds != null and seeds.can_plant()
+
+
 func interact(player: Node3D) -> void:
-	if state != State.EMPTY:
+	if not can_press(player):
 		return
+	HeldSeeds.of(player).use_seed()
 	state = State.GROWING
 	water = 0.0
 	progress = 0.0

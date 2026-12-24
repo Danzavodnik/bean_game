@@ -29,10 +29,8 @@ andres filer eller göra samma sak två gånger.
 - **Näst på tur:** gemensamt speltest, sedan M7 aggression och strid.
 
 ## Utvecklare B – kollegan (växtmodeller och animationer)
-- **Paxat just nu (fröpåse i skjulet, branch `feature/seed-pack`):** `scripts/plants/plantbox.gd`,
-  `scripts/tools/held_seeds.gd`, `scripts/tools/seed_pack_pickup.gd`, `scenes/models/tools/seed_pack.tscn`, `held_seeds.tscn`.
-  Små tillägg i A:s filer: `equipment.gd`, `hotbar.gd`, `hands.gd`, `player.tscn`, `shed_interior.tscn` (bara `Seeds1`).
-- **Senast klart:** fiendestrid med hoppattack, växtattack och spelarens 10 HP. På `main`.
+- **Paxat just nu:** inget.
+- **Senast klart:** fröpåse i skjulet (5 frön, krävs för att plantera). På `main`.
 - **Näst på tur:** fiender och strid.
 
 ## Överlämning: växtmodeller ↔ kod (förslag, B får ändra)
@@ -56,6 +54,8 @@ M4 behöver veta hur modellerna ser ut för att kunna byta ut greyboxen utan oms
 
 ## Logg (nyast överst)
 Format: `datum | vem | commit-ämne | rörda filer/mappar | att tänka på`
+- 2026-12-24 | B | Fröpåsen på `main`, paxningen släppt | `WORKDISTRIBUTION.md` | A: kör `git pull`. Alla filer är fria igen.
+- 2026-12-24 | B | Fröpåse i skjulet, 5 frön, krävs för att plantera (branch `feature/seed-pack`) | `held_seeds.gd`, `seed_pack_pickup.gd`, `seed_pack.tscn`, `held_seeds.tscn`, `plantbox.gd`, `equipment.gd`, `hotbar.gd`, `hands.gd`, `player.tscn`, `shed_interior.tscn` | A: `Seeds1` på hyllan är nu `SeedPackPickup`. Föremålets id är `seed_pack_green_bean` (id som börjar med `green_bean_` räknas som tappad böna).
 - 2026-12-23 | B | Paxar fröpåsen i skjulet | se sektion B | A: rör inte de filerna förrän det är klart. Fröpåsen blir ett föremål i snabbfältet och krävs för att plantera.
 - 2026-12-23 | A | Inspektera bönan med I | `held_bean.gd`, `project.godot` | I är upptagen. Kör `git pull`.
 - 2026-12-23 | A | Paxar inspektera med I | `held_bean.gd`, `project.godot` | Tangenten I blir upptagen.
