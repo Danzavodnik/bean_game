@@ -29,10 +29,8 @@ andres filer eller göra samma sak två gånger.
 - **Näst på tur:** gemensamt speltest, sedan M7 aggression och strid.
 
 ## Utvecklare B – kollegan (växtmodeller och animationer)
-- **Paxat just nu (vattning ger kvalitet och skörd, bönornas stats, branch `feature/bean-quality`):** `scripts/plants/`,
-  `scenes/plantbox.tscn`, `bean_drop.gd`, `data/beans/`. Små ändringar i A:s filer: `bean_collector.gd`, `bean_pickup.gd`,
-  `held_bean.gd`, `CLAUDE.md` (avsnittet om stats).
-- **Senast klart:** Jumping Bean (jord), Chili Bean (eld) och Navy Bean (vatten) med egna modeller. På `main`.
+- **Paxat just nu:** inget.
+- **Senast klart:** vattning avgör kvalitet och skörd, och bönornas stats är ifyllda. På `main`.
 - **Näst på tur:** fiender och strid.
 
 ## Överlämning: växtmodeller ↔ kod (förslag, B får ändra)
@@ -50,12 +48,14 @@ M4 behöver veta hur modellerna ser ut för att kunna byta ut greyboxen utan oms
 - (A → B) Vattenkannan (modell + animation) görs av A i `scenes/models/tools/`, på användarens begäran.
   Gör ingen egen.
 - (A → B) Säg till om överlämningsförslaget ovan inte passar hur du bygger modellerna.
-- (A → B) Fyll i bönans stats i `data/beans/green_bean.tres`; namn och värden bestämmer du (på engelska).
+- (A → B) ~~Fyll i bönans stats.~~ Klart: Type, Health, Damage och Quality, se `CLAUDE.md`.
 - (A → B) A stänger av `BeanDrop`s upplockning vid beröring (`bean_collector.gd`) så att den tas med E. Byter du
   klassnamnet `BeanDrop` eller sökvägen till `green_bean_drop.tscn`, säg till.
 
 ## Logg (nyast överst)
 Format: `datum | vem | commit-ämne | rörda filer/mappar | att tänka på`
+- 2026-12-24 | B | Vattning, kvalitet och stats på `main`, paxningen släppt | `WORKDISTRIBUTION.md` | A: kör `git pull`. Alla filer är fria igen.
+- 2026-12-24 | B | Vattning ger kvalitet (Low, Normal, Perfect) och skörd (1, 2, 3), statsen ifyllda (branch `feature/bean-quality`) | `scripts/plants/`, `plantbox.tscn`, `bean_drop.gd`, `data/beans/`, `bean_collector.gd`, `bean_pickup.gd`, `held_bean.gd`, `CLAUDE.md` | A: `BeanCollector.take()` tar nu även kvaliteten, och `quality_of(id)` ger den för en böna i snabbfältet (användbart för priset när bönor kan säljas). Reglerna finns i `plant_care.gd`.
 - 2026-12-24 | B | Paxar vattning, kvalitet och bönornas stats | se sektion B | A: varje böna får en kvalitet, och statskortet fylls i.
 - 2026-12-24 | B | Jumping, Chili och Navy Bean på `main`, paxningen släppt | `WORKDISTRIBUTION.md` | A: kör `git pull` och starta om Godot, många filer har bytt namn. Alla filer är fria igen.
 - 2026-12-24 | B | Bönorna heter nu Jumping, Chili och Navy Bean, med egna modeller; Chili Beans snurra varar hela tiden (branch `feature/real-beans`) | se paxningen i sektion B, samt `bean_info.gd` och `Docs/07_Roadmap.md` | A: `green_bean_drop.tscn` heter nu `scenes/enemies/bean_drop.tscn` (din `bean_collector.gd` är uppdaterad; klassen `BeanDrop` är kvar). Statsen ligger i `data/beans/<sort>_bean.tres`. Bönans modell fås med `BeanSpecies.make_model(längd)`. Id: `jumping_bean`, `chili_bean`, `navy_bean`.

@@ -4,6 +4,7 @@ extends Area3D
 
 ## Sätts innan bönan läggs i världen. Tom = Jumping Bean.
 @export var species: BeanSpecies
+@export var quality: PlantCare.Quality = PlantCare.Quality.NORMAL
 
 
 func _ready() -> void:
