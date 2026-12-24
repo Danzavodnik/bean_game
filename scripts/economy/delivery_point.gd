@@ -5,21 +5,20 @@ extends Node3D
 
 signal changed
 
-enum Job { PICK_UP, DROP_OFF, PLACE_PLOT }
+enum Job { PICK_UP, DROP_OFF }
 
 const GROUP: StringName = &"delivery_point"
 
 ## Betalda beställningar som inte har kommit än.
 var orders: Array[BeanSpecies] = []
+var plot_orders: int = 0
 
 var _jobs: Array[Job] = []
 var _current_job: Job = Job.PICK_UP
 var _busy: bool = false
-## Växtlådor som ska ställas ut: plats och vad som ska göras när drönaren är framme.
-var _plot_spots: Array[Vector3] = []
-var _plot_actions: Array[Callable] = []
 ## Det drönaren bär på just nu.
 var _drone_load: Array[BeanSpecies] = []
+var _drone_plots: int = 0
 ## Den som får pengarna.
 var _seller: Node3D
 
@@ -56,18 +55,24 @@ func order(player: Node3D, species: BeanSpecies, price: int) -> bool:
 	if not (player.get_node("Wallet") as Wallet).spend(price):
 		return false
 	orders.append(species)
+	_order_delivery()
+	return true
+
+
+## Odlingsrutor kommer med samma drönare som fröna. Drar pengarna direkt.
+func order_plots(player: Node3D, amount: int) -> bool:
+	if not (player.get_node("Wallet") as Wallet).spend(FarmPlots.find(self).plot_price * amount):
+		return false
+	plot_orders += amount
+	_order_delivery()
+	return true
+
+
+func _order_delivery() -> void:
 	# Flera beställningar kan åka med samma drönare, om den inte redan har lyft.
 	if not _jobs.has(Job.DROP_OFF):
 		_add_job(Job.DROP_OFF)
 	changed.emit()
-	return true
-
-
-## Skickar drönaren med en växtlåda. on_placed körs när den ställs ner.
-func deliver_plot(spot: Vector3, on_placed: Callable) -> void:
-	_plot_spots.append(spot)
-	_plot_actions.append(on_placed)
-	_add_job(Job.PLACE_PLOT)
 
 
 func status() -> String:
@@ -77,9 +82,7 @@ func status() -> String:
 				return "Drone: picking up your beans"
 			Job.DROP_OFF:
 				return "Drone: delivering your order"
-			Job.PLACE_PLOT:
-				return "Drone: bringing a new plant box"
-	if not box.packs.is_empty():
+	if not box.is_empty():
 		return "Your delivery is waiting outside the shed"
 	return "Drone: ready"
 
@@ -99,9 +102,10 @@ func _start_next_job() -> void:
 			Job.DROP_OFF:
 				_drone_load = orders.duplicate()
 				orders.clear()
-				_drone.fly_job(_box_spot.global_position, Drone.Cargo.CRATE, Drone.Cargo.NONE)
-			Job.PLACE_PLOT:
-				_drone.fly_job(_plot_spots.pop_front(), Drone.Cargo.PLANTBOX, Drone.Cargo.NONE)
+				_drone_plots = plot_orders
+				plot_orders = 0
+				var cargo: Drone.Cargo = Drone.Cargo.PLANTBOX if _drone_load.is_empty() else Drone.Cargo.CRATE
+				_drone.fly_job(_box_spot.global_position, cargo, Drone.Cargo.NONE)
 	changed.emit()
 
 
@@ -110,13 +114,17 @@ func packs_on_the_way() -> int:
 	return orders.size() + _drone_load.size()
 
 
+func plots_on_the_way() -> int:
+	return plot_orders + _drone_plots
+
+
 func _on_drone_arrived() -> void:
 	if _current_job == Job.DROP_OFF:
-		box.add(_drone_load)
+		var packs: Array[BeanSpecies] = _drone_load
+		var plots: int = _drone_plots
 		_drone_load = []
-		return
-	if _current_job == Job.PLACE_PLOT:
-		(_plot_actions.pop_front() as Callable).call()
+		_drone_plots = 0
+		box.add(packs, plots)
 		return
 	var amount: int = cart.count()
 	var money: int = cart.value()

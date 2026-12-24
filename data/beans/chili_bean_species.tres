@@ -16,4 +16,5 @@ mesh = ExtResource("5")
 monster_scene = ExtResource("3")
 sell_price = 12
 seed_price = 50
+harvest_time = 120.0
 info = ExtResource("4")

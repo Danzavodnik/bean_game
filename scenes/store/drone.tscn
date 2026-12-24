@@ -28,10 +28,10 @@ radial_segments = 8
 rings = 4
 
 [sub_resource type="BoxMesh" id="planter"]
-size = Vector3(2, 0.2, 2)
+size = Vector3(1, 0.2, 1)
 
 [sub_resource type="BoxMesh" id="soil"]
-size = Vector3(1.8, 0.02, 1.8)
+size = Vector3(0.88, 0.02, 0.88)
 
 [sub_resource type="BoxMesh" id="cable"]
 size = Vector3(0.04, 0.45, 0.04)

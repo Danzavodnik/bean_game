@@ -96,7 +96,7 @@ func _is_stuck(cheapest: int) -> bool:
 			or not get_tree().get_nodes_in_group(SeedPackPickup.GROUP).is_empty():
 		return false
 	return get_tree().get_nodes_in_group(Plantbox.GROUP).all(
-			func(box: Plantbox) -> bool: return box.state == Plantbox.State.EMPTY)
+			func(box: Plantbox) -> bool: return box.state in [Plantbox.State.EMPTY, Plantbox.State.WITHERED])
 
 
 func _make_side(title: String) -> VBoxContainer:

@@ -8,6 +8,7 @@ extends Node
 @onready var _shears: Shears = get_node("../Head/Camera/Shears") as Shears
 @onready var _bean: HeldBean = get_node("../Head/Camera/HeldBean") as HeldBean
 @onready var _seeds: HeldSeeds = get_node("../Head/Camera/HeldSeeds") as HeldSeeds
+@onready var _plot: HeldPlot = get_node("../Head/Camera/HeldPlot") as HeldPlot
 
 
 func _ready() -> void:
@@ -45,6 +46,7 @@ func _refresh() -> void:
 		_shears.set_equipped(false)
 	_bean.set_equipped(BeanCollector.is_bean(id), id)
 	_seeds.set_equipped(BeanCatalog.of_seeds(id))
+	_plot.set_equipped(id == FarmPlots.ITEM_ID)
 	if id == WateringCan.TOOL_ID:
 		_can.set_equipped(true)
 	elif id == Shears.TOOL_ID:

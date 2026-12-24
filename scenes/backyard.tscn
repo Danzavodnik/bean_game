@@ -9,7 +9,7 @@
 [ext_resource type="PackedScene" path="res://scenes/plantbox.tscn" id="20_plantbox"]
 [ext_resource type="PackedScene" path="res://scenes/store/delivery_point.tscn" id="21_delivery"]
 [ext_resource type="Script" path="res://scripts/plants/farm_plots.gd" id="22_plots"]
-[ext_resource type="PackedScene" path="res://scenes/store/plot_spot.tscn" id="23_spot"]
+[ext_resource type="Script" path="res://scripts/plants/plot_watering.gd" id="23_water"]
 [ext_resource type="PackedScene" uid="uid://tawk8sj3pt47" path="res://scenes/shed.tscn" id="8_l6ybe"]
 [ext_resource type="Material" path="res://materials/pal_aggressive.tres" id="10_68s3t"]
 [ext_resource type="Material" path="res://materials/pal_bean_plant.tres" id="11_howbs"]
@@ -356,21 +356,14 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -5.5
 [node name="Player" parent="." unique_id=729579393 instance=ExtResource("12_si3mq")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -5.5, 0, -12.5)
 
-[node name="Plantbox" parent="." instance=ExtResource("20_plantbox")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.4, 0, -17.8)
-
 [node name="DeliveryPoint" parent="." instance=ExtResource("21_delivery")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.2, 0, -16)
 
-[node name="FarmPlots" type="Node3D" parent="." node_paths=PackedStringArray("first_box")]
+[node name="FarmPlots" type="Node3D" parent="."]
 script = ExtResource("22_plots")
-first_box = NodePath("../Plantbox")
 
-[node name="Plot2" parent="FarmPlots" instance=ExtResource("23_spot")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.6, 0, -17.8)
+[node name="Watering" type="Node" parent="FarmPlots"]
+script = ExtResource("23_water")
 
-[node name="Plot3" parent="FarmPlots" instance=ExtResource("23_spot")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.8, 0, -17.8)
-
-[node name="Plot4" parent="FarmPlots" instance=ExtResource("23_spot")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, -17.8)
+[node name="Plot1" parent="FarmPlots" instance=ExtResource("20_plantbox")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.5, 0, -12.5)
