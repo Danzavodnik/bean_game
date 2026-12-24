@@ -17,8 +17,7 @@
 [ext_resource type="Script" path="res://scripts/tools/seed_pack_pickup.gd" id="16_seedpick"]
 [ext_resource type="PackedScene" path="res://scenes/models/tools/seed_pack.tscn" id="17_seedpack"]
 [ext_resource type="Resource" path="res://data/beans/jumping_bean_species.tres" id="18_green"]
-[ext_resource type="Resource" path="res://data/beans/chili_bean_species.tres" id="19_fire"]
-[ext_resource type="Resource" path="res://data/beans/navy_bean_species.tres" id="20_water"]
+[ext_resource type="PackedScene" path="res://scenes/store/computer.tscn" id="21_computer"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_seeds"]
 size = Vector3(0.45, 0.45, 0.35)
@@ -156,28 +155,6 @@ shape = SubResource("BoxShape3D_seeds")
 [node name="Model" parent="ShopWall/SeedPackPickup" instance=ExtResource("17_seedpack")]
 scale = Vector3(1.2, 1.2, 1.2)
 
-[node name="ChiliSeedPackPickup" type="Area3D" parent="ShopWall"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8, 1.8, 0.05)
-script = ExtResource("16_seedpick")
-species = ExtResource("19_fire")
-
-[node name="Shape" type="CollisionShape3D" parent="ShopWall/ChiliSeedPackPickup"]
-shape = SubResource("BoxShape3D_seeds")
-
-[node name="Model" parent="ShopWall/ChiliSeedPackPickup" instance=ExtResource("17_seedpack")]
-scale = Vector3(1.2, 1.2, 1.2)
-
-[node name="NavySeedPackPickup" type="Area3D" parent="ShopWall"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8, 0.05)
-script = ExtResource("16_seedpick")
-species = ExtResource("20_water")
-
-[node name="Shape" type="CollisionShape3D" parent="ShopWall/NavySeedPackPickup"]
-shape = SubResource("BoxShape3D_seeds")
-
-[node name="Model" parent="ShopWall/NavySeedPackPickup" instance=ExtResource("17_seedpack")]
-scale = Vector3(1.2, 1.2, 1.2)
-
 [node name="Seeds4" type="CSGBox3D" parent="ShopWall" unique_id=1124168265]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8, 1.81, 0)
 size = Vector3(0.3, 0.36, 0.2)
@@ -280,3 +257,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.21, 0)
 radius = 0.12
 height = 0.08
 material = ExtResource("8_yvby2")
+
+[node name="Computer" parent="." instance=ExtResource("21_computer")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 1.7, 0, 3.9)

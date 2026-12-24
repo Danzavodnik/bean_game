@@ -57,14 +57,14 @@ func _make_slot(index: int) -> Panel:
 func _refresh() -> void:
 	for index: int in _panels.size():
 		var id: StringName = _inventory.slots[index]
-		_labels[index].text = _item_text(id)
+		_labels[index].text = _item_text(id, _inventory.counts[index])
 		_panels[index].add_theme_stylebox_override("panel", _chosen if index == _inventory.selected else _normal)
 
 
-func _item_text(id: StringName) -> String:
+func _item_text(id: StringName, amount: int) -> String:
 	var bean: BeanSpecies = BeanCatalog.of_bean(id)
 	if bean:
-		return bean.display_name.replace(" ", "\n")
+		return "%s\n%s\nx%d" % [bean.display_name.get_slice(" ", 0), PlantCare.NAMES[BeanCollector.quality_of(id)], amount]
 	var seeds: BeanSpecies = BeanCatalog.of_seeds(id)
 	if seeds:
 		return "%s\nSeeds\nx%d" % [seeds.display_name.get_slice(" ", 0), HeldSeeds.of(get_parent()).count(seeds)]

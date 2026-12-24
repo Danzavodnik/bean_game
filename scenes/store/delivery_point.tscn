@@ -1,0 +1,48 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/economy/delivery_point.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/store/sell_cart.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/store/delivery_box.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://scenes/store/drone.tscn" id="4"]
+[ext_resource type="Material" path="res://materials/pal_metal.tres" id="5"]
+[ext_resource type="Material" path="res://materials/pal_fence.tres" id="6"]
+
+[node name="DeliveryPoint" type="Node3D"]
+script = ExtResource("1")
+
+[node name="Cart" parent="." instance=ExtResource("2")]
+position = Vector3(0, 0, -1.2)
+
+[node name="Pad" type="CSGBox3D" parent="."]
+position = Vector3(0, 0.02, 1)
+size = Vector3(1.2, 0.04, 1.2)
+material = ExtResource("5")
+
+[node name="SignPost" type="CSGBox3D" parent="."]
+position = Vector3(-0.75, 0.6, 1)
+size = Vector3(0.06, 1.2, 0.06)
+material = ExtResource("6")
+
+[node name="SignBoard" type="CSGBox3D" parent="."]
+position = Vector3(-0.73, 1.15, 1)
+size = Vector3(0.05, 0.3, 1)
+material = ExtResource("6")
+
+[node name="SignText" type="Label3D" parent="."]
+position = Vector3(-0.695, 1.15, 1)
+rotation = Vector3(0, 1.5708, 0)
+pixel_size = 0.003
+text = "DELIVERIES"
+font_size = 48
+outline_size = 10
+
+[node name="Box" parent="." instance=ExtResource("3")]
+position = Vector3(0, 0.04, 1)
+
+[node name="CartSpot" type="Marker3D" parent="."]
+position = Vector3(0, 0.8, -1.2)
+
+[node name="BoxSpot" type="Marker3D" parent="."]
+position = Vector3(0, 0.04, 1)
+
+[node name="Drone" parent="." instance=ExtResource("4")]

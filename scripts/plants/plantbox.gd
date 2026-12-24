@@ -2,6 +2,8 @@ class_name Plantbox
 extends Interactable
 ## En ruta, ett frö: E planterar med fröpåsen i handen, håll vänster musknapp för att vattna, och den färdiga bönan blir en fiende.
 
+const GROUP: StringName = &"plantboxes"
+
 enum State { EMPTY, GROWING, MONSTER }
 
 const DROP_SCENE: PackedScene = preload("res://scenes/enemies/bean_drop.tscn")
@@ -42,6 +44,7 @@ var _care: PlantCare = PlantCare.new()
 
 
 func _ready() -> void:
+	add_to_group(GROUP)
 	_plant.visible = false
 	_water_bar.visible = false
 
