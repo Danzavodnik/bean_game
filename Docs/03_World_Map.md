@@ -23,7 +23,7 @@ Origo ligger mitt på södra staketet. Gården går från x −15 till 15 och z 
 | Spawn | (−5.5, −12.5) | vänd mot öster |
 | Växtlåda | (13.4, −17.8) | 2 × 2 m. Fler kan köpas senare, lämna plats |
 | Grind | (15, −6) | stängd |
-| Gubben | (13.6, −6) | innanför grinden |
+| Vagn och leveransplats | (−5.2, −17.2) och (−5.2, −15) | utanför skjulets östvägg; drönaren hämtar och lämnar här |
 
 - Utanför staketet: enkla kulisser (grannhus, träd), inte spelbart.
 - Spelbar höjd upp till **~60 m**. Höga växter ska synas från hela gården och genom skjulets fönster.
@@ -43,7 +43,7 @@ Skjulet är **inte** större inuti och inte en egen nivå. Det ska kunna använd
 växter, så det är ett ihåligt hus i samma scen som gården.
 - Golv, väggar, tak, öppningsbar dörr och riktiga glasfönster (2 mot öster, 1 mot söder).
 - Inredning: arbetsbänk för kemisk mutering (västra väggen), butiksvägg med föremål (norra väggen),
-  katalog för skjuluppgraderingar på ett ställ (sydväst), taklampa. **Ingen säng, dator eller kök.**
+  katalog för skjuluppgraderingar på ett ställ (sydväst), taklampa. Datorn står på ett skrivbord vid dörren (söder). **Ingen säng eller kök.**
 
 | Nivå | Utsida | Funktion |
 |---|---|---|

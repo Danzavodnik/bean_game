@@ -38,7 +38,7 @@ Siffror är startvärden för balansering, ligger i Resource-filer (`.tres`).
 Övriga uppgraderingar: vattenkanna → sprinkler, stege → ställning → jetpack (för höjd), fler rutor, större förråd.
 
 ### 4. Ekonomi
-- **Gubben** (NPC vid staketet) köper bönor. `pris = basePrice × qualityMultiplier × rarityMultiplier`.
+- **Datorn** i skjulet har appar. I Bean Store säljs bönorna som ligger i vagnen utanför och beställs frön; en drönare hämtar och lämnar. `pris = sell_price × kvalitetsfaktor (0,5 / 1 / 1,5)`.
 - Butiken är en vägg med föremål i skjulet (frön, verktyg, kemikalier och uppgraderingar av dem).
 - Skjulet uppgraderas via en katalog i skjulet.
 - Valuta: "Bönkronor" (BK).
@@ -53,7 +53,7 @@ Se `05_BeanCatalog.md`. Kort:
 ### 6. Skjulet och basen
 - En riktig byggnad i samma scen som gården (se `03_World_Map.md`).
 - Innehåll: arbetsbänk (kemisk mutering av frön), vägg med föremål att köpa och uppgradera, katalog för
-  skjuluppgraderingar, fönster. **Ingen säng, dator eller kök.**
+  skjuluppgraderingar, fönster. Dator med butik. **Ingen säng eller kök.**
 - **Fönster** visar växterna (spionera på tillväxt och beteende).
 - **Senare:** skjulet uppgraderas i nivåer → förstärkt skjul → bas med **kanontorn**. Aggressiva växter
   kan anfalla och skada torn/skjulet. Torn hjälper till att besegra jättelika växter.

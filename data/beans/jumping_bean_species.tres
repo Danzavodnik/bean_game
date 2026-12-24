@@ -14,4 +14,6 @@ element = 0
 material = ExtResource("2")
 mesh = ExtResource("5")
 monster_scene = ExtResource("3")
+sell_price = 4
+seed_price = 10
 info = ExtResource("4")

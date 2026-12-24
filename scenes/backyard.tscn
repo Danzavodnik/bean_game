@@ -3,19 +3,15 @@
 [ext_resource type="Material" path="res://materials/pal_grass.tres" id="1_m25et"]
 [ext_resource type="Material" path="res://materials/pal_fence.tres" id="2_wwo0i"]
 [ext_resource type="Material" path="res://materials/pal_shed.tres" id="3_c76ol"]
-[ext_resource type="Material" path="res://materials/pal_money.tres" id="4_215ad"]
 [ext_resource type="Material" path="res://materials/pal_ui_text.tres" id="5_l6ybe"]
 [ext_resource type="Material" path="res://materials/pal_house.tres" id="6_4b2hr"]
 [ext_resource type="Material" path="res://materials/pal_soil.tres" id="7_68s3t"]
-[ext_resource type="Script" uid="uid://dj2cm3v61ek6c" path="res://scripts/economy/buyer_npc.gd" id="8_2eir4"]
 [ext_resource type="PackedScene" path="res://scenes/plantbox.tscn" id="20_plantbox"]
+[ext_resource type="PackedScene" path="res://scenes/store/delivery_point.tscn" id="21_delivery"]
 [ext_resource type="PackedScene" uid="uid://tawk8sj3pt47" path="res://scenes/shed.tscn" id="8_l6ybe"]
 [ext_resource type="Material" path="res://materials/pal_aggressive.tres" id="10_68s3t"]
 [ext_resource type="Material" path="res://materials/pal_bean_plant.tres" id="11_howbs"]
 [ext_resource type="PackedScene" uid="uid://d2e73vwb8sc5d" path="res://scenes/player.tscn" id="12_si3mq"]
-
-[sub_resource type="CylinderShape3D" id="CylinderShape3D_51nfv"]
-radius = 0.45
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_howbs"]
 sky_top_color = Color(0.62352943, 0.827451, 0.9490196, 1)
@@ -204,52 +200,6 @@ use_collision = true
 size = Vector3(0.08, 1, 2.7)
 material = ExtResource("3_c76ol")
 
-[node name="Buyer" type="Node3D" parent="." unique_id=1844592129]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.6, 0, -6)
-
-[node name="Marker" type="CSGCylinder3D" parent="Buyer" unique_id=107249016]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.01, 0)
-radius = 0.8
-height = 0.02
-sides = 24
-material = ExtResource("4_215ad")
-
-[node name="Body" type="CSGCylinder3D" parent="Buyer" unique_id=41868494]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.65, 0)
-use_collision = true
-radius = 0.28
-height = 1.3
-sides = 16
-material = ExtResource("5_l6ybe")
-
-[node name="Head" type="CSGSphere3D" parent="Buyer" unique_id=1290345715]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.45, 0)
-radius = 0.24
-radial_segments = 16
-rings = 8
-material = ExtResource("6_4b2hr")
-
-[node name="HatBrim" type="CSGCylinder3D" parent="Buyer" unique_id=1209213261]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.63, 0)
-radius = 0.4
-height = 0.05
-sides = 16
-material = ExtResource("7_68s3t")
-
-[node name="HatTop" type="CSGCylinder3D" parent="Buyer" unique_id=1128112542]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.77, 0)
-radius = 0.23
-height = 0.25
-sides = 16
-material = ExtResource("7_68s3t")
-
-[node name="Talk" type="Area3D" parent="Buyer" unique_id=194084445]
-script = ExtResource("8_2eir4")
-
-[node name="Shape" type="CollisionShape3D" parent="Buyer/Talk" unique_id=1814186311]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
-shape = SubResource("CylinderShape3D_51nfv")
-
 [node name="Shed" parent="." unique_id=421083481 instance=ExtResource("8_l6ybe")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.5, 0, -15)
 
@@ -406,3 +356,6 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -5.5
 
 [node name="Plantbox" parent="." instance=ExtResource("20_plantbox")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.4, 0, -17.8)
+
+[node name="DeliveryPoint" parent="." instance=ExtResource("21_delivery")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.2, 0, -16)

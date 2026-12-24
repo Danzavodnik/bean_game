@@ -7,11 +7,11 @@ var quality: PlantCare.Quality = PlantCare.Quality.NORMAL
 
 
 func get_prompt(player: Node3D) -> String:
-	return "Take " + species.display_name if can_press(player) else "Inventory full"
+	return "Take %s (%s)" % [species.display_name, PlantCare.NAMES[quality]] if can_press(player) else "Inventory full"
 
 
 func can_press(player: Node3D) -> bool:
-	return (player.get_node("Inventory") as Inventory).has_free_slot()
+	return (player.get_node("Inventory") as Inventory).stack_slot(BeanCollector.bean_id(species, quality)) >= 0
 
 
 func interact(player: Node3D) -> void:

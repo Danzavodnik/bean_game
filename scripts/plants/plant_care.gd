@@ -7,6 +7,8 @@ enum Quality { LOW, NORMAL, PERFECT }
 const NAMES: Array[String] = ["Low", "Normal", "Perfect"]
 ## Antal bönor som fienden tappar för varje kvalitet.
 const YIELDS: Array[int] = [1, 2, 3]
+## Priset för varje kvalitet, gånger bönans grundpris.
+const PRICE_FACTORS: Array[float] = [0.5, 1.0, 1.5]
 ## Så många gånger får plantan torka ut innan kvaliteten blir låg.
 const DRY_SPELLS_FOR_LOW: int = 2
 ## Så stor del av växandet måste ske i det gula fältet för högsta kvalitet.

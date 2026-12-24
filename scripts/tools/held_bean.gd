@@ -73,7 +73,7 @@ func inspect() -> void:
 
 ## Sortens stats plus den här bönans egen kvalitet på sista raden.
 func _card_info() -> BeanInfo:
-	var quality: PlantCare.Quality = (owner.get_node("BeanCollector") as BeanCollector).quality_of(_id)
+	var quality: PlantCare.Quality = BeanCollector.quality_of(_id)
 	var info := _species.info.duplicate() as BeanInfo
 	info.stat_names = _species.info.stat_names + PackedStringArray(["Quality"])
 	info.stat_values = _species.info.stat_values + PackedStringArray([PlantCare.NAMES[quality]])

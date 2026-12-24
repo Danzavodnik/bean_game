@@ -1,6 +1,6 @@
 class_name Interactable
 extends Area3D
-## Allt spelaren kan titta på och trycka E på (dörr, växtlåda, gubben, butik ...).
+## Allt spelaren kan titta på och trycka E på (dörr, växtlåda, dator, butik ...).
 
 signal interacted(player: Node3D)
 

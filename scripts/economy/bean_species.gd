@@ -13,6 +13,10 @@ enum Element { EARTH, FIRE, WATER }
 ## Färgen på fröpåsen.
 @export var material: Material
 @export var monster_scene: PackedScene
+## Pris för en böna av normal kvalitet.
+@export var sell_price: int = 4
+## Pris för en fröpåse i butiken.
+@export var seed_price: int = 10
 ## Kortet när bönan inspekteras.
 @export var info: BeanInfo
 
@@ -23,6 +27,10 @@ func seed_id() -> StringName:
 
 func is_bean(item_id: StringName) -> bool:
 	return String(item_id).begins_with(id + "_")
+
+
+func price_for(quality: PlantCare.Quality) -> int:
+	return roundi(sell_price * PlantCare.PRICE_FACTORS[quality])
 
 
 ## Bönan som en liten modell, centrerad och stående på längden.
