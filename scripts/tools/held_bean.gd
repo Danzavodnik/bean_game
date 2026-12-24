@@ -3,10 +3,8 @@ extends Node3D
 ## Bönan i höger hand. I inspekterar: bönan lyfts fram, solen blänker i den i en sekund
 ## och statskortet visas. Tryck I igen för att sänka den. Q lägger den på marken.
 
-const INFO: BeanInfo = preload("res://data/beans/green_bean.tres")
 const SKIN: Material = preload("res://materials/pal_skin.tres")
 const SLEEVE: Material = preload("res://materials/pal_sleeve.tres")
-const BEAN_MATERIAL: Material = preload("res://materials/pal_bean_plant.tres")
 
 const HAND_PLACE: Vector3 = Vector3(0.22, -0.2, -0.55)
 const INSPECT_PLACE: Vector3 = Vector3(0.0, -0.06, -0.45)
@@ -16,6 +14,7 @@ const GLINT_TIME: float = 1.0
 var inspecting: bool = false
 
 var _id: StringName
+var _species: BeanSpecies = BeanCatalog.GREEN
 var _hand: Node3D
 var _bean: Node3D
 var _glint: MeshInstance3D
@@ -48,6 +47,10 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func set_equipped(equipped: bool, id: StringName = &"") -> void:
 	_id = id
+	if equipped:
+		_species = BeanCatalog.of_bean(id)
+		for part: MeshInstance3D in _bean.get_children():
+			part.material_override = _species.material
 	_reset()
 	visible = equipped
 
@@ -66,7 +69,7 @@ func inspect() -> void:
 	_tween.tween_method(_move_glint, 0.0, 1.0, GLINT_TIME)
 	_tween.parallel().tween_property(_bean, "rotation:y", 0.9, GLINT_TIME)
 	_tween.tween_callback(_set_glint.bind(false))
-	_tween.tween_callback(_card.show_bean.bind(INFO))
+	_tween.tween_callback(_card.show_bean.bind(_species.info))
 
 
 func lower() -> void:
@@ -120,9 +123,9 @@ func _build_bean() -> void:
 	_bean = Node3D.new()
 	add_child(_bean)
 	# Tre segment i en svag båge.
-	_part(_bean, _capsule(0.022, 0.065), BEAN_MATERIAL, Vector3(0.006, -0.032, 0), Vector3(0, 0, 14))
-	_part(_bean, _capsule(0.024, 0.065), BEAN_MATERIAL, Vector3.ZERO)
-	_part(_bean, _capsule(0.022, 0.065), BEAN_MATERIAL, Vector3(0.006, 0.032, 0), Vector3(0, 0, -14))
+	_part(_bean, _capsule(0.022, 0.065), _species.material, Vector3(0.006, -0.032, 0), Vector3(0, 0, 14))
+	_part(_bean, _capsule(0.024, 0.065), _species.material, Vector3.ZERO)
+	_part(_bean, _capsule(0.022, 0.065), _species.material, Vector3(0.006, 0.032, 0), Vector3(0, 0, -14))
 
 
 func _build_glint() -> void:

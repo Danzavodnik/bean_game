@@ -2,9 +2,11 @@ class_name BeanPickup
 extends Interactable
 ## Gör en tappad böna möjlig att ta upp med E. Läggs på bönan av BeanCollector.
 
+var species: BeanSpecies = BeanCatalog.GREEN
+
 
 func get_prompt(player: Node3D) -> String:
-	return "Take Green Bean" if can_press(player) else "Inventory full"
+	return "Take " + species.display_name if can_press(player) else "Inventory full"
 
 
 func can_press(player: Node3D) -> bool:
@@ -14,6 +16,6 @@ func can_press(player: Node3D) -> bool:
 func interact(player: Node3D) -> void:
 	if not can_press(player):
 		return
-	(player.get_node("BeanCollector") as BeanCollector).take()
+	(player.get_node("BeanCollector") as BeanCollector).take(species)
 	super(player)
 	get_parent().queue_free()

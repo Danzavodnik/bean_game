@@ -3,6 +3,7 @@
 [ext_resource type="Material" path="res://materials/pal_ui_text.tres" id="1"]
 [ext_resource type="Material" path="res://materials/pal_bean_plant.tres" id="2"]
 [ext_resource type="Material" path="res://materials/pal_fence.tres" id="3"]
+[ext_resource type="Script" path="res://scripts/tools/seed_pack.gd" id="4"]
 
 [sub_resource type="BoxMesh" id="paper"]
 size = Vector3(0.22, 0.28, 0.06)
@@ -20,6 +21,7 @@ radial_segments = 8
 rings = 2
 
 [node name="SeedPack" type="Node3D"]
+script = ExtResource("4")
 
 [node name="Paper" type="MeshInstance3D" parent="."]
 mesh = SubResource("paper")

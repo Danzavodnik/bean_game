@@ -12,6 +12,9 @@ extends CanvasLayer
 @onready var _health: PlayerHealth = $Health
 @onready var _health_fill: ColorRect = $HealthBar/Fill
 @onready var _health_label: Label = $HealthBar/Label
+@onready var _burning: PlayerBurning = $Burning
+@onready var _burning_label: Label = $BurningLabel
+@onready var _fire_tint: ColorRect = $FireTint
 @onready var _health_width: float = _health_fill.size.x
 
 var _message_time_left: float = 0.0
@@ -20,6 +23,7 @@ var _message_time_left: float = 0.0
 func _ready() -> void:
 	_health.changed.connect(_on_health_changed)
 	_on_health_changed(_health.health, _health.max_health)
+	_burning.changed.connect(_on_burning_changed)
 	var wallet := get_node_or_null(wallet_path) as Wallet
 	if wallet:
 		wallet.changed.connect(_on_money_changed)
@@ -58,3 +62,9 @@ func _on_money_changed(money: int) -> void:
 func _on_health_changed(health: int, max_health: int) -> void:
 	_health_label.text = "HP %d / %d" % [health, max_health]
 	_health_fill.size.x = _health_width * health / max_health
+
+
+func _on_burning_changed(stacks: int, seconds_left: int) -> void:
+	_burning_label.visible = stacks > 0
+	_fire_tint.visible = stacks > 0
+	_burning_label.text = "ON FIRE x%d  %ds" % [stacks, seconds_left]
