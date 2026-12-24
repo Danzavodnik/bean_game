@@ -29,7 +29,10 @@ andres filer eller göra samma sak två gånger.
 - **Näst på tur:** gemensamt speltest, sedan M7 aggression och strid.
 
 ## Utvecklare B – kollegan (växtmodeller och animationer)
-- **Paxat just nu:** inget.
+- **Paxat just nu (dator med butik, vagn och drönare i stället för gubben, branch `feature/computer-store`):** `scripts/economy/`,
+  `scripts/ui/` (nya datorfiler och `hotbar.gd`), `scripts/plants/`, `data/beans/`, `held_seeds.gd`, `seed_pack_pickup.gd`,
+  `scenes/backyard.tscn` (gubben bort, vagn och drönare in), `scenes/shed_interior.tscn` (dator in, fröpåsar), `scenes/player.tscn`,
+  `bean_collector.gd`, `bean_pickup.gd`, `held_bean.gd`, `equipment.gd`.
 - **Senast klart:** vattning avgör kvalitet och skörd, och bönornas stats är ifyllda. På `main`.
 - **Näst på tur:** fiender och strid.
 
@@ -54,6 +57,7 @@ M4 behöver veta hur modellerna ser ut för att kunna byta ut greyboxen utan oms
 
 ## Logg (nyast överst)
 Format: `datum | vem | commit-ämne | rörda filer/mappar | att tänka på`
+- 2026-12-24 | B | Paxar dator, butik, vagn och drönare | se sektion B | A: på användarens begäran försvinner gubben och skjulet får en dator. Bönor staplas (10 per plats), så `Inventory` ändras. Säg till om du inte håller med!
 - 2026-12-24 | B | Vattning, kvalitet och stats på `main`, paxningen släppt | `WORKDISTRIBUTION.md` | A: kör `git pull`. Alla filer är fria igen.
 - 2026-12-24 | B | Vattning ger kvalitet (Low, Normal, Perfect) och skörd (1, 2, 3), statsen ifyllda (branch `feature/bean-quality`) | `scripts/plants/`, `plantbox.tscn`, `bean_drop.gd`, `data/beans/`, `bean_collector.gd`, `bean_pickup.gd`, `held_bean.gd`, `CLAUDE.md` | A: `BeanCollector.take()` tar nu även kvaliteten, och `quality_of(id)` ger den för en böna i snabbfältet (användbart för priset när bönor kan säljas). Reglerna finns i `plant_care.gd`.
 - 2026-12-24 | B | Paxar vattning, kvalitet och bönornas stats | se sektion B | A: varje böna får en kvalitet, och statskortet fylls i.
