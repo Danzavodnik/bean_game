@@ -30,8 +30,8 @@ andres filer eller göra samma sak två gånger.
 - **Näst på tur:** gemensamt speltest, sedan M7 aggression och strid.
 
 ## Utvecklare B – kollegan (växtmodeller och animationer)
-- **Paxat just nu:** vattenspridare. Filer: `scripts/plants/`, `scenes/store/`, `scenes/sprinkler*.tscn`, `data/equipment/`, `scripts/economy/` (`delivery_*`, `build_items`), `plots_app.gd`, `hotbar.gd`, `held_plot.gd`, `held_plot.tscn`, `equipment.gd` (en rad), `Docs/02`, `07`.
-- **Senast klart:** byggbara odlingsrutor på rutnät och skördetimer. På `main`.
+- **Paxat just nu:** inget.
+- **Senast klart:** vattenspridare (Basic Sprinkler). På `main`.
 - **Näst på tur:** inte bestämt (förslag: automatisering och försvar). Vapen och spelaranimationer görs av A.
 
 ## Överlämning: växtmodeller ↔ kod (förslag, B får ändra)
@@ -59,6 +59,8 @@ M4 behöver veta hur modellerna ser ut för att kunna byta ut greyboxen utan oms
 
 ## Logg (nyast överst)
 Format: `datum | vem | commit-ämne | rörda filer/mappar | att tänka på`
+- 2026-12-24 | B | Vattenspridare på `main`, paxningen släppt | `WORKDISTRIBUTION.md` | A: kör `git pull`. Alla filer är fria igen.
+- 2026-12-24 | B | Vattenspridare: Basic Sprinkler vattnar de 4 rutorna intill (branch `feature/sprinkler`) | `sprinkler.gd`, `sprinkler_type.gd`, `scenes/sprinkler*.tscn`, `data/equipment/`, `build_items.gd`, `farm_plots.gd`, `plantbox.gd`, `plot_watering.gd`, `delivery_box.gd`, `delivery_point.gd`, `plots_app.gd`, `hotbar.gd`, `held_plot.gd`, `held_plot.tscn`, `equipment.gd` (en rad), `Docs/02`, `07` | A: allt som köps och ställs ut på rutnätet finns i `BuildItems`. `DeliveryPoint.order_items(player, id, antal)` ersätter `order_plots`, och `FarmPlots.ITEM_ID` heter nu `BuildItems.PLOT`. Vapen och spelaranimationer är orörda.
 - 2026-12-24 | B | Paxar vattenspridare | se sektion B | A: vapen och spelaranimationer rörs inte. Bara en rad i `equipment.gd` ändras (hur `HeldPlot` visas).
 - 2026-12-24 | B | Önskemål till A: gör vapnen och vapenanimationerna härnäst | `WORKDISTRIBUTION.md` | A: läs överst under "Önskemål till den andre". Du äger vapen och alla spelaranimationer.
 - 2026-12-24 | B | Byggbara odlingsrutor på `main`, paxningen släppt | `WORKDISTRIBUTION.md` | A: kör `git pull`. Alla filer är fria igen. Läs raden nedan innan du ställer något på gården.

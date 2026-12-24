@@ -1,12 +1,12 @@
 class_name DeliveryBox
 extends Interactable
-## Lådan som drönaren lämnar bredvid vagnen. E tar fröpåsarna och odlingsrutorna i den.
+## Lådan som drönaren lämnar bredvid vagnen. E tar det som ligger i den.
 
 signal changed
 
 var packs: Array[BeanSpecies] = []
-## Antal odlingsrutor.
-var plots: int = 0
+## Odlingsrutor och vattenspridare: id -> antal.
+var items: Dictionary[StringName, int] = {}
 
 @onready var _shape: CollisionShape3D = $Shape
 
@@ -15,9 +15,9 @@ func _ready() -> void:
 	_refresh()
 
 
-func add(new_packs: Array[BeanSpecies], new_plots: int = 0) -> void:
+func add(new_packs: Array[BeanSpecies], new_items: Dictionary[StringName, int] = {}) -> void:
 	packs.append_array(new_packs)
-	plots += new_plots
+	BuildItems.add_all(items, new_items)
 	_refresh()
 
 
@@ -27,18 +27,18 @@ func get_prompt(player: Node3D) -> String:
 	var parts: PackedStringArray = []
 	if not packs.is_empty():
 		parts.append("%d seed %s" % [packs.size(), "pack" if packs.size() == 1 else "packs"])
-	if plots > 0:
-		parts.append("%d %s" % [plots, "plot" if plots == 1 else "plots"])
+	parts.append_array(BuildItems.list_texts(items))
 	return "Open delivery (%s)" % ", ".join(parts)
 
 
 func is_empty() -> bool:
-	return packs.is_empty() and plots == 0
+	return packs.is_empty() and items.is_empty()
 
 
 func can_press(player: Node3D) -> bool:
 	var seeds := HeldSeeds.of(player)
-	if plots > 0 and (player.get_node("Inventory") as Inventory).stack_slot(FarmPlots.ITEM_ID) >= 0:
+	var inventory := player.get_node("Inventory") as Inventory
+	if items.keys().any(func(id: StringName) -> bool: return inventory.stack_slot(id) >= 0):
 		return true
 	return packs.any(func(species: BeanSpecies) -> bool: return seeds.can_pick_up(species))
 
@@ -52,12 +52,12 @@ func interact(player: Node3D) -> void:
 			left.append(species)
 	packs = left
 	var inventory := player.get_node("Inventory") as Inventory
-	while plots > 0:
-		var slot: int = inventory.add_stacked(FarmPlots.ITEM_ID)
-		if slot < 0:
-			break
-		plots -= 1
-		inventory.select(slot)
+	for id: StringName in items.keys():
+		while items[id] > 0 and inventory.stack_slot(id) >= 0:
+			inventory.select(inventory.add_stacked(id))
+			items[id] -= 1
+		if items[id] == 0:
+			items.erase(id)
 	_refresh()
 	super(player)
 

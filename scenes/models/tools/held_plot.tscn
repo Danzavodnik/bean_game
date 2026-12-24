@@ -3,6 +3,7 @@
 [ext_resource type="Script" path="res://scripts/tools/held_plot.gd" id="1"]
 [ext_resource type="Material" path="res://materials/pal_soil.tres" id="2"]
 [ext_resource type="Material" path="res://materials/pal_fence.tres" id="5"]
+[ext_resource type="PackedScene" path="res://scenes/sprinkler_model.tscn" id="6"]
 [ext_resource type="Material" path="res://materials/pal_skin.tres" id="3"]
 [ext_resource type="Material" path="res://materials/pal_sleeve.tres" id="4"]
 
@@ -42,6 +43,15 @@ top_radius = 0.052
 bottom_radius = 0.064
 height = 0.3
 
+[sub_resource type="StandardMaterial3D" id="mat_reach"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(0.3, 0.65, 1, 0.4)
+
+[sub_resource type="BoxMesh" id="reach"]
+material = SubResource("mat_reach")
+size = Vector3(0.9, 0.14, 0.9)
+
 [node name="HeldPlot" type="Node3D"]
 visible = false
 script = ExtResource("1")
@@ -50,6 +60,16 @@ script = ExtResource("1")
 visible = false
 cast_shadow = 0
 mesh = SubResource("preview")
+
+[node name="ReachTile" type="MeshInstance3D" parent="."]
+visible = false
+cast_shadow = 0
+mesh = SubResource("reach")
+
+[node name="Sprinkler" parent="." instance=ExtResource("6")]
+position = Vector3(-0.02, -0.08, 0)
+scale = Vector3(0.5, 0.5, 0.5)
+visible = false
 
 [node name="Frame" type="MeshInstance3D" parent="."]
 position = Vector3(-0.07, 0.03, 0)

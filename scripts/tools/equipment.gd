@@ -46,7 +46,7 @@ func _refresh() -> void:
 		_shears.set_equipped(false)
 	_bean.set_equipped(BeanCollector.is_bean(id), id)
 	_seeds.set_equipped(BeanCatalog.of_seeds(id))
-	_plot.set_equipped(id == FarmPlots.ITEM_ID)
+	_plot.set_equipped(id)
 	if id == WateringCan.TOOL_ID:
 		_can.set_equipped(true)
 	elif id == Shears.TOOL_ID:
