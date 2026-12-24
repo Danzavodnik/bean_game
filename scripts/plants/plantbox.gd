@@ -4,7 +4,6 @@ extends Interactable
 
 enum State { EMPTY, GROWING, MONSTER }
 
-const MONSTER_SCENE: PackedScene = preload("res://scenes/enemies/green_bean.tscn")
 const DROP_SCENE: PackedScene = preload("res://scenes/enemies/green_bean_drop.tscn")
 ## Tider i kannans "pour"-animation (sekunder): vattnet börjar, lutningen hålls, vattnet slutar.
 const WATER_START_TIME: float = 0.38
@@ -27,11 +26,12 @@ var water: float = 0.0
 ## 0-1.
 var progress: float = 0.0
 
-var _monster: GreenBean
+var _species: BeanSpecies
+var _monster: BeanEnemy
 
 @onready var _shape: CollisionShape3D = $Shape
 @onready var _plant: Node3D = $Plant
-@onready var _attack: PlantAttack = $Plant/Attacker
+@onready var _leaves: Array[MeshInstance3D] = [$Plant/LeafLeft, $Plant/LeafRight]
 @onready var _water_bar: WaterBar = $WaterBar
 
 
@@ -41,7 +41,7 @@ func _ready() -> void:
 
 
 func get_prompt(player: Node3D) -> String:
-	return "Plant Green Bean" if can_press(player) else "Hold Green Bean seeds to plant"
+	return "Plant " + HeldSeeds.of(player).species.display_name if can_press(player) else "Hold bean seeds to plant"
 
 
 func can_interact(_player: Node3D) -> bool:
@@ -57,7 +57,10 @@ func can_press(player: Node3D) -> bool:
 func interact(player: Node3D) -> void:
 	if not can_press(player):
 		return
+	_species = HeldSeeds.of(player).species
 	HeldSeeds.of(player).use_seed()
+	for leaf: MeshInstance3D in _leaves:
+		leaf.set_surface_override_material(0, _species.material)
 	state = State.GROWING
 	water = 0.0
 	progress = 0.0
@@ -114,15 +117,14 @@ func _update_visuals() -> void:
 	_water_bar.show_level(water)
 
 
-## Bönan hoppar ur plantan och landar bredvid lådan. Plantan står kvar och slåss den också.
+## Bönan hoppar ur plantan och landar bredvid lådan. Plantan står kvar tills striden är slut.
 func _spawn_monster() -> void:
 	state = State.MONSTER
 	_water_bar.visible = false
 	# Lådans träffyta får inte skymma fienden.
 	_shape.disabled = true
-	_monster = MONSTER_SCENE.instantiate() as GreenBean
+	_monster = _species.monster_scene.instantiate() as BeanEnemy
 	_monster.died.connect(_on_monster_died)
-	_monster.activated.connect(_attack.start)
 	_monster.activated.connect(_remind_empty_hands)
 	add_child(_monster)
 	_monster.jump_to(global_position + Vector3.UP * 0.6, global_position + _landing_offset())
@@ -141,21 +143,18 @@ func _remind_empty_hands() -> void:
 
 func _on_monster_died() -> void:
 	state = State.EMPTY
-	_attack.stop()
 	_plant.visible = false
 	_shape.set_deferred("disabled", false)
-	var drop := DROP_SCENE.instantiate() as Node3D
+	var drop := DROP_SCENE.instantiate() as BeanDrop
+	drop.species = _species
 	get_parent().add_child(drop)
 	drop.global_position = _monster.global_position + Vector3.UP * 0.15
 
 
 ## Spelaren förlorade: striden börjar om.
 func _on_player_respawned() -> void:
-	if state != State.MONSTER:
-		return
-	_monster.reset_fight()
-	if _attack.state != PlantAttack.State.INACTIVE:
-		_attack.start()
+	if state == State.MONSTER:
+		_monster.reset_fight()
 
 
 ## Vid sidan av lådan, tvärs mot spelaren och inåt på gården.

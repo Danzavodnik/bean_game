@@ -62,10 +62,12 @@ func _refresh() -> void:
 
 
 func _item_text(id: StringName) -> String:
-	if BeanCollector.is_bean(id):
-		return "Green\nBean"
-	if id == HeldSeeds.TOOL_ID:
-		return "Bean\nSeeds\nx%d" % HeldSeeds.of(get_parent()).seeds_left
+	var bean: BeanSpecies = BeanCatalog.of_bean(id)
+	if bean:
+		return bean.display_name.replace(" ", "\n")
+	var seeds: BeanSpecies = BeanCatalog.of_seeds(id)
+	if seeds:
+		return "%s\nSeeds\nx%d" % [seeds.display_name.get_slice(" ", 0), HeldSeeds.of(get_parent()).count(seeds)]
 	return NAMES.get(id, String(id))
 
 

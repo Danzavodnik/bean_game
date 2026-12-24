@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="BeanSpecies" format=3]
+
+[ext_resource type="Script" path="res://scripts/economy/bean_species.gd" id="1"]
+[ext_resource type="Material" path="res://materials/pal_bean_plant.tres" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/green_bean.tscn" id="3"]
+[ext_resource type="Resource" path="res://data/beans/green_bean.tres" id="4"]
+
+[resource]
+script = ExtResource("1")
+id = &"green_bean"
+display_name = "Green Bean"
+element = 0
+material = ExtResource("2")
+monster_scene = ExtResource("3")
+info = ExtResource("4")

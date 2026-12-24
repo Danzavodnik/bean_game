@@ -2,9 +2,18 @@
 
 [ext_resource type="Script" uid="uid://c68ahu3tcvqs8" path="res://scripts/ui/hud.gd" id="1_ahhtf"]
 [ext_resource type="Script" path="res://scripts/player/player_health.gd" id="2_health"]
+[ext_resource type="Script" path="res://scripts/player/player_burning.gd" id="3_burning"]
 
 [node name="HUD" type="CanvasLayer" unique_id=435771899]
 script = ExtResource("1_ahhtf")
+
+[node name="FireTint" type="ColorRect" parent="."]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(1, 0.35, 0.05, 0.14)
 
 [node name="Crosshair" type="ColorRect" parent="." unique_id=1340161571]
 anchors_preset = 8
@@ -66,6 +75,22 @@ horizontal_alignment = 1
 
 [node name="Health" type="Node" parent="."]
 script = ExtResource("2_health")
+
+[node name="Burning" type="Node" parent="."]
+script = ExtResource("3_burning")
+
+[node name="BurningLabel" type="Label" parent="."]
+visible = false
+offset_left = 256.0
+offset_top = 20.0
+offset_right = 560.0
+offset_bottom = 50.0
+theme_override_colors/font_color = Color(1, 0.6, 0.15, 1)
+theme_override_colors/font_outline_color = Color(0.11764706, 0.11764706, 0.14117648, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 20
+text = "ON FIRE x1"
+vertical_alignment = 1
 
 [node name="HealthBar" type="ColorRect" parent="."]
 offset_left = 24.0

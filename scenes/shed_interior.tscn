@@ -16,6 +16,8 @@
 [ext_resource type="PackedScene" path="res://scenes/models/tools/watering_can.tscn" id="15_ms84g"]
 [ext_resource type="Script" path="res://scripts/tools/seed_pack_pickup.gd" id="16_seedpick"]
 [ext_resource type="PackedScene" path="res://scenes/models/tools/seed_pack.tscn" id="17_seedpack"]
+[ext_resource type="Resource" path="res://data/beans/green_bean_species.tres" id="18_green"]
+[ext_resource type="Resource" path="res://data/beans/fire_bean_species.tres" id="19_fire"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_seeds"]
 size = Vector3(0.45, 0.45, 0.35)
@@ -145,6 +147,7 @@ material = ExtResource("5_mmw1u")
 [node name="SeedPackPickup" type="Area3D" parent="ShopWall"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6, 1.8, 0.05)
 script = ExtResource("16_seedpick")
+species = ExtResource("18_green")
 
 [node name="Shape" type="CollisionShape3D" parent="ShopWall/SeedPackPickup"]
 shape = SubResource("BoxShape3D_seeds")
@@ -152,10 +155,16 @@ shape = SubResource("BoxShape3D_seeds")
 [node name="Model" parent="ShopWall/SeedPackPickup" instance=ExtResource("17_seedpack")]
 scale = Vector3(1.2, 1.2, 1.2)
 
-[node name="Seeds2" type="CSGBox3D" parent="ShopWall" unique_id=774090486]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8, 1.81, 0)
-size = Vector3(0.3, 0.36, 0.2)
-material = ExtResource("8_yvby2")
+[node name="FireSeedPackPickup" type="Area3D" parent="ShopWall"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8, 1.8, 0.05)
+script = ExtResource("16_seedpick")
+species = ExtResource("19_fire")
+
+[node name="Shape" type="CollisionShape3D" parent="ShopWall/FireSeedPackPickup"]
+shape = SubResource("BoxShape3D_seeds")
+
+[node name="Model" parent="ShopWall/FireSeedPackPickup" instance=ExtResource("17_seedpack")]
+scale = Vector3(1.2, 1.2, 1.2)
 
 [node name="Seeds3" type="CSGBox3D" parent="ShopWall" unique_id=1085509147]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.81, 0)

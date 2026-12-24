@@ -1,0 +1,285 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/enemies/fire_bean.gd" id="1"]
+[ext_resource type="Material" path="res://materials/pal_fire_bean.tres" id="2"]
+[ext_resource type="Material" path="res://materials/pal_ui_dark.tres" id="3"]
+[ext_resource type="Material" path="res://materials/pal_soil.tres" id="4"]
+
+[sub_resource type="CapsuleShape3D" id="shape"]
+radius = 0.16
+height = 1.1
+
+[sub_resource type="CapsuleMesh" id="body"]
+radius = 0.3
+height = 1.9
+radial_segments = 8
+rings = 2
+
+[sub_resource type="SphereMesh" id="eye"]
+radius = 0.06
+height = 0.12
+radial_segments = 8
+rings = 4
+
+[sub_resource type="CapsuleMesh" id="leg"]
+radius = 0.07
+height = 0.42
+radial_segments = 6
+rings = 1
+
+[sub_resource type="BoxMesh" id="foot"]
+size = Vector3(0.16, 0.08, 0.26)
+
+[sub_resource type="SphereMesh" id="puff"]
+material = ExtResource("4")
+radius = 0.08
+height = 0.16
+radial_segments = 6
+rings = 3
+
+[sub_resource type="Curve" id="fade"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="StandardMaterial3D" id="mat_glow"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(1, 0.55, 0.15, 0.25)
+
+[sub_resource type="SphereMesh" id="glow"]
+material = SubResource("mat_glow")
+radius = 0.75
+height = 2.4
+radial_segments = 10
+rings = 5
+
+[sub_resource type="CapsuleMesh" id="arm"]
+radius = 0.055
+height = 0.9
+radial_segments = 6
+rings = 1
+
+[sub_resource type="SphereMesh" id="hand"]
+radius = 0.1
+height = 0.2
+radial_segments = 6
+rings = 3
+
+[sub_resource type="BoxMesh" id="mouth"]
+size = Vector3(0.14, 0.08, 0.05)
+
+[sub_resource type="StandardMaterial3D" id="mat_star"]
+shading_mode = 0
+albedo_color = Color(1, 0.9, 0.3, 1)
+
+[sub_resource type="SphereMesh" id="star"]
+material = SubResource("mat_star")
+radius = 0.06
+height = 0.12
+radial_segments = 4
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="mat_fire"]
+transparency = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+
+[sub_resource type="SphereMesh" id="ember"]
+material = SubResource("mat_fire")
+radius = 0.12
+height = 0.24
+radial_segments = 6
+rings = 3
+
+[sub_resource type="Gradient" id="fire_colors"]
+offsets = PackedFloat32Array(0, 0.35, 0.75, 1)
+colors = PackedColorArray(1, 0.95, 0.5, 0.9, 1, 0.6, 0.1, 0.8, 0.85, 0.2, 0.05, 0.5, 0.25, 0.1, 0.1, 0)
+
+[sub_resource type="Curve" id="swell"]
+_data = [Vector2(0, 0.35), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[node name="FireBean" type="CharacterBody3D"]
+script = ExtResource("1")
+max_health = 14
+attack_cooldown = 1.5
+attack_range = 4.0
+
+[node name="Shape" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.55, 0)
+shape = SubResource("shape")
+
+[node name="Size" type="Node3D" parent="."]
+scale = Vector3(0.5, 0.5, 0.5)
+
+[node name="Glow" type="MeshInstance3D" parent="Size"]
+visible = false
+position = Vector3(0, 1.1, 0)
+cast_shadow = 0
+mesh = SubResource("glow")
+
+[node name="Model" type="Node3D" parent="Size"]
+
+[node name="Torso" type="Node3D" parent="Size/Model"]
+
+[node name="Body" type="MeshInstance3D" parent="Size/Model/Torso"]
+position = Vector3(0, 0.95, 0)
+mesh = SubResource("body")
+surface_material_override/0 = ExtResource("2")
+
+[node name="EyeLeft" type="MeshInstance3D" parent="Size/Model/Torso"]
+position = Vector3(-0.11, 1.42, 0.28)
+mesh = SubResource("eye")
+surface_material_override/0 = ExtResource("3")
+
+[node name="LegLeft" type="Node3D" parent="Size/Model/Torso"]
+position = Vector3(-0.14, 0.1, 0)
+
+[node name="Limb" type="MeshInstance3D" parent="Size/Model/Torso/LegLeft"]
+position = Vector3(0, -0.17, 0)
+mesh = SubResource("leg")
+surface_material_override/0 = ExtResource("2")
+
+[node name="Foot" type="MeshInstance3D" parent="Size/Model/Torso/LegLeft"]
+position = Vector3(0, -0.36, 0.05)
+mesh = SubResource("foot")
+surface_material_override/0 = ExtResource("2")
+
+[node name="EyeRight" type="MeshInstance3D" parent="Size/Model/Torso"]
+position = Vector3(0.11, 1.42, 0.28)
+mesh = SubResource("eye")
+surface_material_override/0 = ExtResource("3")
+
+[node name="LegRight" type="Node3D" parent="Size/Model/Torso"]
+position = Vector3(0.14, 0.1, 0)
+
+[node name="Limb" type="MeshInstance3D" parent="Size/Model/Torso/LegRight"]
+position = Vector3(0, -0.17, 0)
+mesh = SubResource("leg")
+surface_material_override/0 = ExtResource("2")
+
+[node name="Foot" type="MeshInstance3D" parent="Size/Model/Torso/LegRight"]
+position = Vector3(0, -0.36, 0.05)
+mesh = SubResource("foot")
+surface_material_override/0 = ExtResource("2")
+
+[node name="Dust" type="CPUParticles3D" parent="."]
+position = Vector3(0, 0.08, 0)
+emitting = false
+amount = 18
+lifetime = 0.55
+one_shot = true
+explosiveness = 1.0
+mesh = SubResource("puff")
+emission_shape = 1
+emission_sphere_radius = 0.25
+direction = Vector3(0, 0.35, 0)
+spread = 85.0
+gravity = Vector3(0, -4, 0)
+initial_velocity_min = 1.2
+initial_velocity_max = 2.4
+scale_amount_curve = SubResource("fade")
+
+[node name="ArmLeft" type="Node3D" parent="Size/Model/Torso"]
+position = Vector3(-0.29, 1.2, 0)
+
+[node name="Limb" type="MeshInstance3D" parent="Size/Model/Torso/ArmLeft"]
+position = Vector3(0, -0.4, 0)
+mesh = SubResource("arm")
+surface_material_override/0 = ExtResource("2")
+
+[node name="Hand" type="MeshInstance3D" parent="Size/Model/Torso/ArmLeft"]
+position = Vector3(0, -0.85, 0)
+mesh = SubResource("hand")
+surface_material_override/0 = ExtResource("2")
+
+[node name="ArmRight" type="Node3D" parent="Size/Model/Torso"]
+position = Vector3(0.29, 1.2, 0)
+
+[node name="Limb" type="MeshInstance3D" parent="Size/Model/Torso/ArmRight"]
+position = Vector3(0, -0.4, 0)
+mesh = SubResource("arm")
+surface_material_override/0 = ExtResource("2")
+
+[node name="Hand" type="MeshInstance3D" parent="Size/Model/Torso/ArmRight"]
+position = Vector3(0, -0.85, 0)
+mesh = SubResource("hand")
+surface_material_override/0 = ExtResource("2")
+
+[node name="Mouth" type="MeshInstance3D" parent="Size/Model/Torso"]
+position = Vector3(0, 1.2, 0.29)
+mesh = SubResource("mouth")
+surface_material_override/0 = ExtResource("3")
+
+[node name="Stars" type="Node3D" parent="Size/Model/Torso"]
+visible = false
+position = Vector3(0, 2.0, 0)
+
+[node name="A" type="MeshInstance3D" parent="Size/Model/Torso/Stars"]
+position = Vector3(0.42, 0, 0)
+cast_shadow = 0
+mesh = SubResource("star")
+
+[node name="B" type="MeshInstance3D" parent="Size/Model/Torso/Stars"]
+position = Vector3(-0.21, 0, 0.36)
+cast_shadow = 0
+mesh = SubResource("star")
+
+[node name="C" type="MeshInstance3D" parent="Size/Model/Torso/Stars"]
+position = Vector3(-0.21, 0, -0.36)
+cast_shadow = 0
+mesh = SubResource("star")
+
+[node name="HeadFire" type="CPUParticles3D" parent="Size/Model/Torso"]
+position = Vector3(0, 1.85, 0)
+cast_shadow = 0
+amount = 12
+lifetime = 0.5
+local_coords = true
+mesh = SubResource("ember")
+emission_shape = 1
+emission_sphere_radius = 0.1
+direction = Vector3(0, 1, 0)
+spread = 12.0
+gravity = Vector3(0, 0, 0)
+initial_velocity_min = 0.5
+initial_velocity_max = 0.9
+scale_amount_curve = SubResource("fade")
+color_ramp = SubResource("fire_colors")
+
+[node name="SpinFire" type="CPUParticles3D" parent="."]
+position = Vector3(0, 0.7, 0)
+cast_shadow = 0
+emitting = false
+amount = 60
+lifetime = 0.45
+mesh = SubResource("ember")
+emission_shape = 6
+emission_ring_axis = Vector3(0, 1, 0)
+emission_ring_height = 0.1
+emission_ring_radius = 0.8
+emission_ring_inner_radius = 0.35
+direction = Vector3(0, 1, 0)
+spread = 30.0
+gravity = Vector3(0, 0, 0)
+initial_velocity_min = 0.3
+initial_velocity_max = 0.9
+scale_amount_curve = SubResource("fade")
+color_ramp = SubResource("fire_colors")
+
+[node name="Flames" type="CPUParticles3D" parent="."]
+position = Vector3(0, 0.75, 0.2)
+cast_shadow = 0
+emitting = false
+amount = 90
+lifetime = 0.55
+mesh = SubResource("ember")
+direction = Vector3(0, 0.03, 1)
+spread = 13.0
+gravity = Vector3(0, 0.6, 0)
+initial_velocity_min = 7.0
+initial_velocity_max = 8.5
+scale_amount_min = 0.8
+scale_amount_max = 1.8
+scale_amount_curve = SubResource("swell")
+color_ramp = SubResource("fire_colors")
