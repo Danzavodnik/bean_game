@@ -68,6 +68,8 @@ func _item_text(id: StringName, amount: int) -> String:
 	var seeds: BeanSpecies = BeanCatalog.of_seeds(id)
 	if seeds:
 		return "%s\nSeeds\nx%d" % [seeds.display_name.get_slice(" ", 0), HeldSeeds.of(get_parent()).count(seeds)]
+	if id == FarmPlots.ITEM_ID:
+		return "Plot\nx%d" % amount
 	return NAMES.get(id, String(id))
 
 

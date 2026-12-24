@@ -17,6 +17,8 @@ enum Element { EARTH, FIRE, WATER }
 @export var sell_price: int = 4
 ## Pris för en fröpåse i butiken.
 @export var seed_price: int = 10
+## Sekunder som den mogna plantan väntar på att skördas innan den vissnar.
+@export var harvest_time: float = 240.0
 ## Kortet när bönan inspekteras.
 @export var info: BeanInfo
 

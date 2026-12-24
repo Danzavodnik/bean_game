@@ -13,7 +13,7 @@ Uppgradera ◄── Sälj bönan till gubben ◄── Skörda / besegra växte
 ## System
 
 ### 1. Odling
-- **Odlingsruta (Plot):** plats där ett frö planteras. Startar med 1 ruta, fler köps.
+- **Odlingsruta (Plot):** 1 x 1 m, plats för ett frö. Startar med 1 ruta, fler köps på datorn (50 BC styck) och byggs fritt på gräset; rutor intill varandra blir en bädd. En mogen planta måste skördas inom 2–4 minuter (olika per sort), annars vissnar den utan belöning.
 - **Tillväxtstadier:** `Seed → Sprout → Growing → Mature → (Aggressive) → Defeated → Harvested`.
 - Tillväxt sker i realtid (sekunder–minuter). Vattning snabbar på. Varje art har `growTime` och `maxHeight`.
 - Höjden är visuell och spelmässig: höga växter kräver bättre verktyg/stegar/torn för att nå "huvudet".
