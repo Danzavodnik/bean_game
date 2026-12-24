@@ -30,7 +30,7 @@ andres filer eller göra samma sak två gånger.
 - **Näst på tur:** gemensamt speltest, sedan M7 aggression och strid.
 
 ## Utvecklare B – kollegan (växtmodeller och animationer)
-- **Paxat just nu:** inget.
+- **Paxat just nu:** återvinnaren (Recycler): bönor blir material. Filer: `scripts/plants/`, `scenes/machines/`, `scenes/sprinkler*.tscn`, `data/equipment/`, `scripts/economy/` (`build_items`, `bean_species`, `bean_catalog`), `plots_app.gd`, `hotbar.gd`, `held_plot.*`, `held_powder.*`, `equipment.gd` och `hands.gd` (några rader), `player.tscn` (en nod), `Docs/02`, `07`.
 - **Senast klart:** Coffee Bean (blixt) och adminmeny på P. På `main`.
 - **Näst på tur:** blandning av bönor (kombinationerna i `Docs/05`), sedan automatisering och försvar. Vapen och spelaranimationer görs av A.
 
@@ -59,6 +59,7 @@ M4 behöver veta hur modellerna ser ut för att kunna byta ut greyboxen utan oms
 
 ## Logg (nyast överst)
 Format: `datum | vem | commit-ämne | rörda filer/mappar | att tänka på`
+- 2026-12-24 | B | Paxar återvinnaren (Recycler) | se sektion B | A: materialburken visas i handen på samma sätt som fröpåsen, så `equipment.gd`, `hands.gd` och `player.tscn` får några rader till. Inga animationer eller vapen ändras.
 - 2026-12-24 | B | Coffee Bean och adminmeny på `main`, paxningen släppt | `WORKDISTRIBUTION.md` | A: kör `git pull` och ladda om projektet i Godot (ny tangent P). Alla filer är fria igen.
 - 2026-12-24 | B | Coffee Bean (blixt) med Zap Dash och blixtnedslag, och adminmeny på P (branch `feature/coffee-bean`) | `coffee_bean.gd`, `lightning_strike.gd`, `scenes/enemies/`, `data/beans/`, `assets/models/beans/`, `pal_coffee_bean.tres`, `bean_species.gd`, `bean_catalog.gd`, `plantbox.gd`, `admin_menu.gd`, `backyard.tscn`, `project.godot`, `Docs/05`, `07` | A: P öppnar adminmenyn (gör alla grödor klara, ger BC), praktiskt när du testar vapen. Den finns bara i testversioner. Bönkombinationerna i `Docs/05` är bestämda men inte byggda. Pinto Bean ska senare göra spelaren långsammare, så B frågar dig innan `first_person_controller.gd` rörs.
 - 2026-12-24 | B | Paxar Coffee Bean och adminmeny | se sektion B | A: tangenten P blir upptagen (`admin_menu`, bara i testversioner). Vapen och spelaranimationer rörs inte.
