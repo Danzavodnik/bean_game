@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="BeanSpecies" format=3]
+
+[ext_resource type="Script" path="res://scripts/economy/bean_species.gd" id="1"]
+[ext_resource type="Material" path="res://materials/pal_navy_bean.tres" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/navy_bean.tscn" id="3"]
+[ext_resource type="Resource" path="res://data/beans/navy_bean.tres" id="4"]
+[ext_resource type="ArrayMesh" path="res://assets/models/beans/navy_bean_mesh.tres" id="5"]
+
+[resource]
+script = ExtResource("1")
+id = &"navy_bean"
+display_name = "Navy Bean"
+element = 2
+material = ExtResource("2")
+mesh = ExtResource("5")
+monster_scene = ExtResource("3")
+info = ExtResource("4")

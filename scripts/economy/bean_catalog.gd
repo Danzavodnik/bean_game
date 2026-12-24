@@ -2,10 +2,10 @@ class_name BeanCatalog
 extends RefCounted
 ## Alla bönsorter i spelet. Hittar sorten för ett föremål i snabbfältet.
 
-const GREEN: BeanSpecies = preload("res://data/beans/green_bean_species.tres")
-const FIRE: BeanSpecies = preload("res://data/beans/fire_bean_species.tres")
-const WATER: BeanSpecies = preload("res://data/beans/water_bean_species.tres")
-const ALL: Array[BeanSpecies] = [GREEN, FIRE, WATER]
+const JUMPING: BeanSpecies = preload("res://data/beans/jumping_bean_species.tres")
+const CHILI: BeanSpecies = preload("res://data/beans/chili_bean_species.tres")
+const NAVY: BeanSpecies = preload("res://data/beans/navy_bean_species.tres")
+const ALL: Array[BeanSpecies] = [JUMPING, CHILI, NAVY]
 
 
 ## Sorten för en böna i snabbfältet, eller null.

@@ -2,7 +2,7 @@ class_name BeanPickup
 extends Interactable
 ## Gör en tappad böna möjlig att ta upp med E. Läggs på bönan av BeanCollector.
 
-var species: BeanSpecies = BeanCatalog.GREEN
+var species: BeanSpecies = BeanCatalog.JUMPING
 
 
 func get_prompt(player: Node3D) -> String:

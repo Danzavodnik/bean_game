@@ -1,6 +1,6 @@
-class_name GreenBean
+class_name JumpingBean
 extends BeanEnemy
-## Green Bean (jord): hukar sig, laddar och kastar sig i en båge mot spelaren.
+## Jumping Bean (jord): hukar sig, laddar och kastar sig i en båge mot spelaren.
 
 enum Phase { CHARGING, LEAPING, LANDING }
 

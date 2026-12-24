@@ -45,3 +45,4 @@ Regel: gör **en** milstolpe, verifiera, bocka av, stanna. Varje milstolpe lämn
 - 2026-12-23: All spelartext är på engelska. Valutan BK (Bönkronor) heter nu BC (Bean Coins). Svenska namn i `05_BeanCatalog.md` översätts när de läggs in i spelet.
 - 2026-12-23 (M6): Butiksvaror är `ShopItem`-resurser i `data/shop/`, placerade som `ShopSlot` på väggen. Runner Bean-frö 20 BC (6 m, 120 s, säljs för 25 BC), Spade 50 BC, Hedge Shears 200 BC. Q byter frö; Common Bean är gratis och obegränsat. Verktygen har ingen effekt förrän M7.
 - 2026-12-23: Blå vattenkanna i spelarens hand (`scenes/models/tools/watering_can.tscn`, animationer `idle` och `pour`). Vänsterklick häller, 1 tar fram/lägger undan. Påverkar ännu inte jord eller frön.
+- 2026-12-24: De tre första bönorna är riktiga bönor: Jumping Bean (jord), Chili Bean (eld) och Navy Bean (vatten). Elementet är en typ, inte ett namn.

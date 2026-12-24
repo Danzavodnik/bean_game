@@ -4,6 +4,6 @@
 
 [resource]
 script = ExtResource("1")
-display_name = "Water Bean"
+display_name = "Navy Bean"
 stat_names = PackedStringArray("", "", "", "")
 stat_values = PackedStringArray("", "", "", "")

@@ -1,6 +1,6 @@
-class_name WaterBean
+class_name NavyBean
 extends BeanEnemy
-## Water Bean (vatten): kort och bred. Håller avstånd och skjuter en stor vattenbubbla ungefär var tredje sekund.
+## Navy Bean (vatten): kort och bred. Håller avstånd och skjuter en stor vattenbubbla ungefär var tredje sekund.
 
 enum Phase { SWELLING, RECOVERING }
 

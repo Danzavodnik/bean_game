@@ -1,7 +1,7 @@
-class_name FireBean
+class_name ChiliBean
 extends BeanEnemy
-## Fire Bean (eld): växlar mellan två anfall.
-## Eldsnurran: sträcker ut armarna och snurrar mot spelaren, och är sedan yr en stund.
+## Chili Bean (eld): växlar mellan två anfall.
+## Eldsnurran: sträcker ut armarna och snurrar mot spelaren, studsar vid träff och är sedan yr en stund.
 ## Eldkastaren: står still och sprutar eld, men vänder sig så långsamt att man kan springa runt den.
 
 enum Phase { SPIN_WINDUP, SPINNING, DIZZY, FLAME_WINDUP, FLAMING }
@@ -16,6 +16,8 @@ const ARM_REST: float = 0.12
 ## Hur snabbt den kan byta riktning; lågt värde gör den lättare att sidsteppa.
 @export var spin_turning: float = 12.0
 @export var spin_hit_distance: float = 1.05
+## Minsta tid mellan två träffar i samma snurra.
+@export var spin_hit_interval: float = 0.8
 @export var dizzy_time: float = 2.0
 
 @export_group("Eldkastare")
@@ -37,7 +39,8 @@ var phase: Phase = Phase.DIZZY
 var _next_is_spin: bool = true
 var _phase_left: float = 0.0
 var _spin_velocity: Vector3 = Vector3.ZERO
-var _flame_has_hit: bool = false
+var _next_spin_hit_in: float = 0.0
+var _attack_has_hit: bool = false
 var _next_stack_in: float = 0.0
 
 @onready var _arms: Array[Node3D] = [$Size/Model/Torso/ArmLeft, $Size/Model/Torso/ArmRight]
@@ -143,6 +146,8 @@ func _start_spin() -> void:
 	phase = Phase.SPINNING
 	_phase_left = spin_time
 	_spin_velocity = Vector3.ZERO
+	_next_spin_hit_in = 0.0
+	_attack_has_hit = false
 	_glow.visible = false
 	_spin_fire.emitting = true
 
@@ -155,16 +160,20 @@ func _spin(delta: float) -> void:
 		return
 	var player_position: Vector3 = player_health.body().global_position
 	var to_player: Vector3 = _flat(player_position - global_position)
-	if _flat(player_position - home).length() > chase_range:
-		_get_dizzy()
-		return
-	if to_player.length() <= spin_hit_distance and absf(player_position.y - global_position.y) < 1.0:
-		# En träff per snurra: den studsar bort och blir yr.
-		_knockback = -to_player.normalized() * 5.0
-		_get_dizzy()
-		_burn(player_health, true)
-		return
-	_spin_velocity = _spin_velocity.move_toward(to_player.normalized() * spin_speed, spin_turning * delta)
+	_next_spin_hit_in = maxf(_next_spin_hit_in - delta, 0.0)
+	if _next_spin_hit_in <= 0.0 and to_player.length() <= spin_hit_distance and absf(player_position.y - global_position.y) < 1.0:
+		# Studsar bort som en snurra och kommer tillbaka tills tiden är slut.
+		_next_spin_hit_in = spin_hit_interval
+		_spin_velocity = -to_player.normalized() * spin_speed
+		# Första träffen slår; de följande lägger bara på mer eld.
+		_burn(player_health, not _attack_has_hit)
+		_attack_has_hit = true
+		if state != State.ATTACKING:
+			return
+	# Följer inte med ut ur sitt område, men fortsätter snurra vid kanten.
+	var target: Vector3 = home + _flat(player_position - home).limit_length(chase_range)
+	var to_target: Vector3 = _flat(target - global_position)
+	_spin_velocity = _spin_velocity.move_toward(to_target.normalized() * spin_speed, spin_turning * delta)
 	velocity.x = _spin_velocity.x
 	velocity.z = _spin_velocity.z
 	_hop_over_edge()
@@ -210,7 +219,7 @@ func _wind_up_flames() -> void:
 func _start_flames() -> void:
 	phase = Phase.FLAMING
 	_phase_left = flame_time
-	_flame_has_hit = false
+	_attack_has_hit = false
 	_next_stack_in = flame_delay
 	_glow.visible = false
 	_flames.emitting = true
@@ -231,8 +240,8 @@ func _breathe_fire(delta: float) -> void:
 	if _next_stack_in <= 0.0 and _in_flames(player_health.body()):
 		_next_stack_in = flame_stack_interval
 		# Själva slaget tar en gång per eldstråle; att stå kvar ger fler "on fire".
-		_burn(player_health, not _flame_has_hit)
-		_flame_has_hit = true
+		_burn(player_health, not _attack_has_hit)
+		_attack_has_hit = true
 
 
 ## I konen, inom räckhåll och utan något i vägen.

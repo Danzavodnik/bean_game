@@ -29,11 +29,8 @@ andres filer eller göra samma sak två gånger.
 - **Näst på tur:** gemensamt speltest, sedan M7 aggression och strid.
 
 ## Utvecklare B – kollegan (växtmodeller och animationer)
-- **Paxat just nu (bönorna byter namn och modell, branch `feature/real-beans`):** `scripts/enemies/`, `scenes/enemies/`,
-  `data/beans/`, `scripts/plants/`, `scenes/plantbox.tscn`, `bean_species.gd`, `bean_catalog.gd`, `seed_pack.gd`, `seed_pack.tscn`,
-  `assets/models/beans/`, `materials/pal_*_bean.tres`. Små ändringar i A:s filer: `held_bean.gd`, `bean_pickup.gd`,
-  `bean_collector.gd`, `shed_interior.tscn` (bara fröpåsarna), `CLAUDE.md` (sökvägen till statsen).
-- **Senast klart:** Water Bean som skjuter vattenbubblor. Tre bönor klara: jord, eld och vatten. På `main`.
+- **Paxat just nu:** inget.
+- **Senast klart:** Jumping Bean (jord), Chili Bean (eld) och Navy Bean (vatten) med egna modeller. På `main`.
 - **Näst på tur:** fiender och strid.
 
 ## Överlämning: växtmodeller ↔ kod (förslag, B får ändra)
@@ -57,6 +54,8 @@ M4 behöver veta hur modellerna ser ut för att kunna byta ut greyboxen utan oms
 
 ## Logg (nyast överst)
 Format: `datum | vem | commit-ämne | rörda filer/mappar | att tänka på`
+- 2026-12-24 | B | Jumping, Chili och Navy Bean på `main`, paxningen släppt | `WORKDISTRIBUTION.md` | A: kör `git pull` och starta om Godot, många filer har bytt namn. Alla filer är fria igen.
+- 2026-12-24 | B | Bönorna heter nu Jumping, Chili och Navy Bean, med egna modeller; Chili Beans snurra varar hela tiden (branch `feature/real-beans`) | se paxningen i sektion B, samt `bean_info.gd` och `Docs/07_Roadmap.md` | A: `green_bean_drop.tscn` heter nu `scenes/enemies/bean_drop.tscn` (din `bean_collector.gd` är uppdaterad; klassen `BeanDrop` är kvar). Statsen ligger i `data/beans/<sort>_bean.tres`. Bönans modell fås med `BeanSpecies.make_model(längd)`. Id: `jumping_bean`, `chili_bean`, `navy_bean`.
 - 2026-12-24 | B | Paxar namnbyte och nya modeller för bönorna | se sektion B | A: Green/Fire/Water Bean blir Jumping/Chili/Navy Bean. Filer och id byter namn.
 - 2026-12-24 | B | Water Bean på `main`, paxningen släppt | `WORKDISTRIBUTION.md` | A: kör `git pull`. Alla filer är fria igen.
 - 2026-12-24 | B | Water Bean som skjuter vattenbubblor (branch `feature/water-bean`) | `water_bean.gd`, `water_bubble.gd`, `scenes/enemies/`, `data/beans/`, `bean_species.gd`, `bean_catalog.gd`, `pal_water_bean.tres`, `shed_interior.tscn` | A: `Seeds3` på hyllan är nu `WaterSeedPackPickup`. Inget annat av ditt är ändrat.
