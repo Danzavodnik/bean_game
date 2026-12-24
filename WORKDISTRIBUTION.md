@@ -29,7 +29,9 @@ andres filer eller göra samma sak två gånger.
 - **Näst på tur:** gemensamt speltest, sedan M7 aggression och strid.
 
 ## Utvecklare B – kollegan (växtmodeller och animationer)
-- **Paxat just nu:** inget.
+- **Paxat just nu (vattning ger kvalitet och skörd, bönornas stats, branch `feature/bean-quality`):** `scripts/plants/`,
+  `scenes/plantbox.tscn`, `bean_drop.gd`, `data/beans/`. Små ändringar i A:s filer: `bean_collector.gd`, `bean_pickup.gd`,
+  `held_bean.gd`, `CLAUDE.md` (avsnittet om stats).
 - **Senast klart:** Jumping Bean (jord), Chili Bean (eld) och Navy Bean (vatten) med egna modeller. På `main`.
 - **Näst på tur:** fiender och strid.
 
@@ -54,6 +56,7 @@ M4 behöver veta hur modellerna ser ut för att kunna byta ut greyboxen utan oms
 
 ## Logg (nyast överst)
 Format: `datum | vem | commit-ämne | rörda filer/mappar | att tänka på`
+- 2026-12-24 | B | Paxar vattning, kvalitet och bönornas stats | se sektion B | A: varje böna får en kvalitet, och statskortet fylls i.
 - 2026-12-24 | B | Jumping, Chili och Navy Bean på `main`, paxningen släppt | `WORKDISTRIBUTION.md` | A: kör `git pull` och starta om Godot, många filer har bytt namn. Alla filer är fria igen.
 - 2026-12-24 | B | Bönorna heter nu Jumping, Chili och Navy Bean, med egna modeller; Chili Beans snurra varar hela tiden (branch `feature/real-beans`) | se paxningen i sektion B, samt `bean_info.gd` och `Docs/07_Roadmap.md` | A: `green_bean_drop.tscn` heter nu `scenes/enemies/bean_drop.tscn` (din `bean_collector.gd` är uppdaterad; klassen `BeanDrop` är kvar). Statsen ligger i `data/beans/<sort>_bean.tres`. Bönans modell fås med `BeanSpecies.make_model(längd)`. Id: `jumping_bean`, `chili_bean`, `navy_bean`.
 - 2026-12-24 | B | Paxar namnbyte och nya modeller för bönorna | se sektion B | A: Green/Fire/Water Bean blir Jumping/Chili/Navy Bean. Filer och id byter namn.
