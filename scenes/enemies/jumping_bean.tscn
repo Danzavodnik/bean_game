@@ -1,0 +1,189 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/enemies/jumping_bean.gd" id="1"]
+[ext_resource type="Material" path="res://materials/pal_jumping_bean.tres" id="2"]
+[ext_resource type="Material" path="res://materials/pal_ui_dark.tres" id="3"]
+[ext_resource type="Material" path="res://materials/pal_soil.tres" id="4"]
+[ext_resource type="Material" path="res://materials/pal_metal.tres" id="5"]
+[ext_resource type="ArrayMesh" path="res://assets/models/beans/jumping_bean_mesh.tres" id="9"]
+
+[sub_resource type="CapsuleShape3D" id="shape"]
+radius = 0.16
+height = 0.75
+
+[sub_resource type="SphereMesh" id="eye"]
+radius = 0.06
+height = 0.12
+radial_segments = 8
+rings = 4
+
+[sub_resource type="StandardMaterial3D" id="mat_red"]
+albedo_color = Color(0.85, 0.16, 0.14, 1)
+roughness = 0.8
+
+[sub_resource type="TorusMesh" id="band"]
+material = SubResource("mat_red")
+inner_radius = 0.24
+outer_radius = 0.315
+rings = 16
+ring_segments = 6
+
+[sub_resource type="BoxMesh" id="knot"]
+material = SubResource("mat_red")
+size = Vector3(0.09, 0.22, 0.03)
+
+[sub_resource type="TorusMesh" id="coil"]
+inner_radius = 0.045
+outer_radius = 0.09
+rings = 12
+ring_segments = 5
+
+[sub_resource type="BoxMesh" id="foot"]
+size = Vector3(0.18, 0.1, 0.3)
+
+[sub_resource type="SphereMesh" id="puff"]
+material = ExtResource("4")
+radius = 0.08
+height = 0.16
+radial_segments = 6
+rings = 3
+
+[sub_resource type="Curve" id="fade"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="StandardMaterial3D" id="mat_glow"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(0.8, 1, 0.55, 0.22)
+
+[sub_resource type="SphereMesh" id="glow"]
+material = SubResource("mat_glow")
+radius = 0.7
+height = 1.4
+radial_segments = 10
+rings = 5
+
+[node name="JumpingBean" type="CharacterBody3D"]
+script = ExtResource("1")
+
+[node name="Shape" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.375, 0)
+shape = SubResource("shape")
+
+[node name="Size" type="Node3D" parent="."]
+scale = Vector3(0.5, 0.5, 0.5)
+
+[node name="Glow" type="MeshInstance3D" parent="Size"]
+visible = false
+position = Vector3(0, 0.5, 0)
+cast_shadow = 0
+mesh = SubResource("glow")
+
+[node name="Model" type="Node3D" parent="Size"]
+
+[node name="Torso" type="Node3D" parent="Size/Model"]
+
+[node name="Body" type="MeshInstance3D" parent="Size/Model/Torso"]
+mesh = ExtResource("9")
+
+[node name="EyeLeft" type="MeshInstance3D" parent="Size/Model/Torso"]
+position = Vector3(-0.11, 0.72, 0.25)
+mesh = SubResource("eye")
+surface_material_override/0 = ExtResource("3")
+
+[node name="LegLeft" type="Node3D" parent="Size/Model/Torso"]
+position = Vector3(-0.14, 0.1, 0)
+
+[node name="Coil0" type="MeshInstance3D" parent="Size/Model/Torso/LegLeft"]
+position = Vector3(0, -0.05, 0)
+rotation = Vector3(0, 0, 0.18)
+mesh = SubResource("coil")
+surface_material_override/0 = ExtResource("5")
+
+[node name="Coil1" type="MeshInstance3D" parent="Size/Model/Torso/LegLeft"]
+position = Vector3(0, -0.135, 0)
+rotation = Vector3(0, 0, -0.18)
+mesh = SubResource("coil")
+surface_material_override/0 = ExtResource("5")
+
+[node name="Coil2" type="MeshInstance3D" parent="Size/Model/Torso/LegLeft"]
+position = Vector3(0, -0.22, 0)
+rotation = Vector3(0, 0, 0.18)
+mesh = SubResource("coil")
+surface_material_override/0 = ExtResource("5")
+
+[node name="Coil3" type="MeshInstance3D" parent="Size/Model/Torso/LegLeft"]
+position = Vector3(0, -0.305, 0)
+rotation = Vector3(0, 0, -0.18)
+mesh = SubResource("coil")
+surface_material_override/0 = ExtResource("5")
+
+[node name="Foot" type="MeshInstance3D" parent="Size/Model/Torso/LegLeft"]
+position = Vector3(0, -0.36, 0.05)
+mesh = SubResource("foot")
+surface_material_override/0 = SubResource("mat_red")
+
+[node name="EyeRight" type="MeshInstance3D" parent="Size/Model/Torso"]
+position = Vector3(0.11, 0.72, 0.25)
+mesh = SubResource("eye")
+surface_material_override/0 = ExtResource("3")
+
+[node name="LegRight" type="Node3D" parent="Size/Model/Torso"]
+position = Vector3(0.14, 0.1, 0)
+
+[node name="Coil0" type="MeshInstance3D" parent="Size/Model/Torso/LegRight"]
+position = Vector3(0, -0.05, 0)
+rotation = Vector3(0, 0, 0.18)
+mesh = SubResource("coil")
+surface_material_override/0 = ExtResource("5")
+
+[node name="Coil1" type="MeshInstance3D" parent="Size/Model/Torso/LegRight"]
+position = Vector3(0, -0.135, 0)
+rotation = Vector3(0, 0, -0.18)
+mesh = SubResource("coil")
+surface_material_override/0 = ExtResource("5")
+
+[node name="Coil2" type="MeshInstance3D" parent="Size/Model/Torso/LegRight"]
+position = Vector3(0, -0.22, 0)
+rotation = Vector3(0, 0, 0.18)
+mesh = SubResource("coil")
+surface_material_override/0 = ExtResource("5")
+
+[node name="Coil3" type="MeshInstance3D" parent="Size/Model/Torso/LegRight"]
+position = Vector3(0, -0.305, 0)
+rotation = Vector3(0, 0, -0.18)
+mesh = SubResource("coil")
+surface_material_override/0 = ExtResource("5")
+
+[node name="Foot" type="MeshInstance3D" parent="Size/Model/Torso/LegRight"]
+position = Vector3(0, -0.36, 0.05)
+mesh = SubResource("foot")
+surface_material_override/0 = SubResource("mat_red")
+
+[node name="Dust" type="CPUParticles3D" parent="."]
+position = Vector3(0, 0.08, 0)
+emitting = false
+amount = 18
+lifetime = 0.55
+one_shot = true
+explosiveness = 1.0
+mesh = SubResource("puff")
+emission_shape = 1
+emission_sphere_radius = 0.25
+direction = Vector3(0, 0.35, 0)
+spread = 85.0
+gravity = Vector3(0, -4, 0)
+initial_velocity_min = 1.2
+initial_velocity_max = 2.4
+scale_amount_curve = SubResource("fade")
+
+[node name="Headband" type="MeshInstance3D" parent="Size/Model/Torso"]
+position = Vector3(0, 0.9, -0.03)
+rotation = Vector3(0.12, 0, 0)
+mesh = SubResource("band")
+
+[node name="Knot" type="MeshInstance3D" parent="Size/Model/Torso"]
+position = Vector3(0.04, 0.84, -0.36)
+rotation = Vector3(0.5, 0, 0.5)
+mesh = SubResource("knot")

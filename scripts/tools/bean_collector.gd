@@ -3,7 +3,7 @@ extends Node
 ## Bönor i världen och i snabbfältet. Fångar upp varje BeanDrop så att den tas med E i stället för
 ## att försvinna när man går på den, och lägger tillbaka den när man slänger den.
 
-const DROP_SCENE_PATH: String = "res://scenes/enemies/green_bean_drop.tscn"
+const DROP_SCENE_PATH: String = "res://scenes/enemies/bean_drop.tscn"
 ## Hur långt framför spelaren en slängd böna hamnar.
 const THROW_DISTANCE: float = 1.2
 

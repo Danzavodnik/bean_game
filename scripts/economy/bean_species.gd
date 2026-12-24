@@ -4,11 +4,13 @@ extends Resource
 
 enum Element { EARTH, FIRE, WATER }
 
-## T.ex. "green_bean". Föremål i snabbfältet heter "green_bean_1" (böna) och "seed_pack_green_bean" (fröpåse).
+## T.ex. "jumping_bean". Föremål i snabbfältet heter "jumping_bean_1" (böna) och "seed_pack_jumping_bean" (fröpåse).
 @export var id: StringName
 @export var display_name: String
 @export var element: Element = Element.EARTH
-## Färgen på bönan, bladen och fröpåsen.
+## Bönans form med färger. Används för fienden, bönan i handen och på marken, fröpåsen och plantan.
+@export var mesh: Mesh
+## Färgen på fröpåsen.
 @export var material: Material
 @export var monster_scene: PackedScene
 ## Kortet när bönan inspekteras.
@@ -21,3 +23,14 @@ func seed_id() -> StringName:
 
 func is_bean(item_id: StringName) -> bool:
 	return String(item_id).begins_with(id + "_")
+
+
+## Bönan som en liten modell, centrerad och stående på längden.
+func make_model(length: float) -> MeshInstance3D:
+	var model := MeshInstance3D.new()
+	model.mesh = mesh
+	var box: AABB = mesh.get_aabb()
+	var turn: Basis = Basis(Vector3.BACK, PI * 0.5) if box.size.x > box.size.y else Basis.IDENTITY
+	turn = turn.scaled(Vector3.ONE * length / box.get_longest_axis_size())
+	model.transform = Transform3D(turn, turn * -box.get_center())
+	return model

@@ -104,6 +104,14 @@ position = Vector3(0.18, 0.8, 0)
 mesh = SubResource("leaf")
 surface_material_override/0 = ExtResource("5")
 
+[node name="PodLeft" type="Node3D" parent="Plant"]
+position = Vector3(-0.24, 0.4, 0.04)
+rotation = Vector3(0, 0, -0.25)
+
+[node name="PodRight" type="Node3D" parent="Plant"]
+position = Vector3(0.24, 0.65, 0.04)
+rotation = Vector3(0, 0, 0.25)
+
 [node name="WaterBar" type="Node3D" parent="."]
 position = Vector3(0, 1.5, 0)
 script = ExtResource("2")

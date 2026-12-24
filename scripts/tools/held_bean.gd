@@ -14,7 +14,7 @@ const GLINT_TIME: float = 1.0
 var inspecting: bool = false
 
 var _id: StringName
-var _species: BeanSpecies = BeanCatalog.GREEN
+var _species: BeanSpecies = BeanCatalog.JUMPING
 var _hand: Node3D
 var _bean: Node3D
 var _glint: MeshInstance3D
@@ -49,8 +49,7 @@ func set_equipped(equipped: bool, id: StringName = &"") -> void:
 	_id = id
 	if equipped:
 		_species = BeanCatalog.of_bean(id)
-		for part: MeshInstance3D in _bean.get_children():
-			part.material_override = _species.material
+		_show_species()
 	_reset()
 	visible = equipped
 
@@ -122,10 +121,15 @@ func _build_hand() -> void:
 func _build_bean() -> void:
 	_bean = Node3D.new()
 	add_child(_bean)
-	# Tre segment i en svag båge.
-	_part(_bean, _capsule(0.022, 0.065), _species.material, Vector3(0.006, -0.032, 0), Vector3(0, 0, 14))
-	_part(_bean, _capsule(0.024, 0.065), _species.material, Vector3.ZERO)
-	_part(_bean, _capsule(0.022, 0.065), _species.material, Vector3(0.006, 0.032, 0), Vector3(0, 0, -14))
+	_show_species()
+
+
+func _show_species() -> void:
+	for old: Node in _bean.get_children():
+		old.free()
+	var model: MeshInstance3D = _species.make_model(0.14)
+	model.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	_bean.add_child(model)
 
 
 func _build_glint() -> void:

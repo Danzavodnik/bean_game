@@ -4,7 +4,7 @@ extends Interactable
 
 enum State { EMPTY, GROWING, MONSTER }
 
-const DROP_SCENE: PackedScene = preload("res://scenes/enemies/green_bean_drop.tscn")
+const DROP_SCENE: PackedScene = preload("res://scenes/enemies/bean_drop.tscn")
 ## Tider i kannans "pour"-animation (sekunder): vattnet börjar, lutningen hålls, vattnet slutar.
 const WATER_START_TIME: float = 0.38
 const POUR_HOLD_TIME: float = 1.0
@@ -31,7 +31,8 @@ var _monster: BeanEnemy
 
 @onready var _shape: CollisionShape3D = $Shape
 @onready var _plant: Node3D = $Plant
-@onready var _leaves: Array[MeshInstance3D] = [$Plant/LeafLeft, $Plant/LeafRight]
+## Här hänger bönor av den sort som växer.
+@onready var _pods: Array[Node3D] = [$Plant/PodLeft, $Plant/PodRight]
 @onready var _water_bar: WaterBar = $WaterBar
 
 
@@ -59,8 +60,10 @@ func interact(player: Node3D) -> void:
 		return
 	_species = HeldSeeds.of(player).species
 	HeldSeeds.of(player).use_seed()
-	for leaf: MeshInstance3D in _leaves:
-		leaf.set_surface_override_material(0, _species.material)
+	for pod: Node3D in _pods:
+		for old: Node in pod.get_children():
+			old.free()
+		pod.add_child(_species.make_model(0.26))
 	state = State.GROWING
 	water = 0.0
 	progress = 0.0

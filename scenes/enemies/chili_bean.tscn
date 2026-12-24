@@ -1,19 +1,14 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" path="res://scripts/enemies/fire_bean.gd" id="1"]
-[ext_resource type="Material" path="res://materials/pal_fire_bean.tres" id="2"]
+[ext_resource type="Script" path="res://scripts/enemies/chili_bean.gd" id="1"]
+[ext_resource type="Material" path="res://materials/pal_chili_bean.tres" id="2"]
 [ext_resource type="Material" path="res://materials/pal_ui_dark.tres" id="3"]
 [ext_resource type="Material" path="res://materials/pal_soil.tres" id="4"]
+[ext_resource type="ArrayMesh" path="res://assets/models/beans/chili_bean_mesh.tres" id="9"]
 
 [sub_resource type="CapsuleShape3D" id="shape"]
 radius = 0.16
 height = 1.1
-
-[sub_resource type="CapsuleMesh" id="body"]
-radius = 0.3
-height = 1.9
-radial_segments = 8
-rings = 2
 
 [sub_resource type="SphereMesh" id="eye"]
 radius = 0.06
@@ -99,7 +94,7 @@ colors = PackedColorArray(1, 0.95, 0.5, 0.9, 1, 0.6, 0.1, 0.8, 0.85, 0.2, 0.05, 
 _data = [Vector2(0, 0.35), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
 point_count = 2
 
-[node name="FireBean" type="CharacterBody3D"]
+[node name="ChiliBean" type="CharacterBody3D"]
 script = ExtResource("1")
 max_health = 14
 attack_cooldown = 1.5
@@ -123,9 +118,7 @@ mesh = SubResource("glow")
 [node name="Torso" type="Node3D" parent="Size/Model"]
 
 [node name="Body" type="MeshInstance3D" parent="Size/Model/Torso"]
-position = Vector3(0, 0.95, 0)
-mesh = SubResource("body")
-surface_material_override/0 = ExtResource("2")
+mesh = ExtResource("9")
 
 [node name="EyeLeft" type="MeshInstance3D" parent="Size/Model/Torso"]
 position = Vector3(-0.11, 1.42, 0.28)
@@ -213,7 +206,7 @@ surface_material_override/0 = ExtResource("3")
 
 [node name="Stars" type="Node3D" parent="Size/Model/Torso"]
 visible = false
-position = Vector3(0, 2.0, 0)
+position = Vector3(0, 1.95, 0)
 
 [node name="A" type="MeshInstance3D" parent="Size/Model/Torso/Stars"]
 position = Vector3(0.42, 0, 0)
@@ -231,7 +224,7 @@ cast_shadow = 0
 mesh = SubResource("star")
 
 [node name="HeadFire" type="CPUParticles3D" parent="Size/Model/Torso"]
-position = Vector3(0, 1.85, 0)
+position = Vector3(0.09, 2.05, 0)
 cast_shadow = 0
 amount = 12
 lifetime = 0.5

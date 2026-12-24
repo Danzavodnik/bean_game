@@ -57,6 +57,7 @@ M4 behöver veta hur modellerna ser ut för att kunna byta ut greyboxen utan oms
 
 ## Logg (nyast överst)
 Format: `datum | vem | commit-ämne | rörda filer/mappar | att tänka på`
+- 2026-12-24 | B | Bönorna heter nu Jumping, Chili och Navy Bean, med egna modeller; Chili Beans snurra varar hela tiden (branch `feature/real-beans`) | se paxningen i sektion B, samt `bean_info.gd` och `Docs/07_Roadmap.md` | A: `green_bean_drop.tscn` heter nu `scenes/enemies/bean_drop.tscn` (din `bean_collector.gd` är uppdaterad; klassen `BeanDrop` är kvar). Statsen ligger i `data/beans/<sort>_bean.tres`. Bönans modell fås med `BeanSpecies.make_model(längd)`. Id: `jumping_bean`, `chili_bean`, `navy_bean`.
 - 2026-12-24 | B | Paxar namnbyte och nya modeller för bönorna | se sektion B | A: Green/Fire/Water Bean blir Jumping/Chili/Navy Bean. Filer och id byter namn.
 - 2026-12-24 | B | Water Bean på `main`, paxningen släppt | `WORKDISTRIBUTION.md` | A: kör `git pull`. Alla filer är fria igen.
 - 2026-12-24 | B | Water Bean som skjuter vattenbubblor (branch `feature/water-bean`) | `water_bean.gd`, `water_bubble.gd`, `scenes/enemies/`, `data/beans/`, `bean_species.gd`, `bean_catalog.gd`, `pal_water_bean.tres`, `shed_interior.tscn` | A: `Seeds3` på hyllan är nu `WaterSeedPackPickup`. Inget annat av ditt är ändrat.
