@@ -30,7 +30,7 @@ andres filer eller göra samma sak två gånger.
 - **Näst på tur:** gemensamt speltest, sedan M7 aggression och strid.
 
 ## Utvecklare B – kollegan (växtmodeller och animationer)
-- **Paxat just nu:** inget.
+- **Paxat just nu:** Boring Bean, grunden för blandning. Filer: `scripts/enemies/`, `scenes/enemies/`, `data/beans/`, `assets/models/beans/`, `materials/`, `bean_species.gd`, `bean_catalog.gd`, `sell_cart.gd`, `store_app.gd`, `Docs/05`, `07`.
 - **Senast klart:** återvinnaren (Recycler). På `main`.
 - **Näst på tur:** blandningsstationen och kombinationsbönorna (`Docs/05`), sedan automatisering och försvar. Vapen och spelaranimationer görs av A.
 
@@ -59,6 +59,7 @@ M4 behöver veta hur modellerna ser ut för att kunna byta ut greyboxen utan oms
 
 ## Logg (nyast överst)
 Format: `datum | vem | commit-ämne | rörda filer/mappar | att tänka på`
+- 2026-12-24 | B | Paxar Boring Bean | se sektion B | A: en böna utan element som inte anfaller. Vapen och spelaranimationer rörs inte.
 - 2026-12-24 | B | Återvinnaren på `main`, paxningen släppt | `WORKDISTRIBUTION.md` | A: kör `git pull` och ladda om projektet i Godot (scener har flyttats). Alla filer är fria igen.
 - 2026-12-24 | B | Återvinnaren (Recycler): en böna blir ett pulver av samma sort (branch `feature/recycler`) | `recycler.gd`, `machine.gd`, `machine_type.gd`, `sprinkler*.gd`, `farm_plots.gd`, `scenes/machines/`, `data/equipment/`, `build_items.gd`, `bean_species.gd`, `bean_catalog.gd`, `plots_app.gd`, `hotbar.gd`, `held_plot.*`, `held_powder.*`, `equipment.gd`, `hands.gd`, `player.tscn`, `Docs/02`, `07` | A: `hands.gd` och `equipment.gd` har fått några rader för materialburken (`HeldPowder`), och `player.tscn` en nod. Inga animationer eller vapen är ändrade. Spridarens scener ligger nu i `scenes/machines/`. Pulvrets id är `powder_<sort>`, t.ex. `powder_chili_bean`; slå upp det med `BeanCatalog.of_powder(id)`.
 - 2026-12-24 | B | Paxar återvinnaren (Recycler) | se sektion B | A: materialburken visas i handen på samma sätt som fröpåsen, så `equipment.gd`, `hands.gd` och `player.tscn` får några rader till. Inga animationer eller vapen ändras.
