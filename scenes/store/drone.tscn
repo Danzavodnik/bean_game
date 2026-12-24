@@ -4,6 +4,8 @@
 [ext_resource type="Material" path="res://materials/pal_ui_text.tres" id="2"]
 [ext_resource type="Material" path="res://materials/pal_ui_dark.tres" id="3"]
 [ext_resource type="PackedScene" path="res://scenes/store/crate.tscn" id="4"]
+[ext_resource type="Material" path="res://materials/pal_soil.tres" id="5"]
+[ext_resource type="Material" path="res://materials/pal_fence.tres" id="6"]
 
 [sub_resource type="BoxMesh" id="body"]
 size = Vector3(0.5, 0.16, 0.6)
@@ -24,6 +26,15 @@ radius = 0.05
 height = 0.1
 radial_segments = 8
 rings = 4
+
+[sub_resource type="BoxMesh" id="planter"]
+size = Vector3(2, 0.2, 2)
+
+[sub_resource type="BoxMesh" id="soil"]
+size = Vector3(1.8, 0.02, 1.8)
+
+[sub_resource type="BoxMesh" id="cable"]
+size = Vector3(0.04, 0.45, 0.04)
 
 [node name="Drone" type="Node3D"]
 script = ExtResource("1")
@@ -76,4 +87,22 @@ surface_material_override/0 = ExtResource("3")
 [node name="RotorD" type="MeshInstance3D" parent="."]
 position = Vector3(-0.53, 0.84, -0.53)
 mesh = SubResource("blade")
+surface_material_override/0 = ExtResource("3")
+
+[node name="Plantbox" type="Node3D" parent="."]
+visible = false
+
+[node name="Frame" type="MeshInstance3D" parent="Plantbox"]
+position = Vector3(0, 0.1, 0)
+mesh = SubResource("planter")
+surface_material_override/0 = ExtResource("6")
+
+[node name="Soil" type="MeshInstance3D" parent="Plantbox"]
+position = Vector3(0, 0.2, 0)
+mesh = SubResource("soil")
+surface_material_override/0 = ExtResource("5")
+
+[node name="Cable" type="MeshInstance3D" parent="Plantbox"]
+position = Vector3(0, 0.4, 0)
+mesh = SubResource("cable")
 surface_material_override/0 = ExtResource("3")

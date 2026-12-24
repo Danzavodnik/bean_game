@@ -29,10 +29,9 @@ andres filer eller göra samma sak två gånger.
 - **Näst på tur:** gemensamt speltest, sedan M7 aggression och strid.
 
 ## Utvecklare B – kollegan (växtmodeller och animationer)
-- **Paxat just nu (Farm Plots, branch `feature/farm-plots`):** `scripts/plants/`, `scripts/economy/delivery_point.gd`, `drone.gd`,
-  `scripts/ui/computer_screen.gd`, `plots_app.gd`, `scenes/store/`, `scenes/backyard.tscn` (bara de nya odlingsplatserna).
-- **Senast klart:** dator med Bean Store, vagn och drönare i stället för gubben; bönor staplas. På `main`.
-- **Näst på tur:** appen Farm Plots på datorn (köpa fler växtlådor).
+- **Paxat just nu:** inget.
+- **Senast klart:** appen Farm Plots: köp växtlåda 2–4 på datorn. På `main`.
+- **Näst på tur:** inte bestämt (förslag: bönor som ger kraft åt vapen, eller verktyg i datorn).
 
 ## Överlämning: växtmodeller ↔ kod (förslag, B får ändra)
 M4 behöver veta hur modellerna ser ut för att kunna byta ut greyboxen utan omskrivning.
@@ -55,6 +54,8 @@ M4 behöver veta hur modellerna ser ut för att kunna byta ut greyboxen utan oms
 
 ## Logg (nyast överst)
 Format: `datum | vem | commit-ämne | rörda filer/mappar | att tänka på`
+- 2026-12-24 | B | Farm Plots på `main`, paxningen släppt | `WORKDISTRIBUTION.md` | A: kör `git pull`. Alla filer är fria igen, men lämna platserna längs norra staketet.
+- 2026-12-24 | B | Appen Farm Plots: köp växtlåda 2–4, drönaren ställer ut dem (branch `feature/farm-plots`) | `farm_plots.gd`, `plantbox.gd`, `delivery_point.gd`, `drone.gd`, `plots_app.gd`, `computer_screen.gd`, `scenes/store/`, `backyard.tscn`, `Docs/03`, `07` | A: det kan nu finnas flera växtlådor. Hitta dem med `FarmPlots.find(node).boxes` eller gruppen `plantboxes`, inte med namnet `Plantbox`. Priser och platser ställs in på noden `FarmPlots` i `backyard.tscn`.
 - 2026-12-24 | B | Paxar Farm Plots | se sektion B | A: tre nya platser för växtlådor längs norra staketet, vid x = 8,6, 3,8 och −1. Bygg inget där.
 - 2026-12-24 | B | Dator, butik, vagn och drönare på `main`, paxningen släppt | `WORKDISTRIBUTION.md` | A: kör `git pull`. Alla filer är fria igen. Gubben är borta; läs raden nedan.
 - 2026-12-24 | B | Dator med Bean Store, vagn och drönare i stället för gubben; bönor staplas (branch `feature/computer-store`) | `scripts/economy/`, `scenes/store/`, `computer_screen.gd`, `store_app.gd`, `hotbar.gd`, `scripts/tools/`, `backyard.tscn`, `shed_interior.tscn`, `data/beans/`, `Docs/02`, `03`, `07` | A: `buyer_npc.gd` och gubben är borttagna. `Inventory` har nu `counts`, `add_stacked()`, `remove_one()` och `clear_slot()`; `add_tool()` fungerar som förut för verktyg. Bönors id är nu sort + kvalitet, t.ex. `chili_bean_perfect`. Nya appar läggs till i `ComputerScreen.show_home()`. Spaden och saxen säljs fortfarande på väggen.

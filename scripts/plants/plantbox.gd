@@ -99,6 +99,17 @@ func _process(delta: float) -> void:
 		_spawn_monster()
 
 
+## Kort läge för datorn.
+func status_text() -> String:
+	match state:
+		State.GROWING:
+			var text: String = "%s: %d%% grown, water %d%%" % [_species.display_name, floori(progress * 100.0), roundi(water)]
+			return text + "  Too dry!" if is_dry() else text
+		State.MONSTER:
+			return _species.display_name + " is loose!"
+	return "Ready to plant"
+
+
 func is_dry() -> bool:
 	return water < dry_below
 
@@ -200,4 +211,8 @@ func _landing_offset() -> Vector3:
 	var side: Vector3 = towards.normalized().cross(Vector3.UP)
 	if side.dot(-global_position) < 0.0:
 		side = -side
-	return side * landing_distance
+	# Inte för nära staketet (gården är 30 x 20 m).
+	var landing: Vector3 = global_position + side * landing_distance
+	landing.x = clampf(landing.x, -14.0, 14.0)
+	landing.z = clampf(landing.z, -19.0, -1.0)
+	return landing - global_position

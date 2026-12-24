@@ -51,7 +51,7 @@ func show_home() -> void:
 	apps.alignment = BoxContainer.ALIGNMENT_CENTER
 	apps.add_theme_constant_override("separation", 40)
 	apps.add_child(_app_button("Bean Store", "Sell beans\nBuy seeds", true, open_store))
-	apps.add_child(_app_button("Farm Plots", "Coming soon", false, Callable()))
+	apps.add_child(_app_button("Farm Plots", "See your plants\nBuy more plots", true, open_plots))
 	_show_app("Bean OS", apps, DESKTOP)
 	_back.visible = false
 
@@ -60,6 +60,12 @@ func open_store() -> void:
 	var store := StoreApp.new()
 	store.player = player
 	_show_app("Bean Store", store, PAPER)
+
+
+func open_plots() -> void:
+	var plots := PlotsApp.new()
+	plots.player = player
+	_show_app("Farm Plots", plots, PAPER)
 
 
 static func make_label(text: String, size: int, color: Color = INK) -> Label:

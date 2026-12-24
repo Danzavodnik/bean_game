@@ -21,7 +21,8 @@ Origo ligger mitt på södra staketet. Gården går från x −15 till 15 och z 
 | Staket | runt gården | 1,8 m högt |
 | Skjul (mitt) | (−10.5, −15) | 7 × 9 × 3,5 m, dörr på östsidan (1,2 × 2,3 m, mitt vid z −12.5) |
 | Spawn | (−5.5, −12.5) | vänd mot öster |
-| Växtlåda | (13.4, −17.8) | 2 × 2 m. Fler kan köpas senare, lämna plats |
+| Växtlåda 1 | (13.4, −17.8) | 2 × 2 m, finns från start |
+| Växtlåda 2–4 | (8.6, −17.8), (3.8, −17.8), (−1, −17.8) | köps på datorn (Farm Plots), ställs ut av drönaren |
 | Grind | (15, −6) | stängd |
 | Vagn och leveransplats | (−5.2, −17.2) och (−5.2, −15) | utanför skjulets östvägg; drönaren hämtar och lämnar här |
 
