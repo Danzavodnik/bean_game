@@ -29,7 +29,10 @@ andres filer eller göra samma sak två gånger.
 - **Näst på tur:** gemensamt speltest, sedan M7 aggression och strid.
 
 ## Utvecklare B – kollegan (växtmodeller och animationer)
-- **Paxat just nu:** inget.
+- **Paxat just nu (Fire Bean, brännskada och borttagen växtattack, branch `feature/fire-bean`):** `scripts/enemies/`, `scripts/plants/`,
+  `scenes/enemies/`, `scenes/plantbox.tscn`, `scenes/hud.tscn`, `scripts/ui/hud.gd`, `scripts/player/player_burning.gd`, `held_seeds.gd`,
+  `seed_pack_pickup.gd`, `seed_pack.tscn`, `scripts/economy/bean_species.gd`, `bean_catalog.gd`, `data/beans/`.
+  Små ändringar i A:s filer: `bean_collector.gd`, `bean_pickup.gd`, `held_bean.gd`, `equipment.gd`, `hotbar.gd`, `shed_interior.tscn` (bara `Seeds2`).
 - **Senast klart:** fröpåse i skjulet (5 frön, krävs för att plantera). På `main`.
 - **Näst på tur:** fiender och strid.
 
@@ -54,6 +57,7 @@ M4 behöver veta hur modellerna ser ut för att kunna byta ut greyboxen utan oms
 
 ## Logg (nyast överst)
 Format: `datum | vem | commit-ämne | rörda filer/mappar | att tänka på`
+- 2026-12-24 | B | Paxar Fire Bean | se sektion B | A: bönkoden görs om så att den klarar flera sorter. Rör inte de filerna förrän det är klart.
 - 2026-12-24 | B | Fröpåsen på `main`, paxningen släppt | `WORKDISTRIBUTION.md` | A: kör `git pull`. Alla filer är fria igen.
 - 2026-12-24 | B | Fröpåse i skjulet, 5 frön, krävs för att plantera (branch `feature/seed-pack`) | `held_seeds.gd`, `seed_pack_pickup.gd`, `seed_pack.tscn`, `held_seeds.tscn`, `plantbox.gd`, `equipment.gd`, `hotbar.gd`, `hands.gd`, `player.tscn`, `shed_interior.tscn` | A: `Seeds1` på hyllan är nu `SeedPackPickup`. Föremålets id är `seed_pack_green_bean` (id som börjar med `green_bean_` räknas som tappad böna).
 - 2026-12-23 | B | Paxar fröpåsen i skjulet | se sektion B | A: rör inte de filerna förrän det är klart. Fröpåsen blir ett föremål i snabbfältet och krävs för att plantera.
