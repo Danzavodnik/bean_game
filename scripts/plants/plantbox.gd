@@ -15,9 +15,13 @@ const WATER_END_TIME: float = 1.55
 ## Vattennivå i procent.
 @export var water_per_second: float = 8.0
 @export var water_drain_per_second: float = 1.0
+## Under den här nivån (det röda fältet) växer plantan inte.
+@export var dry_below: float = 10.0
 @export var sweet_spot_min: float = 60.0
 @export var sweet_spot_max: float = 80.0
 @export var sweet_spot_bonus: float = 1.2
+## Hur långt isär bönorna hamnar när det blir flera.
+@export var drop_spread: float = 0.4
 ## Hur långt från lådans mitt fienden landar.
 @export var landing_distance: float = 1.9
 
@@ -28,6 +32,7 @@ var progress: float = 0.0
 
 var _species: BeanSpecies
 var _monster: BeanEnemy
+var _care: PlantCare = PlantCare.new()
 
 @onready var _shape: CollisionShape3D = $Shape
 @onready var _plant: Node3D = $Plant
@@ -67,6 +72,7 @@ func interact(player: Node3D) -> void:
 	state = State.GROWING
 	water = 0.0
 	progress = 0.0
+	_care = PlantCare.new()
 	_plant.visible = true
 	_water_bar.visible = true
 	_update_visuals()
@@ -80,11 +86,18 @@ func _process(delta: float) -> void:
 	if pouring_here:
 		water = minf(water + water_per_second * delta, 100.0)
 	water = maxf(water - water_drain_per_second * delta, 0.0)
-	var speed: float = sweet_spot_bonus if is_in_sweet_spot() else 1.0
-	progress = minf(progress + delta * speed / grow_time, 1.0)
+	_care.track_water(water, dry_below)
+	if not is_dry():
+		var growth: float = delta * (sweet_spot_bonus if is_in_sweet_spot() else 1.0) / grow_time
+		_care.track_growth(growth, is_in_sweet_spot())
+		progress = minf(progress + growth, 1.0)
 	_update_visuals()
 	if progress >= 1.0:
 		_spawn_monster()
+
+
+func is_dry() -> bool:
+	return water < dry_below
 
 
 func is_in_sweet_spot() -> bool:
@@ -118,6 +131,10 @@ func _hold_pour() -> bool:
 func _update_visuals() -> void:
 	_plant.scale = Vector3.ONE * lerpf(0.15, 1.0, progress)
 	_water_bar.show_level(water)
+	if is_dry():
+		_water_bar.show_status("Too dry! Not growing", true)
+	else:
+		_water_bar.show_status("Quality: " + PlantCare.NAMES[_care.quality()], false)
 
 
 ## Bönan hoppar ur plantan och landar bredvid lådan. Plantan står kvar tills striden är slut.
@@ -148,10 +165,22 @@ func _on_monster_died() -> void:
 	state = State.EMPTY
 	_plant.visible = false
 	_shape.set_deferred("disabled", false)
-	var drop := DROP_SCENE.instantiate() as BeanDrop
-	drop.species = _species
-	get_parent().add_child(drop)
-	drop.global_position = _monster.global_position + Vector3.UP * 0.15
+	_drop_beans(_care.quality())
+
+
+## Bättre kvalitet ger fler bönor.
+func _drop_beans(quality: PlantCare.Quality) -> void:
+	var amount: int = PlantCare.YIELDS[quality]
+	for index: int in amount:
+		var drop := DROP_SCENE.instantiate() as BeanDrop
+		drop.species = _species
+		drop.quality = quality
+		get_parent().add_child(drop)
+		var offset: Vector3 = Vector3.FORWARD.rotated(Vector3.UP, TAU * index / amount) * drop_spread if amount > 1 else Vector3.ZERO
+		drop.global_position = _monster.global_position + offset + Vector3.UP * 0.15
+	var camera := get_viewport().get_camera_3d()
+	if camera and camera.owner and camera.owner.has_node("HUD"):
+		camera.owner.get_node("HUD").show_message("%s quality: %d %s" % [PlantCare.NAMES[quality], amount, "bean" if amount == 1 else "beans"])
 
 
 ## Spelaren förlorade: striden börjar om.

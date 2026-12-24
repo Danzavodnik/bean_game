@@ -68,7 +68,16 @@ func inspect() -> void:
 	_tween.tween_method(_move_glint, 0.0, 1.0, GLINT_TIME)
 	_tween.parallel().tween_property(_bean, "rotation:y", 0.9, GLINT_TIME)
 	_tween.tween_callback(_set_glint.bind(false))
-	_tween.tween_callback(_card.show_bean.bind(_species.info))
+	_tween.tween_callback(_card.show_bean.bind(_card_info()))
+
+
+## Sortens stats plus den här bönans egen kvalitet på sista raden.
+func _card_info() -> BeanInfo:
+	var quality: PlantCare.Quality = (owner.get_node("BeanCollector") as BeanCollector).quality_of(_id)
+	var info := _species.info.duplicate() as BeanInfo
+	info.stat_names = _species.info.stat_names + PackedStringArray(["Quality"])
+	info.stat_values = _species.info.stat_values + PackedStringArray([PlantCare.NAMES[quality]])
+	return info
 
 
 func lower() -> void:
