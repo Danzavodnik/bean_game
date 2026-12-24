@@ -1,10 +1,12 @@
 class_name PlotsApp
-extends VBoxContainer
-## Odlingen: en sammanfattning av alla rutor, och köp av nya. Drönaren lämnar dem vid skjulet.
+extends HBoxContainer
+## Odlingen: en sammanfattning av alla rutor till vänster, och köp av rutor och vattenspridare till höger.
+## Drönaren lämnar dem vid skjulet.
 
 const UPDATE_SECONDS: float = 0.25
 ## Så många rutor går det att köpa per klick.
-const AMOUNTS: Array[int] = [1, 5, 10]
+const PLOT_AMOUNTS: Array[int] = [1, 5, 10]
+const SPRINKLER_AMOUNTS: Array[int] = [1, 5]
 
 var player: Node3D
 
@@ -13,30 +15,45 @@ var _delivery: DeliveryPoint
 var _wallet: Wallet
 var _summary: Label
 var _status: Label
-var _buttons: Array[Button] = []
+## Knapp -> pris.
+var _buttons: Dictionary[Button, int] = {}
 var _update_in: float = 0.0
 
 
 func _ready() -> void:
-	add_theme_constant_override("separation", 14)
+	add_theme_constant_override("separation", 40)
 	_farm = FarmPlots.find(self)
 	_delivery = DeliveryPoint.find(self)
 	_wallet = player.get_node("Wallet") as Wallet
-	add_child(ComputerScreen.make_label("Your farm", 26))
-	_summary = ComputerScreen.make_label("", 20)
-	add_child(_summary)
-	add_child(HSeparator.new())
-	add_child(ComputerScreen.make_label("Buy plots", 26))
-	add_child(ComputerScreen.make_label("One plot holds one plant. Put plots side by side to make a bigger bed.\n" \
-			+ "Left click places a plot. Q picks up an empty one, so you can move it for free.", 18))
-	add_child(_make_buy_row())
-	var spacer := Control.new()
-	spacer.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	add_child(spacer)
-	_status = ComputerScreen.make_label("", 18, ComputerScreen.ACCENT)
-	add_child(_status)
+	_build_farm_side()
+	add_child(VSeparator.new())
+	_build_buy_side()
 	_wallet.changed.connect(_update.unbind(1))
 	_update()
+
+
+func _build_farm_side() -> void:
+	var side := _make_side("Your farm", 0.8)
+	_summary = ComputerScreen.make_label("", 18)
+	side.add_child(_summary)
+	var spacer := Control.new()
+	spacer.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	side.add_child(spacer)
+	side.add_child(_make_text("Left click places what you hold. Q picks up a sprinkler or an empty plot, so you can move it for free."))
+	_status = ComputerScreen.make_label("", 18, ComputerScreen.ACCENT)
+	side.add_child(_status)
+
+
+func _build_buy_side() -> void:
+	var side := _make_side("Plots", 1.0)
+	side.add_child(_make_text("One plot holds one plant. Put them side by side to make a bigger bed."))
+	side.add_child(_make_buy_row(BuildItems.PLOT, PLOT_AMOUNTS))
+	side.add_child(HSeparator.new())
+	side.add_child(ComputerScreen.make_label("Equipment", 26))
+	for type: SprinklerType in BuildItems.SPRINKLERS:
+		side.add_child(ComputerScreen.make_label(type.display_name, 20))
+		side.add_child(_make_text(type.description))
+		side.add_child(_make_buy_row(type.id, SPRINKLER_AMOUNTS))
 
 
 func _process(delta: float) -> void:
@@ -46,26 +63,44 @@ func _process(delta: float) -> void:
 		_update()
 
 
-func _make_buy_row() -> Control:
+func _make_side(title: String, width: float) -> VBoxContainer:
+	var side := VBoxContainer.new()
+	side.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	side.size_flags_stretch_ratio = width
+	side.add_theme_constant_override("separation", 12)
+	side.add_child(ComputerScreen.make_label(title, 26))
+	add_child(side)
+	return side
+
+
+func _make_text(text: String) -> Label:
+	var label := ComputerScreen.make_label(text, 16)
+	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	return label
+
+
+func _make_buy_row(id: StringName, amounts: Array[int]) -> Control:
 	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 12)
-	for amount: int in AMOUNTS:
-		var buy := ComputerScreen.make_button("%d %s  %d BC" % [amount, "plot" if amount == 1 else "plots", amount * _farm.plot_price])
-		buy.name = "Buy%d" % amount
-		buy.pressed.connect(_delivery.order_plots.bind(player, amount))
-		_buttons.append(buy)
+	row.add_theme_constant_override("separation", 10)
+	for amount: int in amounts:
+		var price: int = amount * BuildItems.price(id)
+		var buy := ComputerScreen.make_button("Buy %d  (%d BC)" % [amount, price])
+		buy.add_theme_font_size_override("font_size", 16)
+		buy.name = "Buy_%s_%d" % [id, amount]
+		buy.pressed.connect(_delivery.order_items.bind(player, id, amount))
+		_buttons[buy] = price
 		row.add_child(buy)
 	return row
 
 
 func _update() -> void:
-	for index: int in AMOUNTS.size():
-		_buttons[index].disabled = AMOUNTS[index] * _farm.plot_price > _wallet.money
+	for button: Button in _buttons:
+		button.disabled = _buttons[button] > _wallet.money
 	_summary.text = _summary_text()
-	var on_the_way: int = _delivery.plots_on_the_way()
 	_status.text = _delivery.status()
-	if on_the_way > 0:
-		_status.text += "\nOn the way: %d %s" % [on_the_way, "plot" if on_the_way == 1 else "plots"]
+	var on_the_way: PackedStringArray = BuildItems.list_texts(_delivery.items_on_the_way())
+	if not on_the_way.is_empty():
+		_status.text += "\nOn the way: " + ", ".join(on_the_way)
 
 
 func _summary_text() -> String:
@@ -76,11 +111,13 @@ func _summary_text() -> String:
 	var lines: PackedStringArray = ["Plots in the yard: %d" % plots.size()]
 	if not ready_plots.is_empty():
 		var first: float = ready_plots.map(func(plot: Plantbox) -> float: return plot.harvest_left).min()
-		lines.append("Ready to harvest: %d  (first one withers in %s)" % [ready_plots.size(), Plantbox.time_text(first)])
+		lines.append("Ready to harvest: %d\n   first one withers in %s" % [ready_plots.size(), Plantbox.time_text(first)])
 	if not growing.is_empty():
 		lines.append("Growing: %d" % growing.size() + ("  (%d too dry!)" % dry if dry > 0 else ""))
 	for entry: Array in [["Fighting", Plantbox.State.MONSTER], ["Withered", Plantbox.State.WITHERED], ["Empty", Plantbox.State.EMPTY]]:
 		var amount: int = _farm.count(entry[1])
 		if amount > 0:
 			lines.append("%s: %d" % [entry[0], amount])
+	if _farm.sprinkler_count() > 0:
+		lines.append("Sprinklers: %d" % _farm.sprinkler_count())
 	return "\n".join(lines)

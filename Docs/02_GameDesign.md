@@ -14,6 +14,7 @@ Uppgradera ◄── Sälj bönan till gubben ◄── Skörda / besegra växte
 
 ### 1. Odling
 - **Odlingsruta (Plot):** 1 x 1 m, plats för ett frö. Startar med 1 ruta, fler köps på datorn (50 BC styck) och byggs fritt på gräset; rutor intill varandra blir en bädd. En mogen planta måste skördas inom 2–4 minuter (olika per sort), annars vissnar den utan belöning.
+- **Vattenspridare:** står på en egen ruta och vattnar av sig själv. Basic Sprinkler (100 BC) når de 4 rutorna intill och håller dem på 40–50 % vatten, alltså Normal kvalitet. Perfect kräver kannan. Bättre spridare med längre räckvidd kommer senare.
 - **Tillväxtstadier:** `Seed → Sprout → Growing → Mature → (Aggressive) → Defeated → Harvested`.
 - Tillväxt sker i realtid (sekunder–minuter). Vattning snabbar på. Varje art har `growTime` och `maxHeight`.
 - Höjden är visuell och spelmässig: höga växter kräver bättre verktyg/stegar/torn för att nå "huvudet".

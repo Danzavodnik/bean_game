@@ -18,7 +18,7 @@ func _process(delta: float) -> void:
 	var interactor := camera.get_node_or_null("Interactor") as RayCast3D
 	_focus(interactor.get_collider() as Plantbox if interactor else null)
 	if _hold_pour(camera) and _looked_at:
-		_looked_at.add_water(delta)
+		_looked_at.add_water(delta * _looked_at.water_per_second)
 
 
 func _focus(plot: Plantbox) -> void:

@@ -11,14 +11,15 @@ const GROUP: StringName = &"delivery_point"
 
 ## Betalda beställningar som inte har kommit än.
 var orders: Array[BeanSpecies] = []
-var plot_orders: int = 0
+## Odlingsrutor och vattenspridare: id -> antal.
+var item_orders: Dictionary[StringName, int] = {}
 
 var _jobs: Array[Job] = []
 var _current_job: Job = Job.PICK_UP
 var _busy: bool = false
 ## Det drönaren bär på just nu.
 var _drone_load: Array[BeanSpecies] = []
-var _drone_plots: int = 0
+var _drone_items: Dictionary[StringName, int] = {}
 ## Den som får pengarna.
 var _seller: Node3D
 
@@ -59,11 +60,11 @@ func order(player: Node3D, species: BeanSpecies, price: int) -> bool:
 	return true
 
 
-## Odlingsrutor kommer med samma drönare som fröna. Drar pengarna direkt.
-func order_plots(player: Node3D, amount: int) -> bool:
-	if not (player.get_node("Wallet") as Wallet).spend(FarmPlots.find(self).plot_price * amount):
+## Odlingsrutor och vattenspridare kommer med samma drönare som fröna. Drar pengarna direkt.
+func order_items(player: Node3D, id: StringName, amount: int) -> bool:
+	if not (player.get_node("Wallet") as Wallet).spend(BuildItems.price(id) * amount):
 		return false
-	plot_orders += amount
+	item_orders[id] = item_orders.get(id, 0) + amount
 	_order_delivery()
 	return true
 
@@ -102,9 +103,10 @@ func _start_next_job() -> void:
 			Job.DROP_OFF:
 				_drone_load = orders.duplicate()
 				orders.clear()
-				_drone_plots = plot_orders
-				plot_orders = 0
-				var cargo: Drone.Cargo = Drone.Cargo.PLANTBOX if _drone_load.is_empty() else Drone.Cargo.CRATE
+				_drone_items = item_orders.duplicate()
+				item_orders.clear()
+				var only_plots: bool = _drone_load.is_empty() and _drone_items.keys() == [BuildItems.PLOT]
+				var cargo: Drone.Cargo = Drone.Cargo.PLANTBOX if only_plots else Drone.Cargo.CRATE
 				_drone.fly_job(_box_spot.global_position, cargo, Drone.Cargo.NONE)
 	changed.emit()
 
@@ -114,17 +116,19 @@ func packs_on_the_way() -> int:
 	return orders.size() + _drone_load.size()
 
 
-func plots_on_the_way() -> int:
-	return plot_orders + _drone_plots
+func items_on_the_way() -> Dictionary[StringName, int]:
+	var items: Dictionary[StringName, int] = _drone_items.duplicate()
+	BuildItems.add_all(items, item_orders)
+	return items
 
 
 func _on_drone_arrived() -> void:
 	if _current_job == Job.DROP_OFF:
 		var packs: Array[BeanSpecies] = _drone_load
-		var plots: int = _drone_plots
+		var items: Dictionary[StringName, int] = _drone_items
 		_drone_load = []
-		_drone_plots = 0
-		box.add(packs, plots)
+		_drone_items = {}
+		box.add(packs, items)
 		return
 	var amount: int = cart.count()
 	var money: int = cart.value()

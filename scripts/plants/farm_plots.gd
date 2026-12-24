@@ -1,19 +1,17 @@
 class_name FarmPlots
 extends Node3D
-## Rutnätet på gården: vilka odlingsrutor som står var, och var det går att bygga.
+## Rutnätet på gården: vilka odlingsrutor och vattenspridare som står var, och var det går att bygga.
 ## En ruta är 1 x 1 m. Rutorna är barn till den här noden; de som finns i scenen är med från start.
 
 signal changed
 
 const GROUP: StringName = &"farm_plots"
-## Rutans id i snabbfältet.
-const ITEM_ID: StringName = &"plot"
 const PLANTBOX: PackedScene = preload("res://scenes/plantbox.tscn")
+const SPRINKLER: PackedScene = preload("res://scenes/sprinkler.tscn")
 const YARD_CENTER: Vector3 = Vector3(0, 0, -10)
 ## Bönor landar inte närmare staketet än så här.
 const FENCE_MARGIN: float = 1.0
 
-@export var plot_price: int = 50
 ## Gården innanför staketet (x och z).
 @export var yard: Rect2 = Rect2(-15, -20, 30, 20)
 ## Här går det inte att bygga: skjulet, skjuldörren, leveransplatsen och grinden (x och z).
@@ -25,6 +23,7 @@ const FENCE_MARGIN: float = 1.0
 ]
 
 var _plots: Dictionary[Vector2i, Plantbox] = {}
+var _sprinklers: Dictionary[Vector2i, Sprinkler] = {}
 
 
 func _ready() -> void:
@@ -50,12 +49,21 @@ func all() -> Array[Plantbox]:
 	return _plots.values()
 
 
+## Odlingsrutan på platsen, eller null.
+func plot_at(cell: Vector2i) -> Plantbox:
+	return _plots.get(cell)
+
+
+func sprinkler_count() -> int:
+	return _sprinklers.size()
+
+
 func count(state: Plantbox.State) -> int:
 	return all().filter(func(plot: Plantbox) -> bool: return plot.state == state).size()
 
 
 func can_build(cell: Vector2i) -> bool:
-	return not _plots.has(cell) and yard.encloses(Rect2(cell, Vector2.ONE)) and not _is_kept_clear(center_of(cell))
+	return not _plots.has(cell) and not _sprinklers.has(cell) and yard.encloses(Rect2(cell, Vector2.ONE)) and not _is_kept_clear(center_of(cell))
 
 
 ## Öppen mark där en böna kan landa. Det får stå en ruta där.
@@ -69,22 +77,39 @@ func inside_fence(point: Vector3) -> Vector3:
 	return Vector3(clampf(point.x, area.position.x, area.end.x), point.y, clampf(point.z, area.position.y, area.end.y))
 
 
-func place(cell: Vector2i) -> bool:
+## Ställer ut en odlingsruta eller en vattenspridare.
+func place(cell: Vector2i, id: StringName = BuildItems.PLOT) -> bool:
 	if not can_build(cell):
 		return false
-	var plot := PLANTBOX.instantiate() as Plantbox
-	add_child(plot)
-	_register(plot, cell)
+	if id == BuildItems.PLOT:
+		var plot := PLANTBOX.instantiate() as Plantbox
+		add_child(plot)
+		_register(plot, cell)
+		return true
+	var sprinkler := SPRINKLER.instantiate() as Sprinkler
+	sprinkler.type = BuildItems.sprinkler(id)
+	_sprinklers[cell] = sprinkler
+	add_child(sprinkler)
+	sprinkler.global_position = center_of(cell)
+	changed.emit()
 	return true
 
 
-## Tar bort en tom ruta från marken.
-func remove(plot: Plantbox) -> bool:
-	var cell: Vector2i = cell_at(plot.global_position)
-	if not plot.is_movable() or _plots.get(cell) != plot:
+## Id i snabbfältet för något som går att lyfta just nu, annars tomt.
+static func movable_id(piece: Node) -> StringName:
+	if piece is Sprinkler:
+		return piece.type.id
+	return BuildItems.PLOT if piece is Plantbox and piece.is_movable() else Inventory.EMPTY
+
+
+## Tar bort en tom ruta eller en spridare från marken.
+func remove(piece: Interactable) -> bool:
+	if movable_id(piece) == Inventory.EMPTY:
 		return false
-	_plots.erase(cell)
-	plot.queue_free()
+	var cell: Vector2i = cell_at(piece.global_position)
+	if not _plots.erase(cell) and not _sprinklers.erase(cell):
+		return false
+	piece.queue_free()
 	_update_edges_around(cell)
 	changed.emit()
 	return true

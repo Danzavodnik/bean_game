@@ -131,10 +131,10 @@ func _grow(delta: float) -> void:
 		_update_growth_visuals()
 
 
-## Körs av PlotWatering medan vattnet rinner över rutan.
-func add_water(delta: float) -> void:
-	if state == State.GROWING:
-		water = minf(water + water_per_second * delta, 100.0)
+## Från kannan (PlotWatering) eller en vattenspridare. Över limit rinner det bara förbi.
+func add_water(amount: float, limit: float = 100.0) -> void:
+	if state == State.GROWING and water < limit:
+		water = minf(water + amount, limit)
 
 
 func is_dry() -> bool:
