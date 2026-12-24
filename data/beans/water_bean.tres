@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="BeanInfo" format=3]
+
+[ext_resource type="Script" path="res://scripts/economy/bean_info.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+display_name = "Water Bean"
+stat_names = PackedStringArray("", "", "", "")
+stat_values = PackedStringArray("", "", "", "")

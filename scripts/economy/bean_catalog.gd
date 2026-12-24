@@ -4,7 +4,8 @@ extends RefCounted
 
 const GREEN: BeanSpecies = preload("res://data/beans/green_bean_species.tres")
 const FIRE: BeanSpecies = preload("res://data/beans/fire_bean_species.tres")
-const ALL: Array[BeanSpecies] = [GREEN, FIRE]
+const WATER: BeanSpecies = preload("res://data/beans/water_bean_species.tres")
+const ALL: Array[BeanSpecies] = [GREEN, FIRE, WATER]
 
 
 ## Sorten för en böna i snabbfältet, eller null.
