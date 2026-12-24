@@ -1,0 +1,175 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/enemies/coffee_bean.gd" id="1"]
+[ext_resource type="Material" path="res://materials/pal_coffee_bean.tres" id="2"]
+[ext_resource type="Material" path="res://materials/pal_ui_dark.tres" id="3"]
+[ext_resource type="Material" path="res://materials/pal_soil.tres" id="4"]
+[ext_resource type="ArrayMesh" path="res://assets/models/beans/coffee_bean_mesh.tres" id="9"]
+
+[sub_resource type="CapsuleShape3D" id="shape"]
+radius = 0.17
+height = 0.75
+
+[sub_resource type="SphereMesh" id="eye"]
+radius = 0.045
+height = 0.09
+radial_segments = 8
+rings = 4
+
+[sub_resource type="StandardMaterial3D" id="mat_white"]
+albedo_color = Color(0.96, 0.96, 0.94, 1)
+roughness = 0.9
+
+[sub_resource type="SphereMesh" id="eye_white"]
+material = SubResource("mat_white")
+radius = 0.13
+height = 0.26
+radial_segments = 10
+rings = 5
+
+[sub_resource type="CapsuleMesh" id="leg"]
+radius = 0.07
+height = 0.42
+radial_segments = 6
+rings = 1
+
+[sub_resource type="BoxMesh" id="foot"]
+size = Vector3(0.16, 0.08, 0.26)
+
+[sub_resource type="SphereMesh" id="puff"]
+material = ExtResource("4")
+radius = 0.08
+height = 0.16
+radial_segments = 6
+rings = 3
+
+[sub_resource type="Curve" id="fade"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="StandardMaterial3D" id="mat_glow"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(1, 0.92, 0.3, 0.28)
+
+[sub_resource type="SphereMesh" id="glow"]
+material = SubResource("mat_glow")
+radius = 0.7
+height = 1.4
+radial_segments = 10
+rings = 5
+
+[sub_resource type="StandardMaterial3D" id="mat_spark"]
+shading_mode = 0
+albedo_color = Color(1, 0.93, 0.35, 1)
+
+[sub_resource type="BoxMesh" id="spark"]
+material = SubResource("mat_spark")
+size = Vector3(0.018, 0.1, 0.018)
+
+[node name="CoffeeBean" type="CharacterBody3D"]
+script = ExtResource("1")
+max_health = 8
+attack_damage = 2
+attack_cooldown = 0.9
+attack_range = 5.0
+stop_range = 3.0
+walk_speed = 5.0
+chase_range = 10.0
+
+[node name="Shape" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.375, 0)
+shape = SubResource("shape")
+
+[node name="Size" type="Node3D" parent="."]
+scale = Vector3(0.5, 0.5, 0.5)
+
+[node name="Glow" type="MeshInstance3D" parent="Size"]
+visible = false
+position = Vector3(0, 0.5, 0)
+cast_shadow = 0
+mesh = SubResource("glow")
+
+[node name="Model" type="Node3D" parent="Size"]
+
+[node name="Torso" type="Node3D" parent="Size/Model"]
+
+[node name="Body" type="MeshInstance3D" parent="Size/Model/Torso"]
+mesh = ExtResource("9")
+
+[node name="EyeLeft" type="MeshInstance3D" parent="Size/Model/Torso"]
+position = Vector3(-0.15, 0.74, 0.325)
+mesh = SubResource("eye")
+surface_material_override/0 = ExtResource("3")
+
+[node name="LegLeft" type="Node3D" parent="Size/Model/Torso"]
+position = Vector3(-0.13, 0.1, 0)
+
+[node name="Limb" type="MeshInstance3D" parent="Size/Model/Torso/LegLeft"]
+position = Vector3(0, -0.17, 0)
+mesh = SubResource("leg")
+surface_material_override/0 = ExtResource("2")
+
+[node name="Foot" type="MeshInstance3D" parent="Size/Model/Torso/LegLeft"]
+position = Vector3(0, -0.36, 0.05)
+mesh = SubResource("foot")
+surface_material_override/0 = ExtResource("2")
+
+[node name="EyeRight" type="MeshInstance3D" parent="Size/Model/Torso"]
+position = Vector3(0.15, 0.74, 0.325)
+mesh = SubResource("eye")
+surface_material_override/0 = ExtResource("3")
+
+[node name="LegRight" type="Node3D" parent="Size/Model/Torso"]
+position = Vector3(0.13, 0.1, 0)
+
+[node name="Limb" type="MeshInstance3D" parent="Size/Model/Torso/LegRight"]
+position = Vector3(0, -0.17, 0)
+mesh = SubResource("leg")
+surface_material_override/0 = ExtResource("2")
+
+[node name="Foot" type="MeshInstance3D" parent="Size/Model/Torso/LegRight"]
+position = Vector3(0, -0.36, 0.05)
+mesh = SubResource("foot")
+surface_material_override/0 = ExtResource("2")
+
+[node name="Dust" type="CPUParticles3D" parent="."]
+position = Vector3(0, 0.08, 0)
+emitting = false
+amount = 18
+lifetime = 0.55
+one_shot = true
+explosiveness = 1.0
+mesh = SubResource("puff")
+emission_shape = 1
+emission_sphere_radius = 0.25
+direction = Vector3(0, 0.35, 0)
+spread = 85.0
+gravity = Vector3(0, -4, 0)
+initial_velocity_min = 1.2
+initial_velocity_max = 2.4
+scale_amount_curve = SubResource("fade")
+
+[node name="WhiteLeft" type="MeshInstance3D" parent="Size/Model/Torso"]
+position = Vector3(-0.15, 0.74, 0.225)
+mesh = SubResource("eye_white")
+
+[node name="WhiteRight" type="MeshInstance3D" parent="Size/Model/Torso"]
+position = Vector3(0.15, 0.74, 0.225)
+mesh = SubResource("eye_white")
+
+[node name="Sparks" type="CPUParticles3D" parent="."]
+position = Vector3(0, 0.4, 0)
+cast_shadow = 0
+amount = 9
+lifetime = 0.28
+mesh = SubResource("spark")
+particle_flag_align_y = true
+emission_shape = 1
+emission_sphere_radius = 0.2
+direction = Vector3(0, 1, 0)
+spread = 180.0
+gravity = Vector3(0, 0, 0)
+initial_velocity_min = 1.0
+initial_velocity_max = 2.2
+scale_amount_curve = SubResource("fade")

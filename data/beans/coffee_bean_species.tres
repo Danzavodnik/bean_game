@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="BeanSpecies" format=3]
+
+[ext_resource type="Script" path="res://scripts/economy/bean_species.gd" id="1"]
+[ext_resource type="Material" path="res://materials/pal_coffee_bean.tres" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/coffee_bean.tscn" id="3"]
+[ext_resource type="Resource" path="res://data/beans/coffee_bean.tres" id="4"]
+[ext_resource type="ArrayMesh" path="res://assets/models/beans/coffee_bean_mesh.tres" id="5"]
+
+[resource]
+script = ExtResource("1")
+id = &"coffee_bean"
+display_name = "Coffee Bean"
+element = 3
+material = ExtResource("2")
+mesh = ExtResource("5")
+monster_scene = ExtResource("3")
+sell_price = 20
+seed_price = 100
+harvest_time = 90.0
+info = ExtResource("4")

@@ -8,6 +8,19 @@ Variant = Art (BeanSpecies) + 0–3 Egenskaper (BeanTrait) [+ ev. Mutation-flagg
 Namn genereras: `<Traitprefix> <Artnamn>` t.ex. "Rasande Glödande Kidneyböna".
 Visuellt: artens mesh/scen + traits som ändrar färg, skala, partiklar, beteende.
 
+## Bönor i spelet och kombinationer (2026-12-24)
+Fyra grundbönor, en per element: Jumping (jord), Chili (eld), Navy (vatten) och Coffee (blixt).
+Två av samma sort ger bara samma böna. Kombinationerna är bestämda men **inte byggda än**:
+
+| Blandning | Element | Böna | Strid |
+|---|---|---|---|
+| Chili + Navy | Ånga | Cannellini Bean | Vitt spöke: blir ånga och kan inte träffas, glider bakom spelaren och anfaller |
+| Jumping + Chili | Lava | Dragon Tongue Bean | Hoppar; eldspår längs hoppet i 1 s och en brinnande pöl där den landar |
+| Jumping + Navy | Lera | Pinto Bean | Långsam och tålig; kastar lera, lerspår i 5 s som gör spelaren ca 40 % långsammare |
+| Coffee + Chili | Plasma | Scarlet Runner Bean | Springer i cirklar runt spelaren och exploderar i gnistor |
+| Coffee + Navy | Storm | Soybean | Svävar som ett moln, regnar pölar och elektrifierar dem |
+| Coffee + Jumping | Magnet | Black Bean | Tung järnböna som drar spelaren till sig och slår i marken |
+
 ## Arter (BeanSpecies) – startlista
 | Id | Namn | Pris frö | Bas-säljpris | Tillväxt | Maxhöjd | Aggression | Fas |
 |---|---|---|---|---|---|---|---|

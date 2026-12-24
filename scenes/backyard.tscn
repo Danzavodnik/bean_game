@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" path="res://scenes/store/delivery_point.tscn" id="21_delivery"]
 [ext_resource type="Script" path="res://scripts/plants/farm_plots.gd" id="22_plots"]
 [ext_resource type="Script" path="res://scripts/plants/plot_watering.gd" id="23_water"]
+[ext_resource type="Script" path="res://scripts/ui/admin_menu.gd" id="24_admin"]
 [ext_resource type="PackedScene" uid="uid://tawk8sj3pt47" path="res://scenes/shed.tscn" id="8_l6ybe"]
 [ext_resource type="Material" path="res://materials/pal_aggressive.tres" id="10_68s3t"]
 [ext_resource type="Material" path="res://materials/pal_bean_plant.tres" id="11_howbs"]
@@ -367,3 +368,8 @@ script = ExtResource("23_water")
 
 [node name="Plot1" parent="FarmPlots" instance=ExtResource("20_plantbox")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.5, 0, -12.5)
+
+[node name="AdminMenu" type="CanvasLayer" parent="."]
+process_mode = 3
+layer = 20
+script = ExtResource("24_admin")

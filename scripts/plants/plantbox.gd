@@ -125,10 +125,23 @@ func _grow(delta: float) -> void:
 		_care.track_growth(growth, is_in_sweet_spot())
 		progress = minf(progress + growth, 1.0)
 	if progress >= 1.0:
-		harvest_left = _species.harvest_time
-		_set_state(State.RIPE)
+		_ripen()
 	else:
 		_update_growth_visuals()
+
+
+func _ripen() -> void:
+	progress = 1.0
+	harvest_left = _species.harvest_time
+	_set_state(State.RIPE)
+
+
+## Gör en växande planta mogen direkt (adminmenyn). False om inget växer här.
+func finish_growing() -> bool:
+	if state != State.GROWING:
+		return false
+	_ripen()
+	return true
 
 
 ## Från kannan (PlotWatering) eller en vattenspridare. Över limit rinner det bara förbi.
