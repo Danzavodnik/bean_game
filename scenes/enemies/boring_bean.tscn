@@ -1,0 +1,307 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/enemies/boring_bean.gd" id="1"]
+[ext_resource type="Material" path="res://materials/pal_boring_bean.tres" id="2"]
+[ext_resource type="Material" path="res://materials/pal_ui_dark.tres" id="3"]
+[ext_resource type="Material" path="res://materials/pal_soil.tres" id="4"]
+[ext_resource type="Material" path="res://materials/pal_water.tres" id="5"]
+[ext_resource type="ArrayMesh" path="res://assets/models/beans/boring_bean_mesh.tres" id="9"]
+
+[sub_resource type="CapsuleShape3D" id="shape"]
+radius = 0.25
+height = 0.55
+
+[sub_resource type="StandardMaterial3D" id="mat_white"]
+albedo_color = Color(0.95, 0.94, 0.92, 1)
+roughness = 0.3
+
+[sub_resource type="StandardMaterial3D" id="mat_lid"]
+albedo_color = Color(0.56, 0.51, 0.43, 1)
+roughness = 0.95
+
+[sub_resource type="SphereMesh" id="white"]
+radius = 0.115
+height = 0.23
+radial_segments = 14
+rings = 7
+
+[sub_resource type="SphereMesh" id="pupil"]
+radius = 0.06
+height = 0.12
+radial_segments = 14
+rings = 7
+
+[sub_resource type="SphereMesh" id="shine"]
+radius = 0.02
+height = 0.04
+radial_segments = 14
+rings = 7
+
+[sub_resource type="SphereMesh" id="lid"]
+radius = 0.13
+height = 0.13
+radial_segments = 14
+rings = 7
+is_hemisphere = true
+
+[sub_resource type="SphereMesh" id="cheek"]
+radius = 0.15
+height = 0.26
+radial_segments = 14
+rings = 7
+
+[sub_resource type="SphereMesh" id="chin"]
+radius = 0.24
+height = 0.2
+radial_segments = 14
+rings = 7
+
+[sub_resource type="SphereMesh" id="tear"]
+radius = 0.04
+height = 0.1
+radial_segments = 14
+rings = 7
+
+[sub_resource type="SphereMesh" id="puff"]
+radius = 0.07
+height = 0.14
+radial_segments = 14
+rings = 7
+
+[sub_resource type="CapsuleMesh" id="arm"]
+radius = 0.08
+height = 0.4
+radial_segments = 8
+rings = 2
+
+[sub_resource type="CapsuleMesh" id="leg"]
+radius = 0.11
+height = 0.36
+radial_segments = 8
+rings = 2
+
+[sub_resource type="BoxMesh" id="brow"]
+size = Vector3(0.17, 0.03, 0.03)
+
+[sub_resource type="BoxMesh" id="mouth"]
+size = Vector3(0.1, 0.03, 0.05)
+
+[sub_resource type="SphereMesh" id="glow"]
+radius = 0.1
+height = 0.2
+radial_segments = 6
+rings = 3
+
+[sub_resource type="Curve" id="fade"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="StandardMaterial3D" id="mat_breath"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(1, 1, 1, 0.45)
+
+[sub_resource type="SphereMesh" id="breath"]
+material = SubResource("mat_breath")
+radius = 0.05
+height = 0.1
+radial_segments = 6
+rings = 3
+
+[sub_resource type="SphereMesh" id="dust"]
+material = ExtResource("4")
+radius = 0.08
+height = 0.16
+radial_segments = 6
+rings = 3
+
+[node name="BoringBean" type="CharacterBody3D"]
+script = ExtResource("1")
+max_health = 6
+punch_width = 0.6
+jump_time = 0.9
+jump_height = 1.2
+attack_damage = 0
+
+[node name="Shape" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.275, 0)
+shape = SubResource("shape")
+
+[node name="Size" type="Node3D" parent="."]
+scale = Vector3(0.5, 0.5, 0.5)
+
+[node name="Glow" type="MeshInstance3D" parent="Size"]
+visible = false
+mesh = SubResource("glow")
+
+[node name="Model" type="Node3D" parent="Size"]
+
+[node name="Torso" type="Node3D" parent="Size/Model"]
+
+[node name="Body" type="MeshInstance3D" parent="Size/Model/Torso"]
+mesh = ExtResource("9")
+
+[node name="WhiteLeft" type="MeshInstance3D" parent="Size/Model/Torso"]
+position = Vector3(-0.135, 0.74, 0.26)
+mesh = SubResource("white")
+surface_material_override/0 = SubResource("mat_white")
+
+[node name="PupilLeft" type="MeshInstance3D" parent="Size/Model/Torso"]
+position = Vector3(-0.122, 0.765, 0.325)
+mesh = SubResource("pupil")
+surface_material_override/0 = ExtResource("3")
+
+[node name="ShineLeft" type="MeshInstance3D" parent="Size/Model/Torso"]
+position = Vector3(-0.104, 0.8, 0.372)
+mesh = SubResource("shine")
+surface_material_override/0 = SubResource("mat_white")
+
+[node name="LidLeft" type="MeshInstance3D" parent="Size/Model/Torso"]
+position = Vector3(-0.140, 0.765, 0.238)
+rotation = Vector3(-0.25, 0, 0.62)
+mesh = SubResource("lid")
+surface_material_override/0 = SubResource("mat_lid")
+
+[node name="CheekLeft" type="MeshInstance3D" parent="Size/Model/Torso"]
+position = Vector3(-0.200, 0.5, 0.3)
+mesh = SubResource("cheek")
+surface_material_override/0 = ExtResource("2")
+
+[node name="ArmLeft" type="Node3D" parent="Size/Model/Torso"]
+position = Vector3(-0.420, 0.5, 0.06)
+rotation = Vector3(0, 0, -0.28)
+
+[node name="Limb" type="MeshInstance3D" parent="Size/Model/Torso/ArmLeft"]
+position = Vector3(0, -0.17, 0)
+mesh = SubResource("arm")
+surface_material_override/0 = ExtResource("2")
+
+[node name="LegLeft" type="Node3D" parent="Size/Model/Torso"]
+position = Vector3(-0.200, 0.02, 0.34)
+rotation = Vector3(0.3, 0, 0)
+
+[node name="Limb" type="MeshInstance3D" parent="Size/Model/Torso/LegLeft"]
+position = Vector3(0, 0, 0.14)
+rotation = Vector3(1.5708, -0.25, 0)
+mesh = SubResource("leg")
+surface_material_override/0 = ExtResource("2")
+
+[node name="WhiteRight" type="MeshInstance3D" parent="Size/Model/Torso"]
+position = Vector3(0.135, 0.74, 0.26)
+mesh = SubResource("white")
+surface_material_override/0 = SubResource("mat_white")
+
+[node name="PupilRight" type="MeshInstance3D" parent="Size/Model/Torso"]
+position = Vector3(0.122, 0.765, 0.325)
+mesh = SubResource("pupil")
+surface_material_override/0 = ExtResource("3")
+
+[node name="ShineRight" type="MeshInstance3D" parent="Size/Model/Torso"]
+position = Vector3(0.140, 0.8, 0.372)
+mesh = SubResource("shine")
+surface_material_override/0 = SubResource("mat_white")
+
+[node name="LidRight" type="MeshInstance3D" parent="Size/Model/Torso"]
+position = Vector3(0.140, 0.765, 0.238)
+rotation = Vector3(-0.25, 0, -0.62)
+mesh = SubResource("lid")
+surface_material_override/0 = SubResource("mat_lid")
+
+[node name="CheekRight" type="MeshInstance3D" parent="Size/Model/Torso"]
+position = Vector3(0.200, 0.5, 0.3)
+mesh = SubResource("cheek")
+surface_material_override/0 = ExtResource("2")
+
+[node name="ArmRight" type="Node3D" parent="Size/Model/Torso"]
+position = Vector3(0.420, 0.5, 0.06)
+rotation = Vector3(0, 0, 0.28)
+
+[node name="Limb" type="MeshInstance3D" parent="Size/Model/Torso/ArmRight"]
+position = Vector3(0, -0.17, 0)
+mesh = SubResource("arm")
+surface_material_override/0 = ExtResource("2")
+
+[node name="LegRight" type="Node3D" parent="Size/Model/Torso"]
+position = Vector3(0.200, 0.02, 0.34)
+rotation = Vector3(0.3, 0, 0)
+
+[node name="Limb" type="MeshInstance3D" parent="Size/Model/Torso/LegRight"]
+position = Vector3(0, 0, 0.14)
+rotation = Vector3(1.5708, 0.25, 0)
+mesh = SubResource("leg")
+surface_material_override/0 = ExtResource("2")
+
+[node name="BrowLeft" type="MeshInstance3D" parent="Size/Model/Torso"]
+position = Vector3(-0.130, 0.925, 0.235)
+rotation = Vector3(-0.35, 0, 0.50)
+mesh = SubResource("brow")
+surface_material_override/0 = ExtResource("3")
+
+[node name="BrowRight" type="MeshInstance3D" parent="Size/Model/Torso"]
+position = Vector3(0.130, 0.925, 0.235)
+rotation = Vector3(-0.35, 0, -0.50)
+mesh = SubResource("brow")
+surface_material_override/0 = ExtResource("3")
+
+[node name="Chin" type="MeshInstance3D" parent="Size/Model/Torso"]
+position = Vector3(0, 0.36, 0.36)
+scale = Vector3(0.75, 0.9, 0.8)
+mesh = SubResource("chin")
+surface_material_override/0 = ExtResource("2")
+
+[node name="Mouth" type="MeshInstance3D" parent="Size/Model/Torso"]
+position = Vector3(0, 0.535, 0.43)
+mesh = SubResource("mouth")
+surface_material_override/0 = ExtResource("3")
+
+[node name="MouthLeft" type="MeshInstance3D" parent="Size/Model/Torso"]
+position = Vector3(-0.078, 0.505, 0.425)
+rotation = Vector3(0, 0, 0.8)
+scale = Vector3(0.85, 1, 1)
+mesh = SubResource("mouth")
+surface_material_override/0 = ExtResource("3")
+
+[node name="MouthRight" type="MeshInstance3D" parent="Size/Model/Torso"]
+position = Vector3(0.078, 0.505, 0.425)
+rotation = Vector3(0, 0, -0.8)
+scale = Vector3(0.85, 1, 1)
+mesh = SubResource("mouth")
+surface_material_override/0 = ExtResource("3")
+
+[node name="Tear" type="MeshInstance3D" parent="Size/Model/Torso"]
+position = Vector3(0.15, 0.65, 0.36)
+mesh = SubResource("tear")
+surface_material_override/0 = ExtResource("5")
+
+[node name="Breath" type="CPUParticles3D" parent="Size/Model/Torso"]
+position = Vector3(0, 0.5, 0.46)
+cast_shadow = 0
+emitting = false
+amount = 7
+lifetime = 1.1
+one_shot = true
+explosiveness = 0.6
+mesh = SubResource("breath")
+direction = Vector3(0, -0.15, 1)
+spread = 14.0
+gravity = Vector3(0, 0.15, 0)
+initial_velocity_min = 0.25
+initial_velocity_max = 0.5
+scale_amount_curve = SubResource("fade")
+
+[node name="Dust" type="CPUParticles3D" parent="."]
+position = Vector3(0, 0.08, 0)
+emitting = false
+amount = 18
+lifetime = 0.55
+one_shot = true
+explosiveness = 1.0
+mesh = SubResource("dust")
+emission_shape = 1
+emission_sphere_radius = 0.25
+direction = Vector3(0, 0.35, 0)
+spread = 85.0
+gravity = Vector3(0, -4, 0)
+initial_velocity_min = 1.2
+initial_velocity_max = 2.4
+scale_amount_curve = SubResource("fade")

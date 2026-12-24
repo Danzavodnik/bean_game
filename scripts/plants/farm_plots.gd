@@ -22,6 +22,7 @@ const FENCE_MARGIN: float = 1.0
 ]
 
 var _plots: Dictionary[Vector2i, Plantbox] = {}
+## Stora maskiner finns med en gång för varje ruta de täcker.
 var _machines: Dictionary[Vector2i, Machine] = {}
 
 
@@ -55,7 +56,26 @@ func plot_at(cell: Vector2i) -> Plantbox:
 
 ## Alla maskiner av en sort.
 func machines(id: StringName) -> Array[Machine]:
-	return _machines.values().filter(func(machine: Machine) -> bool: return machine.type.id == id)
+	var found: Array[Machine] = []
+	for machine: Machine in _machines.values():
+		if machine.type.id == id and not found.has(machine):
+			found.append(machine)
+	return found
+
+
+## Rutorna som en maskin täcker när den ställs på cell. Den andra rutan hamnar till höger, sett framifrån.
+static func cells_of(type: MachineType, cell: Vector2i, turn: float) -> Array[Vector2i]:
+	var cells: Array[Vector2i] = []
+	for x: int in type.size.x:
+		for z: int in type.size.y:
+			var offset: Vector3 = Vector3(x, 0, -z).rotated(Vector3.UP, turn)
+			cells.append(cell + Vector2i(roundi(offset.x), roundi(offset.z)))
+	return cells
+
+
+## Mitten av en maskin som täcker de här rutorna.
+static func middle_of(cells: Array[Vector2i]) -> Vector3:
+	return (center_of(cells[0]) + center_of(cells[-1])) * 0.5
 
 
 func count(state: Plantbox.State) -> int:
@@ -83,19 +103,23 @@ func inside_fence(point: Vector3) -> Vector3:
 
 ## Ställer ut en odlingsruta eller en maskin. turn är maskinens vridning i radianer.
 func place(cell: Vector2i, id: StringName = BuildItems.PLOT, turn: float = 0.0) -> bool:
-	if not can_build(cell):
-		return false
 	if id == BuildItems.PLOT:
+		if not can_build(cell):
+			return false
 		var plot := PLANTBOX.instantiate() as Plantbox
 		add_child(plot)
 		_register(plot, cell)
 		return true
 	var type: MachineType = BuildItems.machine(id)
+	var cells: Array[Vector2i] = cells_of(type, cell, turn)
+	if not cells.all(can_build):
+		return false
 	var machine := (load(type.scene_path) as PackedScene).instantiate() as Machine
 	machine.type = type
-	_machines[cell] = machine
+	for covered: Vector2i in cells:
+		_machines[covered] = machine
 	add_child(machine)
-	machine.global_position = center_of(cell)
+	machine.global_position = middle_of(cells)
 	machine.rotation.y = turn
 	changed.emit()
 	return true
@@ -112,11 +136,16 @@ static func movable_id(piece: Node) -> StringName:
 func remove(piece: Interactable) -> bool:
 	if movable_id(piece) == Inventory.EMPTY:
 		return false
-	var cell: Vector2i = cell_at(piece.global_position)
-	if not _plots.erase(cell) and not _machines.erase(cell):
-		return false
+	if piece is Machine:
+		for covered: Vector2i in _machines.keys():
+			if _machines[covered] == piece:
+				_machines.erase(covered)
+	else:
+		var cell: Vector2i = cell_at(piece.global_position)
+		if not _plots.erase(cell):
+			return false
+		_update_edges_around(cell)
 	piece.queue_free()
-	_update_edges_around(cell)
 	changed.emit()
 	return true
 

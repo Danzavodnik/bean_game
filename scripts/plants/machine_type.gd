@@ -20,6 +20,8 @@ extends Resource
 ## Bara modellen, för handen.
 @export_file("*.tscn") var model_path: String
 @export var held_scale: float = 0.5
+## Antal rutor på bredden och djupet, sett framifrån.
+@export var size: Vector2i = Vector2i.ONE
 ## Går inte att gå igenom: bönor landar inte där, och den kan inte ställas på spelaren.
 @export var solid: bool = false
 ## Rutorna maskinen når, räknat från sin egen ruta. y är norr (-) och söder (+).

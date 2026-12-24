@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="BeanSpecies" format=3]
+
+[ext_resource type="Script" path="res://scripts/economy/bean_species.gd" id="1"]
+[ext_resource type="Material" path="res://materials/pal_dragon_tongue_bean.tres" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/dragon_tongue_bean.tscn" id="3"]
+[ext_resource type="Resource" path="res://data/beans/dragon_tongue_bean.tres" id="4"]
+[ext_resource type="ArrayMesh" path="res://assets/models/beans/dragon_tongue_bean_mesh.tres" id="5"]
+[ext_resource type="Resource" path="res://data/beans/jumping_bean_species.tres" id="6"]
+[ext_resource type="Resource" path="res://data/beans/chili_bean_species.tres" id="7"]
+
+[resource]
+script = ExtResource("1")
+id = &"dragon_tongue_bean"
+display_name = "Dragon Tongue Bean"
+element = 6
+material = ExtResource("2")
+mesh = ExtResource("5")
+monster_scene = ExtResource("3")
+sell_price = 26
+seed_price = 0
+harvest_time = 90.0
+parents = Array[Resource]([ExtResource("6"), ExtResource("7")])
+info = ExtResource("4")

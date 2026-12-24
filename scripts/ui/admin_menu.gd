@@ -2,6 +2,10 @@ extends CanvasLayer
 ## Adminmeny för test, på tangenten P. Finns bara i testversioner och pausar spelet medan den är öppen.
 
 const MONEY_AMOUNTS: Array[int] = [100, 1000, 10000]
+## Så mycket pulver av varje grundsort, och dubbelt så många Boring-frön, i ett blandningspaket.
+const KIT_POWDER: int = 5
+## Frön av varje kombination per klick.
+const COMBO_SEEDS: int = 5
 
 var _status: Label
 
@@ -57,6 +61,38 @@ func _add_money(amount: int) -> void:
 	_status.text = "You have %d BC" % wallet.money
 
 
+## Pulver och frön, så att alla kombinationer går att blanda direkt.
+func _give_mixing_kit() -> void:
+	var player: Node = get_viewport().get_camera_3d().owner
+	var inventory := player.get_node("Inventory") as Inventory
+	var missing: bool = false
+	for species: BeanSpecies in BeanCatalog.ALL:
+		if not species.parents.is_empty():
+			continue
+		for i: int in KIT_POWDER:
+			missing = inventory.add_stacked(species.powder_id()) < 0 or missing
+	var seeds := HeldSeeds.of(player)
+	if seeds.can_pick_up(BeanCatalog.BORING):
+		seeds.add_seeds(BeanCatalog.BORING, KIT_POWDER * 2)
+	else:
+		missing = true
+	_status.text = "Not everything fit in your hotbar" if missing else "Got powder and Boring seeds"
+
+
+## Frön till alla kombinationer, för att prova dem utan att blanda.
+func _give_combo_seeds() -> void:
+	var seeds := HeldSeeds.of(get_viewport().get_camera_3d().owner)
+	var missing: int = 0
+	for species: BeanSpecies in BeanCatalog.ALL:
+		if species.parents.is_empty():
+			continue
+		if seeds.can_pick_up(species):
+			seeds.add_seeds(species, COMBO_SEEDS)
+		else:
+			missing += 1
+	_status.text = "Got %d of every mixed seed" % COMBO_SEEDS if missing == 0 else "Hotbar full: %d kinds did not fit" % missing
+
+
 func _build() -> void:
 	var shade := ColorRect.new()
 	shade.color = Color(0, 0, 0, 0.45)
@@ -73,6 +109,8 @@ func _build() -> void:
 	panel.add_child(column)
 	column.add_child(ComputerScreen.make_label("Admin menu", 26))
 	column.add_child(_button("FinishCrops", "Finish all crops", _finish_crops))
+	column.add_child(_button("MixingKit", "Give mixing kit (powder + seeds)", _give_mixing_kit))
+	column.add_child(_button("ComboSeeds", "Give all mixed seeds", _give_combo_seeds))
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 10)
 	column.add_child(row)

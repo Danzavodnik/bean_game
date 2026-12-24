@@ -62,6 +62,9 @@ func _build_sell_side() -> Control:
 func _build_buy_side() -> Control:
 	var side := _make_side("Buy seeds")
 	for species: BeanSpecies in BeanCatalog.ALL:
+		# Kombinationer går bara att blanda fram.
+		if not species.parents.is_empty():
+			continue
 		var price: int = price_for(species)
 		var row := _make_row(species, "%s Seeds x%d" % [species.display_name, HeldSeeds.of(player).seeds_per_pack])
 		var buy := ComputerScreen.make_button("Free" if price == 0 else "Buy  %d BC" % price)
@@ -84,16 +87,21 @@ func price_for(species: BeanSpecies) -> int:
 	return 0 if species == BeanCatalog.JUMPING and _is_stuck(species.seed_price) else species.seed_price
 
 
-## Inga pengar, inga frön, inga bönor och inget som växer.
+## Inga pengar, inget som växer, och inga frön eller bönor som går att tjäna något på.
 func _is_stuck(cheapest: int) -> bool:
-	if _wallet.money >= cheapest or _delivery.packs_on_the_way() > 0 or not _delivery.box.packs.is_empty() \
-			or _delivery.cart.count() > 0:
+	if _wallet.money >= cheapest or _delivery.cart.value() > 0:
 		return false
+	var owned: Array[BeanSpecies] = _delivery.seeds_on_the_way()
+	owned.append_array(_delivery.box.packs)
 	for id: StringName in (player.get_node("Inventory") as Inventory).slots:
-		if BeanCatalog.of_seeds(id) or BeanCatalog.of_bean(id):
-			return false
-	if not get_tree().get_nodes_in_group(BeanDrop.GROUP).is_empty() \
-			or not get_tree().get_nodes_in_group(SeedPackPickup.GROUP).is_empty():
+		var species: BeanSpecies = BeanCatalog.of_seeds(id) if BeanCatalog.of_seeds(id) else BeanCatalog.of_bean(id)
+		if species:
+			owned.append(species)
+	for drop: BeanDrop in get_tree().get_nodes_in_group(BeanDrop.GROUP):
+		owned.append(drop.species)
+	for pack: SeedPackPickup in get_tree().get_nodes_in_group(SeedPackPickup.GROUP):
+		owned.append(pack.species)
+	if owned.any(func(species: BeanSpecies) -> bool: return species.is_worth_money()):
 		return false
 	return get_tree().get_nodes_in_group(Plantbox.GROUP).all(
 			func(box: Plantbox) -> bool: return box.state in [Plantbox.State.EMPTY, Plantbox.State.WITHERED])

@@ -15,7 +15,8 @@ Uppgradera ◄── Sälj bönan till gubben ◄── Skörda / besegra växte
 ### 1. Odling
 - **Odlingsruta (Plot):** 1 x 1 m, plats för ett frö. Startar med 1 ruta, fler köps på datorn (50 BC styck) och byggs fritt på gräset; rutor intill varandra blir en bädd. En mogen planta måste skördas inom 2–4 minuter (olika per sort), annars vissnar den utan belöning.
 - **Vattenspridare:** står på en egen ruta och vattnar av sig själv. Basic Sprinkler (100 BC) når de 4 rutorna intill och håller dem på 40–50 % vatten, alltså Normal kvalitet. Perfect kräver kannan. Bättre spridare med längre räckvidd kommer senare.
-- **Återvinnare (Recycler):** 150 BC, står på en egen ruta. En böna blir ett material av samma sort (Jumping, Navy, Chili eller Coffee Powder), 3 s per böna och oavsett kvalitet. Materialet ska användas i blandningsstationen, som inte är byggd än.
+- **Återvinnare (Recycler):** 150 BC, står på en egen ruta. En böna blir ett material av samma sort (Jumping, Navy, Chili eller Coffee Powder), 3 s per böna och oavsett kvalitet. Materialet används i blandningsstationen.
+- **Blandningsstation (Mixing Station):** 300 BC, 2 x 1 rutor. Spelaren häller två pulver i en skål, rör om, häller i frön och rör igen, allt med musen. 1 av varje pulver och 1 frö ger 1 nytt frö, högst 5 åt gången, och 1 extra om man rör lagom fort. Det går inte att misslyckas, och avbryter man ligger allt kvar. Nya recept visas som "???" tills de har gjorts en gång.
 - **Tillväxtstadier:** `Seed → Sprout → Growing → Mature → (Aggressive) → Defeated → Harvested`.
 - Tillväxt sker i realtid (sekunder–minuter). Vattning snabbar på. Varje art har `growTime` och `maxHeight`.
 - Höjden är visuell och spelmässig: höga växter kräver bättre verktyg/stegar/torn för att nå "huvudet".

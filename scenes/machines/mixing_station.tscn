@@ -1,0 +1,30 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/mixing/mixing_station.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/machines/mixing_station_model.tscn" id="2"]
+
+[sub_resource type="BoxShape3D" id="touch"]
+size = Vector3(1.96, 1.12, 0.98)
+
+[sub_resource type="BoxShape3D" id="solid"]
+size = Vector3(1.9, 1.0, 0.88)
+
+[node name="MixingStation" type="Area3D"]
+monitoring = false
+script = ExtResource("1")
+
+[node name="Touch" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.56, 0)
+shape = SubResource("touch")
+
+[node name="Solid" type="StaticBody3D" parent="."]
+
+[node name="Shape" type="CollisionShape3D" parent="Solid"]
+position = Vector3(0, 0.5, 0)
+shape = SubResource("solid")
+
+[node name="Model" parent="." instance=ExtResource("2")]
+
+[node name="View" type="Marker3D" parent="."]
+position = Vector3(0, 2.0, 1.2)
+rotation = Vector3(-0.8, 0, 0)

@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="BeanSpecies" format=3]
+
+[ext_resource type="Script" path="res://scripts/economy/bean_species.gd" id="1"]
+[ext_resource type="Material" path="res://materials/pal_black_bean.tres" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/black_bean.tscn" id="3"]
+[ext_resource type="Resource" path="res://data/beans/black_bean.tres" id="4"]
+[ext_resource type="ArrayMesh" path="res://assets/models/beans/black_bean_mesh.tres" id="5"]
+[ext_resource type="Resource" path="res://data/beans/jumping_bean_species.tres" id="6"]
+[ext_resource type="Resource" path="res://data/beans/coffee_bean_species.tres" id="7"]
+
+[resource]
+script = ExtResource("1")
+id = &"black_bean"
+display_name = "Black Bean"
+element = 10
+material = ExtResource("2")
+mesh = ExtResource("5")
+monster_scene = ExtResource("3")
+sell_price = 34
+seed_price = 0
+harvest_time = 90.0
+parents = Array[Resource]([ExtResource("6"), ExtResource("7")])
+info = ExtResource("4")
