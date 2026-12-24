@@ -29,7 +29,8 @@ andres filer eller göra samma sak två gånger.
 - **Näst på tur:** gemensamt speltest, sedan M7 aggression och strid.
 
 ## Utvecklare B – kollegan (växtmodeller och animationer)
-- **Paxat just nu:** inget.
+- **Paxat just nu (Water Bean, branch `feature/water-bean`):** `scripts/enemies/`, `scenes/enemies/`, `data/beans/`,
+  `bean_species.gd`, `bean_catalog.gd`, `materials/pal_water_bean.tres`, `shed_interior.tscn` (bara `Seeds3`).
 - **Senast klart:** Fire Bean med två anfall och "on fire"; plantan anfaller inte längre. På `main`.
 - **Näst på tur:** fiender och strid.
 
@@ -54,6 +55,7 @@ M4 behöver veta hur modellerna ser ut för att kunna byta ut greyboxen utan oms
 
 ## Logg (nyast överst)
 Format: `datum | vem | commit-ämne | rörda filer/mappar | att tänka på`
+- 2026-12-24 | B | Paxar Water Bean | se sektion B | A: `Seeds3` på hyllan blir fröpåsen för Water Bean.
 - 2026-12-24 | B | Fire Bean på `main`, paxningen släppt | `WORKDISTRIBUTION.md` | A: kör `git pull`. Alla filer är fria igen.
 - 2026-12-24 | B | Fire Bean med eldsnurra, eldkastare och "on fire"; plantan anfaller inte längre (branch `feature/fire-bean`) | `scripts/enemies/`, `scripts/plants/`, `scripts/economy/bean_species.gd`, `bean_catalog.gd`, `data/beans/`, `player_burning.gd`, HUD, fröpåsen, `bean_collector.gd`, `bean_pickup.gd`, `held_bean.gd`, `equipment.gd`, `hotbar.gd`, `shed_interior.tscn` | A: varje bönsort är en `BeanSpecies` i `data/beans/`; slå upp ett föremål med `BeanCatalog.of_bean(id)` eller `of_seeds(id)`. `BeanCollector.take()` tar nu sorten. `Seeds2` på hyllan är nu `FireSeedPackPickup`.
 - 2026-12-24 | B | Paxar Fire Bean | se sektion B | A: bönkoden görs om så att den klarar flera sorter. Rör inte de filerna förrän det är klart.
