@@ -27,6 +27,16 @@ func seed_id() -> StringName:
 	return StringName("seed_pack_" + id)
 
 
+## Materialet som återvinnaren gör av bönan.
+func powder_id() -> StringName:
+	return StringName("powder_" + id)
+
+
+## T.ex. "Chili Powder".
+func powder_name() -> String:
+	return display_name.get_slice(" ", 0) + " Powder"
+
+
 func is_bean(item_id: StringName) -> bool:
 	return String(item_id).begins_with(id + "_")
 

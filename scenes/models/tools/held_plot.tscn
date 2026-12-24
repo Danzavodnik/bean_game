@@ -3,7 +3,6 @@
 [ext_resource type="Script" path="res://scripts/tools/held_plot.gd" id="1"]
 [ext_resource type="Material" path="res://materials/pal_soil.tres" id="2"]
 [ext_resource type="Material" path="res://materials/pal_fence.tres" id="5"]
-[ext_resource type="PackedScene" path="res://scenes/sprinkler_model.tscn" id="6"]
 [ext_resource type="Material" path="res://materials/pal_skin.tres" id="3"]
 [ext_resource type="Material" path="res://materials/pal_sleeve.tres" id="4"]
 
@@ -65,11 +64,6 @@ mesh = SubResource("preview")
 visible = false
 cast_shadow = 0
 mesh = SubResource("reach")
-
-[node name="Sprinkler" parent="." instance=ExtResource("6")]
-position = Vector3(-0.02, -0.08, 0)
-scale = Vector3(0.5, 0.5, 0.5)
-visible = false
 
 [node name="Frame" type="MeshInstance3D" parent="."]
 position = Vector3(-0.07, 0.03, 0)

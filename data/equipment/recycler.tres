@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="MachineType" format=3]
+
+[ext_resource type="Script" path="res://scripts/plants/machine_type.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"recycler"
+display_name = "Recycler"
+short_name = "Recycler"
+noun = "recycler"
+description = "Grinds beans into powder. 1 bean gives 1 powder of that bean, whatever its quality."
+price = 150
+buy_amounts = Array[int]([1])
+scene_path = "res://scenes/machines/recycler.tscn"
+model_path = "res://scenes/machines/recycler_model.tscn"
+held_scale = 0.26
+solid = true

@@ -68,8 +68,12 @@ func _item_text(id: StringName, amount: int) -> String:
 	var seeds: BeanSpecies = BeanCatalog.of_seeds(id)
 	if seeds:
 		return "%s\nSeeds\nx%d" % [seeds.display_name.get_slice(" ", 0), HeldSeeds.of(get_parent()).count(seeds)]
-	if BuildItems.sprinkler(id):
-		return "Sprinkler\nx%d" % amount
+	var powder: BeanSpecies = BeanCatalog.of_powder(id)
+	if powder:
+		return "%s\nx%d" % [powder.powder_name().replace(" ", "\n"), amount]
+	var machine: MachineType = BuildItems.machine(id)
+	if machine:
+		return "%s\nx%d" % [machine.short_name, amount]
 	if id == BuildItems.PLOT:
 		return "Plot\nx%d" % amount
 	return NAMES.get(id, String(id))

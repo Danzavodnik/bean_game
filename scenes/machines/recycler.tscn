@@ -1,0 +1,34 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/plants/recycler.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/machines/recycler_model.tscn" id="2"]
+
+[sub_resource type="BoxShape3D" id="touch"]
+size = Vector3(0.98, 1.05, 0.98)
+
+[sub_resource type="BoxShape3D" id="solid"]
+size = Vector3(0.88, 0.98, 0.8)
+
+[node name="Recycler" type="Area3D"]
+monitoring = false
+script = ExtResource("1")
+
+[node name="Touch" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.525, 0)
+shape = SubResource("touch")
+
+[node name="Solid" type="StaticBody3D" parent="."]
+
+[node name="Shape" type="CollisionShape3D" parent="Solid"]
+position = Vector3(0, 0.49, 0)
+shape = SubResource("solid")
+
+[node name="Model" parent="." instance=ExtResource("2")]
+
+[node name="Sign" type="Label3D" parent="."]
+position = Vector3(0, 1.45, 0)
+visible = false
+pixel_size = 0.003
+billboard = 2
+font_size = 48
+outline_size = 12
