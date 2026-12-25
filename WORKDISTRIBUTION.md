@@ -30,7 +30,7 @@ andres filer eller göra samma sak två gånger.
 - **Näst på tur:** gemensamt speltest, sedan M7 aggression och strid.
 
 ## Utvecklare B – kollegan (växtmodeller och animationer)
-- **Paxat just nu:** inget.
+- **Paxat just nu:** grafikpaketet Cozy Farm (branch `feature/cozy-graphics`): ny mapp `graphics_packs/`, små tillägg i `farm_plots.gd`, `admin_menu.gd`, `bean_enemy.gd`, `boring_bean.gd` och `Docs/`.
 - **Senast klart:** Boring Bean, blandningsstationen och alla sex kombinationsbönor. På `main`.
 - **Näst på tur:** inte bestämt (förslag: automatisering, bättre spridare och försvar). Vapen och spelaranimationer görs av A.
 
@@ -59,6 +59,7 @@ M4 behöver veta hur modellerna ser ut för att kunna byta ut greyboxen utan oms
 
 ## Logg (nyast överst)
 Format: `datum | vem | commit-ämne | rörda filer/mappar | att tänka på`
+- 2026-12-25 | B | Paxar grafikpaketet Cozy Farm | se sektion B | A: ett utseende som går att slå av och på i spelet. Dina scener, vapen och animationer ändras inte.
 - 2026-12-24 | B | Boring Bean, blandningsstationen och kombinationsbönorna på `main`, paxningen släppt | `WORKDISTRIBUTION.md` | A: kör `git pull` och ladda om projektet i Godot. Alla filer är fria igen. Raden nedan har tips för vapnen.
 - 2026-12-24 | B | Boring Bean, blandningsstationen och sex kombinationsbönor (branch `feature/boring-bean`) | `scripts/enemies/`, `scenes/enemies/`, `scripts/mixing/`, `scenes/machines/`, `data/`, `assets/models/beans/`, `materials/`, `player_slow.gd`, `bean_catalog.gd`, `bean_species.gd`, `build_items.gd`, `delivery_point.gd`, `inventory.gd`, `farm_plots.gd`, `machine_type.gd`, `held_plot.gd`, `held_seeds.gd`, `admin_menu.gd`, `plots_app.gd`, `store_app.gd`, `Docs/02`, `05`, `07` | A: alla bönor ärver `BeanEnemy`, så `take_damage(antal)` räcker för vapnen. Fråga `_can_be_hurt()` först: Chili i snurran och Cannellini som ånga går inte att skada. `PlayerSlow` sänker `walk_speed` och `sprint_speed` tillfälligt i lera, så läs farten därifrån och spara den inte på annat håll. Under blandning flyttas kameran och `Head` göms. P-menyn har knappar för pulver och alla blandade frön.
 - 2026-12-24 | B | Paxar även blandningsstationen | se sektion B | A: medan spelaren blandar flyttas spelarens kamera till bordet och händerna göms. Inga animationer eller vapen ändras.
